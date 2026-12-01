@@ -322,7 +322,7 @@
     }
   ],
   "roastSteps": {
-    "notes": "Agtron ranges are approximate (ground, gourmet scale) and only used to auto-select a step. Colours come from the theme (roast ramp), not from seed data.",
+    "notes": "Agtron ranges are approximate (ground, gourmet scale) and only used to auto-select a step. Colours come from the theme: DialTokens.roast[value - 1], never from seed data.",
     "items": [
       {
         "value": 1,

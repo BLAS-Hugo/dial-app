@@ -2,7 +2,7 @@
 
 Reference lists bundled as JSON assets in `assets/seed/` and meant to be loaded into drift on first run and on upgrades. No loader exists yet; this only adds the data and its tests.
 
-Every value has a stable `code`. Labels are `{ en, fr }`. Proper nouns (varieties, regions, gear names) are not translated. Colours never live in seed data: flavour families map to `DialTokens.flavour` through `FlavourFamily` ids, and roast steps will get a theme ramp.
+Every value has a stable `code`. Labels are `{ en, fr }`. Proper nouns (varieties, regions, gear names) are not translated. Colours never live in seed data: flavour families map to `DialTokens.flavour` through `FlavourFamily` ids, and roast steps map to `DialTokens.roast` by `value - 1`.
 
 | File | Contents | Count |
 | --- | --- | --- |
