@@ -1573,6 +1573,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, =0{less than a day frozen} =1{1 day frozen} other{{days} days frozen}}'**
   String frozenDays(int days);
+
+  /// No description provided for @adviseMilkDrinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice on milk drinks'**
+  String get adviseMilkDrinks;
+
+  /// No description provided for @adviseMilkDrinksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read milk drinks without flags when suggesting the next shot'**
+  String get adviseMilkDrinksHint;
 }
 
 class _AppLocalizationsDelegate

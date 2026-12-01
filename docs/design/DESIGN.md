@@ -96,6 +96,8 @@ Last doses (B4): when an open bag has fewer than 3 usual doses left, its card sh
 
 Freezing and splits (B5): a bag's menu has Freeze / Thaw and Split. Split moves whole grams (half by default) into a sibling bag of the same bean and roast date, frozen by default; both sides are `split` ledger entries, and the sibling keeps the parent's status, opening date and freezer history. Ages are effective everywhere (bag card, log sheet, engine): days off roast minus freezer time, overlapping periods counted once. The card's date line adds the days frozen and "Split from another bag".
 
+Milk drinks (B6): espresso cups have a Drink field (espresso by default); Milk, Milk amount and, with a frother, Frother appear only once the drink has milk. The journal line adds the drink when it isn't a plain shot (`Flat white, oat 150 g`). The engine skips milk drinks without a flag; "Advice on milk drinks" in Gear makes it read them too.
+
 Next: `FlavourWheel` (radial), `StatTile`.
 
 ## Platform behaviours

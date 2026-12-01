@@ -327,4 +327,69 @@ void main() {
     expect(find.text('20 days off roast'), findsNWidgets(2));
     expect(find.textContaining('10 days frozen'), findsNWidgets(2));
   });
+
+  testWidgets('log a flat white: drink, milk and amount are saved', (
+    tester,
+  ) async {
+    final bag = await seedBag();
+    final catalog = getIt<SeedCatalog>();
+    await getIt<GearRepository>().insert(
+      GearDraft.fromPreset(
+        catalog.gearPresets.firstWhere((p) => p.code == 'ninja_luxe_cafe'),
+        french: false,
+      ).toCompanion(),
+    );
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    Future<void> pick(String field, String option) async {
+      await tester.ensureVisible(find.text(field));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(field));
+      await tester.pumpAndSettle();
+      final search = find.byType(TextField);
+      if (search.evaluate().isNotEmpty) {
+        await tester.enterText(search.last, option);
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.text(option).last);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> number(String field, String digits) async {
+      await tester.ensureVisible(find.text(field));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(field));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'quick-number-value');
+      for (final k in digits.split('')) {
+        await tester.tap(find.byKey(ValueKey('numpad-$k')));
+      }
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'method-espresso');
+    expect(find.text('Milk amount'), findsNothing);
+    await pick('Drink', 'Flat white');
+    await pick('Milk', 'Oat');
+    await number('Milk amount', '150');
+    await number('Grind', '12');
+    await tapKey(tester, 'log-next');
+    await tapKey(tester, 'log-save');
+    await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
+    if (find.byKey(const ValueKey('log-done')).evaluate().isNotEmpty) {
+      await tapKey(tester, 'log-done');
+    }
+
+    final cup = (await getIt<CupsRepository>().all()).singleWhere(
+      (c) => c.bagId == bag.id,
+    );
+    expect(cup.drinkType, 'flat_white');
+    expect(cup.milkType, 'oat');
+    expect(cup.milkG, 150);
+    await waitFor(tester, find.textContaining('Flat white, oat 150 g'));
+  });
 }

@@ -24,14 +24,40 @@ String entryTitle(BuildContext context, JournalEntry e) {
       : methodLabel(e.method!, locale);
 }
 
-/// Roaster or café, then the method.
+/// The drink, when it is not a plain espresso: `Flat white, oat 150 g`.
+/// Null for filter cups and plain shots.
+String? drinkLine(Cup cup, SeedCatalog catalog, Locale locale) {
+  final drink = catalog.drinkTypes
+      .where((d) => d.code == cup.drinkType)
+      .firstOrNull;
+  if (drink == null || drink.code == 'espresso') return null;
+  if (!drink.milk) return drink.label.of(locale);
+  final milk = catalog.milkTypes
+      .where((m) => m.code == cup.milkType)
+      .firstOrNull
+      ?.label
+      .of(locale)
+      .toLowerCase();
+  final grams = cup.milkG == null
+      ? null
+      : '${cup.milkG!.toStringAsFixed(cup.milkG! % 1 == 0 ? 0 : 1)} g';
+  final detail = [?milk, ?grams].join(' ');
+  return detail.isEmpty
+      ? drink.label.of(locale)
+      : '${drink.label.of(locale)}, $detail';
+}
+
+/// Roaster or café, then the method, then the drink when it isn't the
+/// title already.
 String entrySubtitle(BuildContext context, JournalEntry e) {
   final locale = Localizations.localeOf(context);
   final venueIsTitle = e.bean == null && e.venue != null;
+  final drinkIsTitle = e.bean == null && e.venue == null;
   return [
     e.roaster?.name,
     if (!venueIsTitle) e.venue?.name,
     if (e.method != null) methodLabel(e.method!, locale),
+    if (!drinkIsTitle) drinkLine(e.cup, getIt<SeedCatalog>(), locale),
   ].nonNulls.join(' · ');
 }
 

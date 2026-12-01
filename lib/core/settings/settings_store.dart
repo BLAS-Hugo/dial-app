@@ -18,6 +18,7 @@ class SettingsStore {
   static const themeKey = 'theme_mode';
   static const localeKey = 'locale';
   static const guidedTastingKey = 'guided_tasting';
+  static const adviseMilkDrinksKey = 'advise_milk_drinks';
   static const lastPaperKey = 'last_paper_id';
   static const lastWaterKey = 'last_water_id';
 
@@ -43,6 +44,13 @@ class SettingsStore {
   final guidedTasting = signal<bool>(
     false,
     options: const SignalOptions(name: 'guidedTasting'),
+  );
+
+  /// The engine reads milk drinks without flags too. Off by default:
+  /// milk hides most of what the shot tastes like.
+  final adviseMilkDrinks = signal<bool>(
+    false,
+    options: const SignalOptions(name: 'adviseMilkDrinks'),
   );
 
   /// Gear ids preselected in the next cup ("remember last").
@@ -73,6 +81,7 @@ class SettingsStore {
     final lang = await _repo.get(localeKey);
     locale.value = lang == null || lang.isEmpty ? null : Locale(lang);
     guidedTasting.value = await _repo.get(guidedTastingKey) == 'true';
+    adviseMilkDrinks.value = await _repo.get(adviseMilkDrinksKey) == 'true';
     lastPaperId.value = await _repo.get(lastPaperKey);
     lastWaterId.value = await _repo.get(lastWaterKey);
     _persistChanges();
@@ -97,6 +106,7 @@ class SettingsStore {
     bind<ThemeMode>(themeMode, themeKey, (m) => _themeCodes[m]);
     bind<Locale?>(locale, localeKey, (l) => l?.languageCode);
     bind<bool>(guidedTasting, guidedTastingKey, (b) => '$b');
+    bind<bool>(adviseMilkDrinks, adviseMilkDrinksKey, (b) => '$b');
     bind<String?>(lastPaperId, lastPaperKey, (id) => id);
     bind<String?>(lastWaterId, lastWaterKey, (id) => id);
   }
@@ -115,6 +125,7 @@ class SettingsStore {
     themeMode.dispose();
     locale.dispose();
     guidedTasting.dispose();
+    adviseMilkDrinks.dispose();
     lastPaperId.dispose();
     lastWaterId.dispose();
   }
