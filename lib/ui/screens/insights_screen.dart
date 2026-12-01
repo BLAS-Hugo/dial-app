@@ -71,13 +71,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
           children: [
             Text(l10n.navInsights, style: theme.textTheme.displaySmall),
             const SizedBox(height: DialSpace.m),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: DialSpace.s,
-              crossAxisSpacing: DialSpace.s,
-              childAspectRatio: 1.6,
+            _TwoByTwo(
               children: [
                 StatTile(
                   key: const ValueKey('stat-cups'),
@@ -315,4 +309,35 @@ class _Months extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Two tiles per row, each row as tall as its tallest tile, so long
+/// labels or large text never clip.
+class _TwoByTwo extends StatelessWidget {
+  const _TwoByTwo({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (var i = 0; i < children.length; i += 2) ...[
+        if (i > 0) const SizedBox(height: DialSpace.s),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: children[i]),
+              const SizedBox(width: DialSpace.s),
+              Expanded(
+                child: i + 1 < children.length
+                    ? children[i + 1]
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ],
+  );
 }

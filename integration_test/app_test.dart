@@ -89,7 +89,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Gear'));
     await tester.pumpAndSettle();
-    final tile = tester.widget<SwitchListTile>(find.byType(SwitchListTile));
+    // Gear has several switches: read the guided tasting one.
+    final tile = tester.widget<SwitchListTile>(
+      find.ancestor(
+        of: find.text('Guided tasting'),
+        matching: find.byType(SwitchListTile),
+      ),
+    );
     expect(tile.value, isTrue);
 
     // Leave the device as it was.

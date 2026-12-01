@@ -107,6 +107,21 @@ void main() {
     expect(find.text('15.0'), findsOneWidget);
   });
 
+  testDialWidgets('a small phone with large text: tiles grow, never clip', (
+    t,
+  ) async {
+    t.view
+      ..physicalSize = const Size(300, 640)
+      ..devicePixelRatio = 1;
+    t.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await seed(t);
+    await openInsights(t);
+    expect(t.takeException(), isNull);
+    expect(stat(t, 'cups'), '6');
+  });
+
   testDialWidgets('French', (t) async {
     await seed(t);
     await openInsights(t, lang: 'fr');
