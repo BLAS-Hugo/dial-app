@@ -944,4 +944,11 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get adviseMilkDrinks => 'Conseils sur les boissons lactées';
+
+  @override
+  String get adviseMilkDrinksHint =>
+      'Prendre en compte les boissons lactées sans défaut signalé pour suggérer le prochain shot';
 }

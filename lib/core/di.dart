@@ -68,6 +68,7 @@ void setupLocator({AppDatabase? database, SeedCatalog? catalog}) {
         gear: getIt(),
         methods: getIt(),
         suggestions: getIt(),
+        includeMilk: () => getIt<SettingsStore>().adviseMilkDrinks.value,
       ),
     )
     ..registerLazySingleton(() => SettingsRepository(getIt()))

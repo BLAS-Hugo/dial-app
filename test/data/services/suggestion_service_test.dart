@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:coffee_engine/coffee_engine.dart';
 import 'package:dial/core/db/app_database.dart';
 import 'package:dial/core/di.dart';
+import 'package:dial/core/settings/settings_store.dart';
 import 'package:dial/data/repositories/bags_repository.dart';
 import 'package:dial/data/repositories/beans_repository.dart';
 import 'package:dial/data/repositories/catalog_repositories.dart';
@@ -154,8 +155,30 @@ void main() {
     }, grade: 2);
     final input = (await service.inputFor(cup))!;
     expect(input.cups.single.milk, isTrue);
+    expect(input.includeMilk, isFalse);
     expect(await service.forCup(cup), isEmpty);
   });
+
+  test(
+    'with the milk setting on, a good flat white keeps the recipe',
+    () async {
+      getIt<SettingsStore>().adviseMilkDrinks.value = true;
+      final ninja = await addPreset('ninja_luxe_cafe');
+      final cup = await log(espresso, {
+        'dose_g': 18.0,
+        'yield_g': 36.0,
+        'time_s': 28,
+        'grinder': ninja.id,
+        'grind_setting': 12,
+        'drink_type': 'flat_white',
+        'milk_type': 'oat',
+        'milk_g': 150.0,
+      }, grade: 4.5);
+      final input = (await service.inputFor(cup))!;
+      expect(input.includeMilk, isTrue);
+      expect((await service.forCup(cup)).single.variable, Variable.keep);
+    },
+  );
 
   test('effective age leaves out frozen days', () async {
     final bags = getIt<BagsRepository>();

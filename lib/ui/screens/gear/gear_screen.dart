@@ -201,6 +201,16 @@ class _Settings extends StatelessWidget {
             onChanged: (v) => settings.guidedTasting.value = v,
           ),
         ),
+        SignalBuilder(
+          builder: (context) => SwitchListTile.adaptive(
+            key: const ValueKey('advise-milk-drinks'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.adviseMilkDrinks),
+            subtitle: Text(l10n.adviseMilkDrinksHint),
+            value: settings.adviseMilkDrinks.value,
+            onChanged: (v) => settings.adviseMilkDrinks.value = v,
+          ),
+        ),
         const SizedBox(height: DialSpace.xl),
         const DataSettings(),
       ],

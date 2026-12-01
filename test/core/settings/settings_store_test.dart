@@ -22,6 +22,7 @@ void main() {
     expect(store.themeMode.value, ThemeMode.system);
     expect(store.locale.value, isNull);
     expect(store.guidedTasting.value, isFalse);
+    expect(store.adviseMilkDrinks.value, isFalse);
     expect(store.lastPaperId.value, isNull);
     store.dispose();
   });
@@ -32,6 +33,7 @@ void main() {
     first.themeMode.value = ThemeMode.dark;
     first.locale.value = const Locale('fr');
     first.guidedTasting.value = true;
+    first.adviseMilkDrinks.value = true;
     first.lastPaperId.value = 'paper-1';
     first.lastWaterId.value = 'water-1';
     await first.flushed;
@@ -42,6 +44,7 @@ void main() {
     expect(second.themeMode.value, ThemeMode.dark);
     expect(second.locale.value, const Locale('fr'));
     expect(second.guidedTasting.value, isTrue);
+    expect(second.adviseMilkDrinks.value, isTrue);
     expect(second.lastPaperId.value, 'paper-1');
     expect(second.lastWaterId.value, 'water-1');
     second.dispose();

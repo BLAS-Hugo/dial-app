@@ -245,5 +245,7 @@
   "splitFreeze": "Congeler le nouveau sachet",
   "splitConfirm": "Séparer",
   "bagSplitOff": "Séparé d'un autre sachet",
-  "frozenDays": "{days, plural, =0{moins d'un jour au congélateur} =1{1 jour au congélateur} other{{days} jours au congélateur}}"
+  "frozenDays": "{days, plural, =0{moins d'un jour au congélateur} =1{1 jour au congélateur} other{{days} jours au congélateur}}",
+  "adviseMilkDrinks": "Conseils sur les boissons lactées",
+  "adviseMilkDrinksHint": "Prendre en compte les boissons lactées sans défaut signalé pour suggérer le prochain shot"
 }

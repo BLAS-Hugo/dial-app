@@ -927,4 +927,11 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get adviseMilkDrinks => 'Advice on milk drinks';
+
+  @override
+  String get adviseMilkDrinksHint =>
+      'Read milk drinks without flags when suggesting the next shot';
 }

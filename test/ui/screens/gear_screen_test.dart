@@ -17,8 +17,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  bool switchValue(WidgetTester tester) =>
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value;
+  bool switchValue(WidgetTester tester, [String title = 'Guided tasting']) =>
+      tester
+          .widget<SwitchListTile>(
+            find.ancestor(
+              of: find.text(title),
+              matching: find.byType(SwitchListTile),
+            ),
+          )
+          .value;
 
   // Persistence itself is covered by settings_store_test (unit) and the
   // restart test in integration_test/, outside the fake-async zone.
@@ -40,6 +47,19 @@ void main() {
     expect(store.guidedTasting.value, isTrue);
   });
 
+  testDialWidgets('milk drink advice switch', (tester) async {
+    final store = getIt<SettingsStore>()..locale.value = const Locale('en');
+    await openGear(tester);
+    expect(switchValue(tester, 'Advice on milk drinks'), isFalse);
+    await tester.ensureVisible(find.text('Advice on milk drinks'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Advice on milk drinks'));
+    await tester.pumpAndSettle();
+    expect(switchValue(tester, 'Advice on milk drinks'), isTrue);
+    expect(store.adviseMilkDrinks.value, isTrue);
+    expect(store.guidedTasting.value, isFalse);
+  });
+
   testDialWidgets('labels in French', (tester) async {
     getIt<SettingsStore>().locale.value = const Locale('fr');
     await tester.pumpWidget(const DialApp());
@@ -51,6 +71,7 @@ void main() {
       find.text('Noter les 8 attributs après chaque tasse'),
       findsOneWidget,
     );
+    expect(find.text('Conseils sur les boissons lactées'), findsOneWidget);
   });
 
   testDialWidgets('dark theme renders the switch', (tester) async {
@@ -58,9 +79,9 @@ void main() {
       ..locale.value = const Locale('en')
       ..themeMode.value = ThemeMode.dark;
     await openGear(tester);
-    expect(find.byType(SwitchListTile), findsOneWidget);
+    expect(find.byType(SwitchListTile), findsNWidgets(2));
     expect(
-      Theme.of(tester.element(find.byType(SwitchListTile))).brightness,
+      Theme.of(tester.element(find.byType(SwitchListTile).first)).brightness,
       Brightness.dark,
     );
   });

@@ -649,5 +649,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "adviseMilkDrinks": "Advice on milk drinks",
+  "adviseMilkDrinksHint": "Read milk drinks without flags when suggesting the next shot"
 }

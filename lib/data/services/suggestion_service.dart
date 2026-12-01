@@ -21,7 +21,10 @@ class SuggestionService {
     required this.gear,
     required this.methods,
     required this.suggestions,
+    this.includeMilk = _never,
   });
+
+  static bool _never() => false;
 
   final CoffeeEngine engine;
   final SeedCatalog catalog;
@@ -30,6 +33,9 @@ class SuggestionService {
   final GearRepository gear;
   final MethodsRepository methods;
   final SuggestionsRepository suggestions;
+
+  /// Whether the engine reads milk drinks without flags (a setting).
+  final bool Function() includeMilk;
 
   /// Options for the cup after [cup]: its bag on its method, read up to
   /// and including [cup]. Empty for café cups and cups without a bag.
@@ -72,6 +78,7 @@ class SuggestionService {
         freezes: await bags.freezePeriods(bagId),
       ),
       changedVariables: changedVariables,
+      includeMilk: includeMilk(),
     );
   }
 
