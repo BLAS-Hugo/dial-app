@@ -1,0 +1,34 @@
+# Contributing to Dial
+
+## Every feature ships with its tests
+
+A feature PR is not complete until it includes all three layers, in the same PR:
+
+| Layer | Where | What it covers |
+| --- | --- | --- |
+| Unit | `test/<mirror of lib path>/*_test.dart` | Pure Dart logic: domain models, formatting, stores, drift queries (in-memory `NativeDatabase.memory()`). |
+| Widget / UI | `test/ui/...` or next to the unit tests | Each new screen or component renders, reacts to input and shows the right l10n strings. Pump `DialApp` or the widget with `setupLocator(database: AppDatabase(NativeDatabase.memory()))`. |
+| Integration | `integration_test/*_test.dart` | The user flow end to end on a real emulator/simulator, with the on-device database and real plugins. |
+
+Bug fixes add a test that fails without the fix. Refactors keep the suite green without weakening it. Never skip or delete a test to make CI pass.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `develop`:
+
+1. **Checks** (Ubuntu): `dart format` check, generated code up to date (drift + l10n), `flutter analyze --fatal-infos`, `flutter test --coverage`.
+2. **Integration, Android** (Ubuntu + KVM emulator, API 35) and **Integration, iOS** (macOS + iPhone simulator), in parallel once checks pass.
+
+All jobs must be green before merging.
+
+## Running locally
+
+```sh
+dart format lib test integration_test
+dart run build_runner build --delete-conflicting-outputs
+flutter analyze
+flutter test                                   # unit + widget
+flutter test integration_test -d <device-id>   # emulator, simulator or phone
+```
+
+Flutter: latest stable. Dependencies: latest stable versions (Dependabot opens weekly grouped updates for pub and GitHub Actions).
