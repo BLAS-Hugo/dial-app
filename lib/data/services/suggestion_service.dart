@@ -33,14 +33,16 @@ class SuggestionService {
 
   /// Options for the cup after [cup]: its bag on its method, read up to
   /// and including [cup]. Empty for café cups and cups without a bag.
-  Future<List<EngineOption>> forCup(Cup cup) async {
-    final input = await inputFor(cup);
+  /// [changedVariables] is how many recipe variables the cup changed from
+  /// its start point.
+  Future<List<EngineOption>> forCup(Cup cup, {int changedVariables = 0}) async {
+    final input = await inputFor(cup, changedVariables: changedVariables);
     return input == null ? const [] : engine.suggest(input);
   }
 
   /// The engine's view of [cup]'s bag and method, or null when the engine
   /// has nothing to read.
-  Future<EngineInput?> inputFor(Cup cup) async {
+  Future<EngineInput?> inputFor(Cup cup, {int changedVariables = 0}) async {
     final bagId = cup.bagId;
     final methodId = cup.methodId;
     if (cup.kind != CupKind.home || bagId == null || methodId == null) {
@@ -69,6 +71,7 @@ class SuggestionService {
         cup.brewedAt,
         freezes: await bags.freezePeriods(bagId),
       ),
+      changedVariables: changedVariables,
     );
   }
 

@@ -528,5 +528,49 @@
         "type": "int"
       }
     }
+  },
+  "startBest": "Best",
+  "startLast": "Last cup",
+  "startRecipe": "Recipe",
+  "startSuggestion": "Suggestion",
+  "startBlank": "Blank",
+  "startBestHint": "Best of this bag: {grade} on average over {count} cups",
+  "startLastHint": "Same as your last cup of this bag",
+  "startBlankHint": "Method defaults",
+  "chooseRecipe": "Choose a recipe",
+  "multiChange": "{count} things changed from the start: the next suggestion will be less sure.",
+  "changedValue": "changed",
+  "bestRecipe": "Best recipe",
+  "bestRecipeLine": "{method} · {grade} over {count} cups",
+  "brewBest": "Brew it",
+  "@startBestHint": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@multiChange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bestRecipeLine": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

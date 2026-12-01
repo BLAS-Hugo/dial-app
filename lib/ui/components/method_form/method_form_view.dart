@@ -29,6 +29,7 @@ class MethodFormView extends StatelessWidget {
     required this.values,
     required this.onChanged,
     this.errors = const {},
+    this.changed = const {},
   });
 
   final MethodForm form;
@@ -37,6 +38,9 @@ class MethodFormView extends StatelessWidget {
 
   /// From [MethodForm.validate]: highlighted tiles.
   final Map<String, String> errors;
+
+  /// Keys changed from the start point: their tiles are highlighted.
+  final Set<String> changed;
 
   /// Shown above "More": the 2x2 tiles, temperature and required fields.
   static bool isPrimary(VariableDef v) =>
@@ -80,6 +84,7 @@ class MethodFormView extends StatelessWidget {
         form: form,
         values: values,
         error: errors[v.key],
+        highlighted: changed.contains(v.key),
         onChanged: (value) => onChanged(v.key, value),
       ),
     );
@@ -183,6 +188,7 @@ class VariableField extends StatelessWidget {
     required this.onChanged,
     this.value,
     this.error,
+    this.highlighted = false,
   });
 
   final VariableDef def;
@@ -193,6 +199,9 @@ class VariableField extends StatelessWidget {
   /// Overrides `values[def.key]` (phase fields).
   final Object? value;
   final String? error;
+
+  /// Changed from the start point.
+  final bool highlighted;
 
   Object? get _value => value ?? values[def.key];
 
@@ -214,6 +223,7 @@ class VariableField extends StatelessWidget {
         selected: _value as String?,
         required: def.required,
         helper: helper,
+        highlighted: highlighted,
         onChanged: onChanged,
       ),
       VarType.boolean => SwitchListTile(
@@ -258,6 +268,7 @@ class VariableField extends StatelessWidget {
       value: v == null ? null : format(v.toDouble()),
       unit: unit,
       helper: helper,
+      highlighted: highlighted,
       onTap: () => unawaited(_editNumber(context, label, unit, format)),
     );
   }
@@ -314,6 +325,7 @@ class VariableField extends StatelessWidget {
     return ValueTile(
       label: label,
       value: selected?.name,
+      highlighted: highlighted,
       helper: helper ?? (options.isEmpty ? l10n.noGearOfType : null),
       onTap: options.isEmpty
           ? null
@@ -345,6 +357,7 @@ class _ChoiceField extends StatelessWidget {
     required this.required,
     required this.onChanged,
     this.helper,
+    this.highlighted = false,
   });
 
   static const chipLimit = 6;
@@ -355,6 +368,7 @@ class _ChoiceField extends StatelessWidget {
   final bool required;
   final ValueChanged<Object?> onChanged;
   final String? helper;
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -367,6 +381,7 @@ class _ChoiceField extends StatelessWidget {
         label: label,
         value: current?.label.of(locale),
         helper: helper,
+        highlighted: highlighted,
         onTap: () async {
           final picked = await showCatalogPicker(
             context,
@@ -382,11 +397,15 @@ class _ChoiceField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label,
+          highlighted
+              ? '$label · ${AppLocalizations.of(context).changedValue}'
+              : label,
           style: theme.textTheme.labelMedium?.copyWith(
-            color: helper == null
-                ? theme.colorScheme.onSurfaceVariant
-                : theme.colorScheme.error,
+            color: helper != null
+                ? theme.colorScheme.error
+                : highlighted
+                ? theme.colorScheme.secondary
+                : theme.colorScheme.onSurfaceVariant,
           ),
         ),
         const SizedBox(height: DialSpace.xs),

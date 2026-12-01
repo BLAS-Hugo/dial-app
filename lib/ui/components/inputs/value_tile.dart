@@ -14,6 +14,7 @@ class ValueTile extends StatelessWidget {
     this.unit,
     this.helper,
     this.onTap,
+    this.highlighted = false,
   });
 
   final String label;
@@ -23,6 +24,9 @@ class ValueTile extends StatelessWidget {
   final String? unit;
   final String? helper;
   final VoidCallback? onTap;
+
+  /// Changed from the brew's start point ("what changed").
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -34,13 +38,20 @@ class ValueTile extends StatelessWidget {
     return Semantics(
       button: onTap != null,
       label: label,
-      value: empty ? l10n.emptyValue : [value, unit].nonNulls.join(' '),
+      value: [
+        if (empty) l10n.emptyValue else [value, unit].nonNulls.join(' '),
+        if (highlighted) l10n.changedValue,
+      ].join(', '),
       excludeSemantics: true,
       child: Material(
-        color: scheme.surfaceContainerLow,
+        color: highlighted
+            ? scheme.secondaryContainer
+            : scheme.surfaceContainerLow,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(DialRadius.card),
-          side: BorderSide(color: scheme.outlineVariant),
+          side: highlighted
+              ? BorderSide(color: scheme.secondary, width: 2)
+              : BorderSide(color: scheme.outlineVariant),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

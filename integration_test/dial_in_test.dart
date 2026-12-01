@@ -4,6 +4,7 @@ import 'package:dial/core/di.dart';
 import 'package:dial/data/repositories/bags_repository.dart';
 import 'package:dial/data/repositories/beans_repository.dart';
 import 'package:dial/data/repositories/catalog_repositories.dart';
+import 'package:dial/data/repositories/cups_repository.dart';
 import 'package:dial/data/repositories/roasters_repository.dart';
 import 'package:dial/data/repositories/stock_repository.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
@@ -132,5 +133,62 @@ void main() {
     final picked = await getIt<SuggestionsRepository>().all();
     expect(picked.single.bagId, bag.id);
     expect(picked.single.ruleId, 'sour');
+  });
+
+  testWidgets('follow a suggestion, log, the outcome is recorded', (
+    tester,
+  ) async {
+    final bag = await seedBag();
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    Future<void> grade({required bool high}) async {
+      final f = find.byKey(const ValueKey('taste-grade'));
+      await waitFor(tester, f);
+      final rect = tester.getRect(f);
+      await tester.tapAt(
+        high
+            ? rect.centerRight - const Offset(2, 0)
+            : rect.centerLeft + const Offset(2, 0),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    // A sour cup with a low grade; pick "grind finer".
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'method-v60');
+    await tapKey(tester, 'log-next');
+    await grade(high: false);
+    await tapKey(tester, 'flag-sour');
+    await tapKey(tester, 'log-save');
+    await tapKey(tester, 'suggestion-0');
+    await waitFor(tester, find.text('Your next cup of this bag starts here'));
+    await tapKey(tester, 'log-done');
+    await waitFor(tester, find.byKey(const ValueKey('log-done')), gone: true);
+
+    // The next cup starts from it, and tastes better.
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'method-v60');
+    final chip = tester.widget<ChoiceChip>(
+      find.byKey(const ValueKey('start-suggestion')),
+    );
+    expect(chip.selected, isTrue);
+    await tapKey(tester, 'log-next');
+    await grade(high: true);
+    await tapKey(tester, 'log-save');
+    await waitFor(tester, find.text('Cup logged'));
+
+    final s = (await getIt<SuggestionsRepository>().all()).single;
+    final followed = await getIt<CupsRepository>().byId(s.followedByCupId!);
+    expect(followed!.bagId, bag.id);
+    expect(followed.startKind, StartKind.suggestion);
+    expect(followed.grindSetting, 96);
+    expect(s.outcome, SuggestionOutcome.better);
+    expect(await getIt<SuggestionsRepository>().gate(), (
+      followed: 1,
+      better: 1,
+    ));
   });
 }

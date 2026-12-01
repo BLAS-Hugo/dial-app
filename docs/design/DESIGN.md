@@ -90,7 +90,9 @@ Recipes (B1, `lib/ui/screens/recipes/`): Gear tab → Recipes lists each method'
 
 Engine (B2, `packages/coffee_engine`, pure Dart): reads the latest cups of a bag on a method (flags first, attributes otherwise) and offers 1 to 3 options, each changing one variable with its reason and confidence. Rules live in `defaultEngineConfig`; options only cover what the gear can change (no temperature on a basic kettle), never repeat a direction that made the bag worse ("back to best" instead), rest very fresh bags first and grind finer first when stale. Milk drinks count only with a flag. `SuggestionService` maps rows in. After saving, the log sheet shows the options as `SuggestionCard`s; tapping one records it in `suggestions` as the next start. Cups with nothing to fix close the sheet as before.
 
-Next: `FlavourWheel` (radial), `RecipeChip`, `StatTile`.
+Start points (B3): the brew step opens with start chips (best, last, recipe, suggestion, blank; only those that exist). A picked suggestion is the default, then the last cup, then the method's recipe; "Choose a recipe" switches recipe. Tiles changed from the start are highlighted, and more than one recipe change shows a warning and lowers the next suggestion's confidence (outcomes such as total time don't count). The best recipe (best mean grade over at least 2 cups at the same recipe) is pinned on the bean and on each bag, with "Brew it". A cup that starts from a suggestion marks it followed with an outcome (better, same, worse) against the cup it followed; `SuggestionsRepository.gate()` gives the MVP-b gate metric. Logic in `lib/domain/cups/start_points.dart`.
+
+Next: `FlavourWheel` (radial), `StatTile`.
 
 ## Platform behaviours
 

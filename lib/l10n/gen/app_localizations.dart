@@ -1393,6 +1393,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 pour} other{{count} pours}}'**
   String pourCount(int count);
+
+  /// No description provided for @startBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get startBest;
+
+  /// No description provided for @startLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last cup'**
+  String get startLast;
+
+  /// No description provided for @startRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe'**
+  String get startRecipe;
+
+  /// No description provided for @startSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion'**
+  String get startSuggestion;
+
+  /// No description provided for @startBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank'**
+  String get startBlank;
+
+  /// No description provided for @startBestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Best of this bag: {grade} on average over {count} cups'**
+  String startBestHint(String grade, int count);
+
+  /// No description provided for @startLastHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as your last cup of this bag'**
+  String get startLastHint;
+
+  /// No description provided for @startBlankHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Method defaults'**
+  String get startBlankHint;
+
+  /// No description provided for @chooseRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a recipe'**
+  String get chooseRecipe;
+
+  /// No description provided for @multiChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} things changed from the start: the next suggestion will be less sure.'**
+  String multiChange(int count);
+
+  /// No description provided for @changedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'changed'**
+  String get changedValue;
+
+  /// No description provided for @bestRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Best recipe'**
+  String get bestRecipe;
+
+  /// No description provided for @bestRecipeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{method} · {grade} over {count} cups'**
+  String bestRecipeLine(String method, String grade, int count);
+
+  /// No description provided for @brewBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Brew it'**
+  String get brewBest;
 }
 
 class _AppLocalizationsDelegate

@@ -29,6 +29,22 @@ class OptionFormat {
   final String tempUnit;
 }
 
+/// A stored option (`suggestions.payloadJson`) back as an engine option,
+/// to show it again.
+EngineOption optionFromPayload(Map<String, dynamic> p, String ruleId) =>
+    EngineOption(
+      variable: Variable.values.byName(p['variable'] as String),
+      direction: p['direction'] as int? ?? 0,
+      towards: p['towards'] as String?,
+      from: p['from'],
+      to: p['to'],
+      cupId: p['cupId'] as String?,
+      reason: Reason(ruleId: ruleId),
+      confidence: Confidence.values.byName(
+        p['confidence'] as String? ?? 'tentative',
+      ),
+    );
+
 String _g(num v) =>
     v == v.roundToDouble() ? v.round().toString() : v.toStringAsFixed(1);
 
