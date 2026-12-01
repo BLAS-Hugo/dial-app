@@ -25,6 +25,16 @@ void main() {
         expect(t.flavour.keys.toSet(), FlavourFamily.values.toSet());
       });
 
+      test('roast ramp has 6 steps, light to dark', () {
+        expect(t.roast, hasLength(6));
+        for (var i = 1; i < 6; i++) {
+          expect(
+            t.roast[i].computeLuminance(),
+            lessThan(t.roast[i - 1].computeLuminance()),
+          );
+        }
+      });
+
       test('text roles meet WCAG AA (4.5:1)', () {
         expect(_contrast(s.onSurface, s.surface), greaterThan(4.5));
         expect(_contrast(s.onSurfaceVariant, s.surface), greaterThan(4.5));
