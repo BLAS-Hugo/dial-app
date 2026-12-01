@@ -89,6 +89,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Gear'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Guided tasting'),
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     // Gear has several switches: read the guided tasting one.
     final tile = tester.widget<SwitchListTile>(
       find.ancestor(

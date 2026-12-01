@@ -48,12 +48,16 @@ void main() {
 
     await tester.tap(find.text('Gear'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Dark'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
     expect(getIt<SettingsStore>().themeMode.value, ThemeMode.dark);
     final ctx = tester.element(find.byType(Scaffold).first);
     expect(Theme.of(ctx).brightness, Brightness.dark);
 
+    await tester.ensureVisible(find.text('Français'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Français'));
     await tester.pumpAndSettle();
     expect(find.text('Matériel'), findsWidgets);

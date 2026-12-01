@@ -1057,4 +1057,123 @@ class AppLocalizationsFr extends AppLocalizations {
   String hitRateLine(int better, int followed) {
     return 'a marché $better fois sur $followed pour vous';
   }
+
+  @override
+  String get methodsTitle => 'Méthodes';
+
+  @override
+  String get methodsHint => 'Ajoutez vos champs, ou un nouvel appareil';
+
+  @override
+  String get newMethod => 'Nouvelle méthode';
+
+  @override
+  String get editMethod => 'Modifier la méthode';
+
+  @override
+  String get methodName => 'Nom';
+
+  @override
+  String get methodBase => 'Part de';
+
+  @override
+  String get baseFilter => 'Filtre';
+
+  @override
+  String get baseEspresso => 'Espresso';
+
+  @override
+  String get builtInFields => 'Champs intégrés';
+
+  @override
+  String get yourFields => 'Vos champs';
+
+  @override
+  String get noCustomFields => 'Aucun pour l\'instant';
+
+  @override
+  String get addField => 'Ajouter un champ';
+
+  @override
+  String get editField => 'Modifier le champ';
+
+  @override
+  String get removeField => 'Retirer';
+
+  @override
+  String get fieldLabel => 'Libellé';
+
+  @override
+  String get fieldTypeNumber => 'Nombre';
+
+  @override
+  String get fieldTypeChoice => 'Choix';
+
+  @override
+  String get fieldTypeYesNo => 'Oui / non';
+
+  @override
+  String get fieldUnit => 'Unité (facultatif)';
+
+  @override
+  String get fieldMin => 'Min (facultatif)';
+
+  @override
+  String get fieldMax => 'Max (facultatif)';
+
+  @override
+  String get fieldStep => 'Précision';
+
+  @override
+  String get fieldOptions => 'Options';
+
+  @override
+  String get addOption => 'Ajouter une option';
+
+  @override
+  String optionN(int n) {
+    return 'Option $n';
+  }
+
+  @override
+  String get labelTaken => 'Un autre champ porte ce nom';
+
+  @override
+  String get rangeInvalid => 'Le min doit être inférieur au max';
+
+  @override
+  String get optionsFew => 'Au moins 2 options';
+
+  @override
+  String get optionsDuplicate => 'Deux options ont le même nom';
+
+  @override
+  String get migrateTitle => 'Effacer des valeurs enregistrées ?';
+
+  @override
+  String migrateBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tasses ont des valeurs que vous avez retirées. Elles seront effacées.',
+      one: '1 tasse a une valeur que vous avez retirée. Elle sera effacée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrateConfirm => 'Effacer et enregistrer';
+
+  @override
+  String yourFieldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count champs à vous',
+      one: '1 champ à vous',
+      zero: 'Champs intégrés seulement',
+    );
+    return '$_temp0';
+  }
 }
