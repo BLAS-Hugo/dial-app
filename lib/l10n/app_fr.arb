@@ -24,5 +24,8 @@
   "languageSystem": "Système",
   "ratingLabel": "Noté {value} sur 5",
   "search": "Rechercher",
-  "noMatches": "Aucun résultat pour « {query} »"
+  "noMatches": "Aucun résultat pour « {query} »",
+  "settingsTasting": "Dégustation",
+  "guidedTasting": "Dégustation guidée",
+  "guidedTastingHint": "Noter les 8 attributs après chaque tasse"
 }

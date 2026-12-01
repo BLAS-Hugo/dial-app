@@ -60,6 +60,33 @@ void main() {
     expect(await templates(), catalog.recipes.length);
   });
 
+  testWidgets('settings survive an app restart', (tester) async {
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Gear'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Guided tasting'));
+    await tester.pumpAndSettle();
+    await getIt<SettingsStore>().flushed;
+
+    // Restart: drop every service, close the database, start again.
+    await tester.pumpWidget(const SizedBox());
+    await getIt.reset();
+    await bootstrap();
+    expect(getIt<SettingsStore>().guidedTasting.value, isTrue);
+
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Gear'));
+    await tester.pumpAndSettle();
+    final tile = tester.widget<SwitchListTile>(find.byType(SwitchListTile));
+    expect(tile.value, isTrue);
+
+    // Leave the device as it was.
+    getIt<SettingsStore>().guidedTasting.value = false;
+    await getIt<SettingsStore>().flushed;
+  });
+
   testWidgets('domain data persists in the on-device database', (tester) async {
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();

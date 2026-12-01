@@ -247,6 +247,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing matches “{query}”'**
   String noMatches(String query);
+
+  /// No description provided for @settingsTasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasting'**
+  String get settingsTasting;
+
+  /// No description provided for @guidedTasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided tasting'**
+  String get guidedTasting;
+
+  /// No description provided for @guidedTastingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Score all 8 attributes after each cup'**
+  String get guidedTastingHint;
 }
 
 class _AppLocalizationsDelegate
