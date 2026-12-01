@@ -86,6 +86,8 @@ Journal (A11): `CupCard` (bean or café, roaster and method, time, rating, flags
 
 Data (A12, Gear tab, under Settings): "Back up now" shares a versioned JSON file (`dial-backup`, every table, soft-deleted rows included) through the share sheet, "Export cups (CSV)" shares one row per cup with readable names, "Restore a backup" picks a JSON file, shows what it holds and asks before writing. Restore only runs into an empty journal, so it never merges or overwrites; the empty journal also offers it.
 
+Recipes (B1, `lib/ui/screens/recipes/`): Gear tab → Recipes lists each method's recipes. `PourGuideScreen` has ratio and total pickers (dose for fixed-dose espresso recipes), a `PourChart` (`CustomPainter`: solid pours, dashed waits, valve markers for the Switch) and the phase list. "Brew with this recipe" opens the log at the brew step with the resolved dose, water, time, bloom and phases; the cup starts from `recipe`. Logic in `lib/domain/recipes/pour_guide.dart` (`PourGuide.resolve`).
+
 Next: `FlavourWheel` (radial), `RecipeChip`, `SuggestionCard`, `StatTile`.
 
 ## Platform behaviours

@@ -1,0 +1,102 @@
+import 'package:dial/app.dart';
+import 'package:dial/core/db/app_database.dart';
+import 'package:dial/core/di.dart';
+import 'package:dial/data/repositories/bags_repository.dart';
+import 'package:dial/data/repositories/beans_repository.dart';
+import 'package:dial/data/repositories/catalog_repositories.dart';
+import 'package:dial/data/repositories/roasters_repository.dart';
+import 'package:dial/data/repositories/stock_repository.dart';
+import 'package:dial/domain/catalog/seed_catalog.dart';
+import 'package:dial/domain/gear/gear_capabilities.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+/// Phase B flows (the dial-in) on a real device, with the on-device
+/// database restored after each test.
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  useDeviceDatabaseSnapshot();
+
+  /// The K6 and a fresh 250 g bag.
+  Future<Bag> seedBag() async {
+    final catalog = getIt<SeedCatalog>();
+    await getIt<GearRepository>().insert(
+      GearDraft.fromPreset(
+        catalog.gearPresets.firstWhere((p) => p.code == 'kingrinder_k6'),
+        french: false,
+      ).toCompanion(),
+    );
+    final roaster = await getIt<RoastersRepository>().create(
+      name: 'Integration roaster',
+    );
+    final bean = await getIt<BeansRepository>().insert(
+      BeansCompanion.insert(roasterId: roaster.id, name: 'Integration bean'),
+    );
+    return getIt<BagsRepository>().create(
+      beanId: bean.id,
+      roastDate: DateTime(2026, 11, 20),
+      initialWeightG: 250,
+    );
+  }
+
+  Future<void> tapKey(WidgetTester t, String key) async {
+    final f = find.byKey(ValueKey(key));
+    await waitFor(t, f);
+    await t.ensureVisible(f);
+    await t.pumpAndSettle();
+    await t.tap(f);
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('pour guide: 500 g double bloom, brew, the cup carries it', (
+    tester,
+  ) async {
+    final bag = await seedBag();
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Gear'));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'open-recipes');
+    await tapKey(tester, 'recipe-v60_double_bloom_single_pour');
+
+    // Total water: 500 g on the numpad.
+    await tapKey(tester, 'guide-total');
+    await tapKey(tester, 'quick-number-value');
+    for (final k in ['5', '0', '0']) {
+      await tester.tap(find.byKey(ValueKey('numpad-$k')));
+    }
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('to 60 g'), findsOneWidget);
+    expect(find.text('to 120 g'), findsOneWidget);
+    expect(find.text('to 500 g'), findsOneWidget);
+
+    await tapKey(tester, 'guide-brew');
+    await tapKey(tester, 'log-next');
+    await tapKey(tester, 'log-save');
+    await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
+
+    final db = getIt<AppDatabase>();
+    final cup = await (db.select(
+      db.cups,
+    )..where((c) => c.bagId.equals(bag.id))).getSingle();
+    final recipe = await getIt<RecipesRepository>().byCode(
+      'v60_double_bloom_single_pour',
+    );
+    expect(cup.startKind, StartKind.recipe);
+    expect(cup.startRefId, recipe!.id);
+    expect(cup.doseG, 29.9);
+    expect(cup.waterOrYieldG, 500);
+    expect(cup.totalTimeS, 210);
+    expect(cup.valuesJson, contains('"bloom_water_g":60'));
+    expect(
+      await getIt<StockRepository>().remainingG(bag.id),
+      closeTo(220.1, 0.001),
+    );
+  });
+}

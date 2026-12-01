@@ -13,6 +13,7 @@ import '../../../domain/catalog/seed_catalog.dart';
 import '../../../domain/cups/cup_values.dart';
 import '../../../domain/cups/prefill.dart';
 import '../../../domain/methods/method_form.dart';
+import '../../../domain/recipes/pour_guide.dart';
 import '../../../domain/tasting/tasting.dart';
 
 /// A bag offered in the "what" step.
@@ -66,6 +67,10 @@ class LogCupController {
 
   /// The cup being edited; null when logging a new one.
   Cup? editing;
+
+  /// "Brew with this recipe": the recipe and its resolved guide. Kept
+  /// while the flow is open, so picking another bag keeps the recipe.
+  ({Recipe recipe, PourGuide guide})? _brew;
 
   Future<void> load({bool done = true}) async {
     final choices = [
@@ -153,6 +158,16 @@ class LogCupController {
 
   MethodDefinition? get cafeMethod => _cafe;
 
+  /// Opens the brew step with [recipe] resolved through [guide], on the
+  /// preselected bag.
+  Future<void> startFromGuide(Recipe recipe, PourGuide guide) async {
+    await load(done: false);
+    _brew = (recipe: recipe, guide: guide);
+    final m = await getIt<MethodsRepository>().byId(recipe.methodId);
+    if (m != null) await pickMethod(m);
+    loading.value = false;
+  }
+
   /// Picks a method, prefills the brew and moves to step 2.
   Future<void> pickMethod(MethodDefinition m) async {
     final f = MethodForm.fromDefinition(
@@ -163,6 +178,7 @@ class LogCupController {
     final cups = getIt<CupsRepository>();
     final settings = getIt<SettingsStore>();
     final bag = bagId.value;
+    final brew = _brew?.recipe.methodId == m.id ? _brew : null;
     final p = m.kind == MethodKind.cafe
         ? Prefill(f.defaults(), StartKind.blank)
         : prefill(
@@ -172,10 +188,15 @@ class LogCupController {
                 ? null
                 : await cups.lastFor(bagId: bag, methodId: m.id),
             lastSameMethod: await cups.lastForMethod(m.id),
-            recipe: await getIt<RecipesRepository>().defaultFor(
-              m.id,
-              seedOrder: [for (final r in getIt<SeedCatalog>().recipes) r.code],
-            ),
+            recipe:
+                brew?.recipe ??
+                await getIt<RecipesRepository>().defaultFor(
+                  m.id,
+                  seedOrder: [
+                    for (final r in getIt<SeedCatalog>().recipes) r.code,
+                  ],
+                ),
+            guide: brew?.guide,
             lastPaperId: settings.lastPaperId.value,
             lastWaterId: settings.lastWaterId.value,
           );
