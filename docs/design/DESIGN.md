@@ -1,0 +1,87 @@
+# Dial design foundations
+
+Approved direction: [`ui-direction.html`](ui-direction.html) (open it in a browser; the second phone is clickable).
+
+## Principles
+
+1. **Fewest taps.** Every flow has a minimal path. Depth (paper, water, pours, the 8 tasting attributes, the full flavour wheel) is opt-in behind "More" expanders.
+2. **No prefill from the last cup.** Values come from a saved recipe or the method default. "Brew this again" on a past cup is the only explicit copy.
+3. **One branded UI, platform behaviours.** Same layout, colours and components on iOS and Android. Only what users feel follows the OS (see table below).
+4. **Untappd-level fun, café calm.** Visual cards, ratings as beans, fun stats; subtle motion, no bounce.
+
+## Colour
+
+Hand-written `ColorScheme`s in `lib/theme/dial_palette.dart` (not `fromSeed`, which turns terracotta into salmon). Extra roles live in the `DialTokens` theme extension.
+
+| Role | Light | Dark | Use |
+|---|---|---|---|
+| `surface` | `#F5EDE1` cream | `#17110D` roasted | Scaffold |
+| `surfaceContainerLow` | `#FFF9F1` paper | `#221913` | Cards, sheets, bottom bar |
+| `surfaceContainerHigh` | `#EFE3D2` | `#2D221B` | Tonal buttons, keys |
+| `onSurface` | `#2A1A12` espresso | `#F3E7D8` | Text |
+| `onSurfaceVariant` | `#6B5647` | `#B9A593` | Secondary text, labels |
+| `outlineVariant` | `#E2D3BF` | `#3A2D24` | Card borders, dividers |
+| `primary` | `#B0452A` terracotta | `#E5825D` ember | Main actions, selected chips |
+| `secondary` | `#4F6E4B` sage | `#94B68F` | Positive / suggestions |
+| `tertiary` | `#B57A12` crema | `#E3B04B` | Ratings |
+| `DialTokens.flag` | `#F6D9CC` | `#4A2619` | Taste flags (sour, bitter, light, heavy) |
+| `DialTokens.flavour[family]` | muted hue per family | lighter hue | Flavour chips and wheel |
+| `DialTokens.roast[value - 1]` | 6-step tan to dark brown | lifted for dark ground | Roast step swatches (seed `roast_levels` values 1 to 6) |
+
+Rules: colours never live in data (seed files reference `FlavourFamily.id`, the theme maps it to a colour). Text roles are tested at WCAG AA 4.5:1 in `test/theme/tokens_test.dart`.
+
+## Type
+
+Bundled (works offline, identical on both OSes): **Fraunces** 500/600/700 for screen titles and bean names, **Inter** 400 to 700 for UI. Brew values use tabular figures (`style.tabular`, `DialTextStyles.value`).
+
+| Style | Font | Size |
+|---|---|---|
+| displaySmall | Fraunces 600 | 32 |
+| headlineMedium / Small | Fraunces 600 | 28 / 24 |
+| titleLarge | Fraunces 600 | 22 |
+| titleMedium | Inter 600 | 16 |
+| bodyLarge / Medium | Inter 400 | 16 / 14 |
+| labelMedium | Inter 600 | 13 |
+
+## Shape, space, motion
+
+- Radius: 12 chips and keys, 16 buttons, 18 cards and tiles, 24 sheets (`DialRadius`).
+- Spacing: 4 pt grid, 4/8/12/16/24/32 (`DialSpace`).
+- Touch targets: 44 minimum (`kDialMinTarget`).
+- Elevation: none. Borders and tonal surfaces instead of shadows.
+- Motion: ~220 ms ease. Haptic selection tick on each step/click change (`DialHaptics.tick`), light impact on save.
+
+## Navigation
+
+Custom bottom bar on both OSes: Journal, Beans, **[+ log a cup]**, Insights, Gear. The centre button opens the log flow as a full-height sheet.
+
+## Log-a-cup flow (minimal path: 4 taps)
+
+1. **What**: most recent open bag preselected; tap a method chip (V60, Switch, Espresso, Café) and the flow moves on by itself. Café skips step 2.
+2. **Brew**: 2x2 value tiles (grind, dose, water/yield, total time) prefilled from recipe or method default. Tap a tile: `QuickNumberSheet` with ± steppers (1 click, 0.1 g, 1 g, 5 s; long-press repeats) and a numpad for exact values. "More" expander for paper, water, pours/phases, espresso preinfusion and pressure.
+3. **Taste**: overall rating in beans (0.25 steps, drag), quick flags, roaster notes as dashed suggestion chips (one tap to confirm), other flavours via family chips that drill down; full wheel behind "More flavours". "Guided tasting" (8 attributes, 1 to 5 in 0.5 steps) is a setting and an inline expander.
+4. **Save**: confirmation with at most one suggestion and its reason.
+
+Grind is always shown as `rotation.click` (`GrindNotation`, K6 = 60 clicks/rotation, so 80 clicks is `1.20`), with the raw click count as helper text.
+
+## Empty states
+
+One illustration style (`EmptyState`), one primary action, a no-setup way out (e.g. "Log a café cup"), optional import link.
+
+## Component inventory
+
+Done in this PR: `DialTheme`, `DialTokens`, `DialBottomBar`, `EmptyState`, `BeanRating` (display), `GrindNotation`, `showDialSheet`, `DialHaptics`.
+
+Next: `ValueTile`, `QuickNumberSheet`, `BeanRatingInput`, `AttributeScale`, `FlagChip`, `FlavourPicker`, `FlavourWheel`, `BagCard`, `StockBar`, `CupCard`, `MethodChip`, `RecipeChip`, `SuggestionCard`, `StatTile`, `StepHeader`, `MoreSection`, `AdaptiveDatePicker`.
+
+## Platform behaviours
+
+| Element | iOS | Android |
+|---|---|---|
+| Page transition / back | Cupertino slide, edge swipe | M3 predictive back |
+| Bottom bar | Same widget, no ink splash | Same widget, ripple |
+| Dialogs | `showAdaptiveDialog` (Cupertino alert) | M3 `AlertDialog` |
+| Date and time | `CupertinoDatePicker` in a sheet | M3 date picker |
+| Switches, sliders, spinners | `.adaptive` constructors | `.adaptive` constructors |
+| Scroll | Bouncing | Clamping + stretch |
+| Fonts | Bundled Fraunces + Inter | Same |

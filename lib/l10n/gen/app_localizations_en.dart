@@ -1,0 +1,85 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Dial';
+
+  @override
+  String get navJournal => 'Journal';
+
+  @override
+  String get navBeans => 'Beans';
+
+  @override
+  String get navInsights => 'Insights';
+
+  @override
+  String get navGear => 'Gear';
+
+  @override
+  String get logCup => 'Log a cup';
+
+  @override
+  String get emptyJournalTitle => 'Your first cup starts with a bag';
+
+  @override
+  String get emptyJournalBody =>
+      'Add the beans you have open. Roaster, name and roast date are enough, the rest can wait.';
+
+  @override
+  String get addBag => 'Add a bag';
+
+  @override
+  String get logCafeCup => 'Log a café cup';
+
+  @override
+  String get importBackup => 'Import a backup';
+
+  @override
+  String get emptyBeansTitle => 'No beans yet';
+
+  @override
+  String get emptyBeansBody =>
+      'Bags you add show up here with what is left in each.';
+
+  @override
+  String get emptyInsightsTitle => 'Nothing to learn from yet';
+
+  @override
+  String get emptyInsightsBody =>
+      'Log a few cups and Dial starts spotting what works for each bag.';
+
+  @override
+  String get comingSoon => 'Coming in the next PR.';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String ratingLabel(String value) {
+    return 'Rated $value out of 5';
+  }
+}
