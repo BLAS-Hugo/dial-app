@@ -38,6 +38,7 @@ class DialTokens extends ThemeExtension<DialTokens> {
     required this.stockOk,
     required this.stockLow,
     required this.flavour,
+    required this.roast,
     required this.motion,
   });
 
@@ -61,6 +62,10 @@ class DialTokens extends ThemeExtension<DialTokens> {
 
   /// One muted hue per flavour family.
   final Map<FlavourFamily, Color> flavour;
+
+  /// Roast ramp, one colour per seed roast step (very_light 1 .. dark 6).
+  /// Index with `roast[value - 1]`.
+  final List<Color> roast;
 
   /// Default duration for UI transitions.
   final Duration motion;
@@ -88,6 +93,14 @@ class DialTokens extends ThemeExtension<DialTokens> {
       FlavourFamily.sourFermented: Color(0xFF8A8A1F),
       FlavourFamily.other: Color(0xFF7A6E66),
     },
+    roast: const [
+      Color(0xFFD9B98C),
+      Color(0xFFC49563),
+      Color(0xFFA6713F),
+      Color(0xFF85532B),
+      Color(0xFF603A1E),
+      Color(0xFF3D2414),
+    ],
     motion: const Duration(milliseconds: 220),
   );
 
@@ -111,6 +124,14 @@ class DialTokens extends ThemeExtension<DialTokens> {
       FlavourFamily.sourFermented: Color(0xFFCFCB63),
       FlavourFamily.other: Color(0xFFB3A79D),
     },
+    roast: const [
+      Color(0xFFE8CFA6),
+      Color(0xFFD6AE7C),
+      Color(0xFFBF8D58),
+      Color(0xFFA0703F),
+      Color(0xFF80552E),
+      Color(0xFF5F3E22),
+    ],
     motion: const Duration(milliseconds: 220),
   );
 
@@ -125,6 +146,7 @@ class DialTokens extends ThemeExtension<DialTokens> {
     Color? stockOk,
     Color? stockLow,
     Map<FlavourFamily, Color>? flavour,
+    List<Color>? roast,
     Duration? motion,
   }) {
     return DialTokens(
@@ -137,6 +159,7 @@ class DialTokens extends ThemeExtension<DialTokens> {
       stockOk: stockOk ?? this.stockOk,
       stockLow: stockLow ?? this.stockLow,
       flavour: flavour ?? this.flavour,
+      roast: roast ?? this.roast,
       motion: motion ?? this.motion,
     );
   }
@@ -158,6 +181,9 @@ class DialTokens extends ThemeExtension<DialTokens> {
         for (final f in FlavourFamily.values)
           f: c(flavour[f]!, other.flavour[f]!),
       },
+      roast: [
+        for (var i = 0; i < roast.length; i++) c(roast[i], other.roast[i]),
+      ],
       motion: Duration(
         milliseconds: lerpDouble(
           motion.inMilliseconds,

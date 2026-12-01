@@ -26,6 +26,7 @@ Hand-written `ColorScheme`s in `lib/theme/dial_palette.dart` (not `fromSeed`, wh
 | `tertiary` | `#B57A12` crema | `#E3B04B` | Ratings |
 | `DialTokens.flag` | `#F6D9CC` | `#4A2619` | Taste flags (sour, bitter, light, heavy) |
 | `DialTokens.flavour[family]` | muted hue per family | lighter hue | Flavour chips and wheel |
+| `DialTokens.roast[value - 1]` | 6-step tan to dark brown | lifted for dark ground | Roast step swatches (seed `roast_levels` values 1 to 6) |
 
 Rules: colours never live in data (seed files reference `FlavourFamily.id`, the theme maps it to a colour). Text roles are tested at WCAG AA 4.5:1 in `test/theme/tokens_test.dart`.
 
