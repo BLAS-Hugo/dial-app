@@ -14,6 +14,7 @@ import 'package:dial/l10n/gen/app_localizations.dart';
 import 'package:dial/theme/dial_theme.dart';
 import 'package:dial/ui/components/method_form/method_form_view.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
+import 'package:drift/drift.dart' show BooleanExpressionOperators;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -355,6 +356,93 @@ void main() {
     });
   });
 
+  testWidgets('log a V60 cup and a café cup end to end', (tester) async {
+    final catalog = getIt<SeedCatalog>();
+    final k6Preset = catalog.gearPresets.firstWhere(
+      (p) => p.code == 'kingrinder_k6',
+    );
+    final k6 = await getIt<GearRepository>().insert(
+      GearDraft.fromPreset(k6Preset, french: false).toCompanion(),
+    );
+    final roaster = await getIt<RoastersRepository>().create(
+      name: 'Integration roaster',
+    );
+    final bean = await getIt<BeansRepository>().insert(
+      BeansCompanion.insert(roasterId: roaster.id, name: 'Integration bean'),
+    );
+    final bag = await getIt<BagsRepository>().create(
+      beanId: bean.id,
+      roastDate: DateTime(2026, 11, 20),
+      initialWeightG: 250,
+    );
+
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    // V60: log button, method chip, save.
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    expect(find.text('Integration bean'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('method-v60')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('log-save')));
+    await tester.pumpAndSettle();
+    expect(find.text('Cup logged'), findsOneWidget);
+    expect(await getIt<StockRepository>().remainingG(bag.id), 235);
+
+    // Café: venue and drink, no stock change.
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('method-cafe')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('log-venue')),
+      'Integration café',
+    );
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Drink'));
+    await tester.tap(find.text('Drink'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'flat');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Flat white'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('log-save')));
+    await tester.pumpAndSettle();
+    expect(await getIt<StockRepository>().remainingG(bag.id), 235);
+
+    final db = getIt<AppDatabase>();
+    final cups =
+        await (db.select(db.cups)..where(
+              (t) => t.bagId.equals(bag.id) | t.kind.equalsValue(CupKind.cafe),
+            ))
+            .get();
+    final home = cups.singleWhere((c) => c.kind == CupKind.home);
+    expect(home.grinderId, k6.id);
+    expect(home.doseG, 15);
+    final cafe = cups.singleWhere((c) => c.kind == CupKind.cafe);
+    expect(cafe.drinkType, 'flat_white');
+
+    // Leave the device database as it was.
+    await db.transaction(() async {
+      final ids = [for (final c in cups) c.id];
+      await (db.delete(
+        db.stockMovements,
+      )..where((t) => t.bagId.equals(bag.id))).go();
+      await (db.delete(db.cups)..where((t) => t.id.isIn(ids))).go();
+      await (db.delete(
+        db.venues,
+      )..where((t) => t.name.equals('Integration café'))).go();
+      await (db.delete(db.bags)..where((t) => t.id.equals(bag.id))).go();
+      await (db.delete(db.beans)..where((t) => t.id.equals(bean.id))).go();
+      await (db.delete(
+        db.roasters,
+      )..where((t) => t.id.equals(roaster.id))).go();
+      await (db.delete(db.gear)..where((t) => t.id.equals(k6.id))).go();
+    });
+  });
+
   testWidgets('every tab is reachable from the bottom bar', (tester) async {
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();
@@ -402,6 +490,6 @@ void main() {
 
     await tester.tap(find.byTooltip('Log a cup'));
     await tester.pumpAndSettle();
-    expect(find.text('Coming in the next PR.'), findsOneWidget);
+    expect(find.text('What are you brewing?'), findsOneWidget);
   });
 }

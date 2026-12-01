@@ -318,7 +318,9 @@ class MethodForm {
         // A choice with no options available cannot be required.
         final noOptions =
             v.type == VarType.choice && optionsFor(v, values).isEmpty;
-        if (v.required && !noOptions) errors[v.key] = 'required';
+        // Neither can gear the user does not own yet.
+        final noGear = v.type == VarType.gearRef && gearOptions(v).isEmpty;
+        if (v.required && !noOptions && !noGear) errors[v.key] = 'required';
         continue;
       }
       if (v.isNumeric && value is num) {

@@ -15,7 +15,6 @@
   "emptyBeansBody": "Les paquets ajoutés apparaissent ici avec ce qu'il reste dans chacun.",
   "emptyInsightsTitle": "Rien à analyser pour l'instant",
   "emptyInsightsBody": "Notez quelques tasses et Dial repérera ce qui marche pour chaque paquet.",
-  "comingSoon": "Arrive dans la prochaine PR.",
   "settingsAppearance": "Apparence",
   "themeSystem": "Système",
   "themeLight": "Clair",
@@ -128,5 +127,11 @@
   "grindClicks": "{count, plural, =1{1 clic} other{{count} clics}}",
   "phaseNumber": "Phase {number}",
   "removePhase": "Retirer la phase",
-  "addPhase": "Ajouter une phase"
+  "addPhase": "Ajouter une phase",
+  "logStepWhat": "Qu'est-ce que vous préparez ?",
+  "logNoBag": "Aucun paquet ouvert. Les tasses maison ne changeront aucun stock.",
+  "logBag": "Paquet",
+  "logMethod": "Méthode",
+  "logVenue": "Où ?",
+  "cupLogged": "Tasse enregistrée"
 }

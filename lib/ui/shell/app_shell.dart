@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/gen/app_localizations.dart';
-import '../../theme/adaptive.dart';
-import '../../theme/dial_tokens.dart';
 import '../screens/beans/beans_screen.dart';
 import '../screens/gear/gear_screen.dart';
 import '../screens/insights_screen.dart';
 import '../screens/journal_screen.dart';
+import '../screens/log/log_cup_sheet.dart';
 import 'dial_bottom_bar.dart';
 
 class AppShell extends StatefulWidget {
@@ -19,28 +18,13 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
-  void _openLog() {
+  Future<void> _openLog() async {
+    final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context);
-    showDialSheet<void>(
-      context,
-      builder: (context) => Padding(
-        padding: const EdgeInsets.fromLTRB(
-          DialSpace.l,
-          0,
-          DialSpace.l,
-          DialSpace.xxl,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.logCup, style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: DialSpace.s),
-            Text(l10n.comingSoon),
-          ],
-        ),
-      ),
-    );
+    final cup = await showLogCup(context);
+    if (cup != null) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.cupLogged)));
+    }
   }
 
   @override

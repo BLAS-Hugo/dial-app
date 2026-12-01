@@ -22,6 +22,42 @@ class MethodsRepository
   Future<MethodDefinition?> byCode(String code) => (db.select(
     db.methodDefinitions,
   )..where((t) => t.code.equals(code))).getSingleOrNull();
+
+  /// Methods offered when logging: built-ins in [seedOrder] (their codes
+  /// as listed in `methods.json`), then custom ones oldest first. Café is
+  /// logged separately, so it is left out.
+  ///
+  /// Ids alone can't give the order: UUID v7 is only ordered across
+  /// milliseconds, and the seed importer inserts many rows in one.
+  Future<List<MethodDefinition>> forLogging({
+    List<String> seedOrder = const [],
+  }) async {
+    final rows =
+        await (db.select(db.methodDefinitions)
+              ..where(
+                (t) =>
+                    t.deletedAt.isNull() &
+                    t.kind.equalsValue(MethodKind.cafe).not(),
+              )
+              ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]))
+            .get();
+    int rank(MethodDefinition m) {
+      final i = m.code == null ? -1 : seedOrder.indexOf(m.code!);
+      return i < 0 ? seedOrder.length : i;
+    }
+
+    return sortedByRank(rows, rank);
+  }
+}
+
+/// Stable sort by [rank], keeping the incoming order on ties.
+List<T> sortedByRank<T>(List<T> items, int Function(T) rank) {
+  final indexed = [for (var i = 0; i < items.length; i++) (i, items[i])];
+  indexed.sort((a, b) {
+    final r = rank(a.$2).compareTo(rank(b.$2));
+    return r != 0 ? r : a.$1.compareTo(b.$1);
+  });
+  return [for (final (_, item) in indexed) item];
 }
 
 class RecipesRepository extends SyncableRepository<$RecipesTable, Recipe> {
@@ -33,6 +69,29 @@ class RecipesRepository extends SyncableRepository<$RecipesTable, Recipe> {
             ..orderBy([(t) => OrderingTerm.asc(t.name)]))
           .get();
 
+  /// The method's default: its built-in template that comes first in
+  /// [seedOrder] (recipe codes as listed in `recipes.json`).
+  Future<Recipe?> defaultFor(
+    String methodId, {
+    List<String> seedOrder = const [],
+  }) async {
+    final rows =
+        await (db.select(db.recipes)..where(
+              (t) =>
+                  t.methodId.equals(methodId) &
+                  t.code.isNotNull() &
+                  t.deletedAt.isNull(),
+            ))
+            .get();
+    if (rows.isEmpty) return null;
+    int rank(Recipe r) {
+      final i = seedOrder.indexOf(r.code!);
+      return i < 0 ? seedOrder.length : i;
+    }
+
+    return sortedByRank(rows, rank).first;
+  }
+
   /// Template by seed code, including soft-deleted ones.
   Future<Recipe?> byCode(String code) => (db.select(
     db.recipes,
@@ -41,6 +100,27 @@ class RecipesRepository extends SyncableRepository<$RecipesTable, Recipe> {
 
 class VenuesRepository extends SyncableRepository<$VenuesTable, Venue> {
   VenuesRepository(AppDatabase db) : super(db, db.venues);
+
+  /// Live venues, by name.
+  Future<List<Venue>> byName() =>
+      (db.select(db.venues)
+            ..where((t) => t.deletedAt.isNull())
+            ..orderBy([(t) => OrderingTerm.asc(t.name)]))
+          .get();
+
+  /// The venue called [name] (case-insensitive), created if new.
+  Future<Venue> findOrCreate(String name) async {
+    final trimmed = name.trim();
+    final existing =
+        await (db.select(db.venues)..where(
+              (t) =>
+                  t.deletedAt.isNull() &
+                  t.name.lower().equals(trimmed.toLowerCase()),
+            ))
+            .get();
+    if (existing.isNotEmpty) return existing.first;
+    return insert(VenuesCompanion.insert(name: trimmed));
+  }
 }
 
 class SuggestionsRepository
