@@ -829,6 +829,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock'**
   String get stockLabel;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get fieldRequired;
+
+  /// No description provided for @fieldOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of range'**
+  String get fieldOutOfRange;
+
+  /// No description provided for @noGearOfType.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one in Gear'**
+  String get noGearOfType;
+
+  /// No description provided for @grindClicks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 click} other{{count} clicks}}'**
+  String grindClicks(int count);
+
+  /// No description provided for @phaseNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase {number}'**
+  String phaseNumber(int number);
+
+  /// No description provided for @removePhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove phase'**
+  String get removePhase;
+
+  /// No description provided for @addPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add phase'**
+  String get addPhase;
 }
 
 class _AppLocalizationsDelegate

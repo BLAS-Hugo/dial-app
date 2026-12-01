@@ -74,7 +74,11 @@ Done in this PR: `DialTheme`, `DialTokens`, `DialBottomBar`, `EmptyState`, `Bean
 
 Inputs (A4, `lib/ui/components/inputs/`): `ValueTile`, `QuickNumberSheet` (+ `RepeatButton`, `StepRange` maths), `MethodChip`, `FlagChip`, `BeanRatingInput`, `AttributeScale`, `StepHeader`, `MoreSection`, `showAdaptiveDatePicker` / `AdaptiveDateField`. Also `CatalogPicker` (A2).
 
-Next: `FlavourPicker`, `FlavourWheel`, `BagCard`, `StockBar`, `CupCard`, `RecipeChip`, `SuggestionCard`, `StatTile`.
+Bags (A7): `BagCard`, `StockBar`.
+
+Method form (A8, `lib/ui/components/method_form/`): `MethodFormView` renders any method from its `methods.json` variables (core tiles in a 2x2 grid, computed ratio, temperature by heat source, milk section, the rest behind `MoreSection`), `VariableField` per type, `PhaseEditor` for the Switch. Logic in `lib/domain/methods/` (`VariableDef`, `ShowIf`, `MethodForm`).
+
+Next: `FlavourPicker`, `FlavourWheel`, `CupCard`, `RecipeChip`, `SuggestionCard`, `StatTile`.
 
 ## Platform behaviours
 

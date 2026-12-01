@@ -7,6 +7,12 @@ import 'package:dial/data/repositories/beans_repository.dart';
 import 'package:dial/data/repositories/roasters_repository.dart';
 import 'package:dial/data/repositories/stock_repository.dart';
 import 'package:dial/data/seed/seed_importer.dart';
+import 'package:dial/data/repositories/catalog_repositories.dart';
+import 'package:dial/domain/gear/gear_capabilities.dart';
+import 'package:dial/domain/methods/method_form.dart';
+import 'package:dial/l10n/gen/app_localizations.dart';
+import 'package:dial/theme/dial_theme.dart';
+import 'package:dial/ui/components/method_form/method_form_view.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -248,6 +254,73 @@ void main() {
       await (db.delete(db.beans)..where((t) => t.id.equals(bean.id))).go();
       await (db.delete(db.roasters)..where((t) => t.id.equals(r.id))).go();
     });
+  });
+
+  testWidgets('method forms render from the seeded definitions and gear', (
+    tester,
+  ) async {
+    final catalog = getIt<SeedCatalog>();
+    final gearRepo = getIt<GearRepository>();
+    GearPreset preset(String code) =>
+        catalog.gearPresets.firstWhere((p) => p.code == code);
+    final k6 = await gearRepo.insert(
+      GearDraft.fromPreset(
+        preset('kingrinder_k6'),
+        french: false,
+      ).toCompanion(),
+    );
+    await gearRepo.insert(
+      GearDraft.fromPreset(preset('basic_kettle'), french: false).toCompanion(),
+    );
+    final methods = getIt<MethodsRepository>();
+    final gear = await gearRepo.all();
+
+    Future<void> show(String code, Map<String, Object?> extra) async {
+      final form = MethodForm.fromDefinition(
+        (await methods.byCode(code))!,
+        catalog: catalog,
+        gear: gear,
+      );
+      var values = {...form.defaults(), ...extra};
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          theme: DialTheme.light,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) => SingleChildScrollView(
+                child: MethodFormView(
+                  form: form,
+                  values: values,
+                  onChanged: (k, v) =>
+                      setState(() => values = {...values, k: v}),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await show('v60', {'grinder': k6.id, 'grind_setting': 100});
+    expect(find.text('Ratio 1:16.7'), findsOneWidget);
+    expect(find.text('1.40'), findsOneWidget);
+    // The basic kettle has no temperature control.
+    expect(find.text('Water temperature'), findsNothing);
+
+    await show('espresso', {});
+    expect(find.text('Yield'), findsOneWidget);
+    expect(find.text('Ratio 1:2.0'), findsOneWidget);
+
+    await (getIt<AppDatabase>().delete(
+      getIt<AppDatabase>().gear,
+    )..where((t) => t.presetCode.isIn(['kingrinder_k6', 'basic_kettle']))).go();
   });
 
   testWidgets('domain data persists in the on-device database', (tester) async {

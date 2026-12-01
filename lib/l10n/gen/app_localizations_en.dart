@@ -424,4 +424,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockLabel => 'Stock';
+
+  @override
+  String get fieldRequired => 'Required';
+
+  @override
+  String get fieldOutOfRange => 'Out of range';
+
+  @override
+  String get noGearOfType => 'Add one in Gear';
+
+  @override
+  String grindClicks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clicks',
+      one: '1 click',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String phaseNumber(int number) {
+    return 'Phase $number';
+  }
+
+  @override
+  String get removePhase => 'Remove phase';
+
+  @override
+  String get addPhase => 'Add phase';
 }

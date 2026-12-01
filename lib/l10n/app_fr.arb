@@ -121,5 +121,12 @@
   "thawBag": "Décongeler",
   "finishBag": "Terminer",
   "edit": "Modifier",
-  "stockLabel": "Stock"
+  "stockLabel": "Stock",
+  "fieldRequired": "Obligatoire",
+  "fieldOutOfRange": "Hors limites",
+  "noGearOfType": "Ajoutez-en un dans Matériel",
+  "grindClicks": "{count, plural, =1{1 clic} other{{count} clics}}",
+  "phaseNumber": "Phase {number}",
+  "removePhase": "Retirer la phase",
+  "addPhase": "Ajouter une phase"
 }
