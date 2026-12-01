@@ -347,4 +347,93 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get addBagTitle => 'Ajouter un sachet';
+
+  @override
+  String get bagWeight => 'Poids';
+
+  @override
+  String get roastDate => 'Date de torréfaction';
+
+  @override
+  String get bags => 'Sachets';
+
+  @override
+  String get noBagsYet => 'Pas encore de sachet de ce café';
+
+  @override
+  String get rebuy => 'Racheter';
+
+  @override
+  String get rebuyHint => 'Même café, nouveau sachet';
+
+  @override
+  String get bagSealed => 'Fermé';
+
+  @override
+  String get bagOpen => 'Ouvert';
+
+  @override
+  String get bagLow => 'Bientôt fini';
+
+  @override
+  String get bagFrozen => 'Congelé';
+
+  @override
+  String get bagFinished => 'Terminé';
+
+  @override
+  String daysOffRoast(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours après torréfaction',
+      one: '1 jour après torréfaction',
+      zero: 'Torréfié aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gramsLeft(String grams, int initial) {
+    return 'Reste $grams g sur $initial g';
+  }
+
+  @override
+  String dosesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Environ $count doses',
+      one: 'Environ 1 dose',
+      zero: 'Moins d\'une dose',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weighBag => 'Peser le sachet';
+
+  @override
+  String get weighBagHint => 'Pesez les grains restants et saisissez le poids';
+
+  @override
+  String get openBag => 'Ouvrir';
+
+  @override
+  String get freezeBag => 'Congeler';
+
+  @override
+  String get thawBag => 'Décongeler';
+
+  @override
+  String get finishBag => 'Terminer';
+
+  @override
+  String get edit => 'Modifier';
+
+  @override
+  String get stockLabel => 'Stock';
 }

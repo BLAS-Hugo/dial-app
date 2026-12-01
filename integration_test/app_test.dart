@@ -198,6 +198,58 @@ void main() {
     });
   });
 
+  testWidgets('add a bag, weigh it, see the stock update', (tester) async {
+    final r = await getIt<RoastersRepository>().create(name: 'Stock Roasters');
+    await getIt<BeansRepository>().insert(
+      BeansCompanion.insert(roasterId: r.id, name: 'Stock Kenya'),
+    );
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Beans').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Stock Kenya'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Add a bag'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('250 g left of 250 g'), findsOneWidget);
+
+    await tester.tap(find.byType(PopupMenuButton<VoidCallback>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Weigh bag'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('quick-number-value')));
+    await tester.pumpAndSettle();
+    for (final k in ['2', '3', '8']) {
+      await tester.tap(find.byKey(ValueKey('numpad-$k')));
+      await tester.pump();
+    }
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('238 g left of 250 g'), findsOneWidget);
+
+    // Leave the device database as it was.
+    final db = getIt<AppDatabase>();
+    await db.transaction(() async {
+      final bean = await (db.select(
+        db.beans,
+      )..where((t) => t.roasterId.equals(r.id))).getSingle();
+      final bags = await (db.select(
+        db.bags,
+      )..where((t) => t.beanId.equals(bean.id))).get();
+      for (final b in bags) {
+        await (db.delete(
+          db.stockMovements,
+        )..where((t) => t.bagId.equals(b.id))).go();
+      }
+      await (db.delete(db.bags)..where((t) => t.beanId.equals(bean.id))).go();
+      await (db.delete(db.beans)..where((t) => t.id.equals(bean.id))).go();
+      await (db.delete(db.roasters)..where((t) => t.id.equals(r.id))).go();
+    });
+  });
+
   testWidgets('domain data persists in the on-device database', (tester) async {
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();

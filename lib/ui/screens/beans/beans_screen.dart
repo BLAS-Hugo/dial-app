@@ -7,6 +7,7 @@ import '../../../domain/catalog/seed_catalog.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../components/empty_state.dart';
+import 'bean_detail_screen.dart';
 import 'bean_form_screen.dart';
 
 /// Your beans: search, quick filters, tap to edit.
@@ -186,7 +187,7 @@ class _BeanTile extends StatelessWidget {
       ),
       subtitle: Text(subtitle),
       trailing: item.bean.staple ? const Icon(Icons.repeat, size: 18) : null,
-      onTap: () => openBeanForm(context, beanId: item.bean.id),
+      onTap: () => openBeanDetail(context, item.bean.id),
     );
   }
 }

@@ -201,5 +201,52 @@
         "type": "int"
       }
     }
-  }
+  },
+  "addBagTitle": "Add a bag",
+  "bagWeight": "Weight",
+  "roastDate": "Roast date",
+  "bags": "Bags",
+  "noBagsYet": "No bags of this bean yet",
+  "rebuy": "Rebuy",
+  "rebuyHint": "Same bean, new bag",
+  "bagSealed": "Sealed",
+  "bagOpen": "Open",
+  "bagLow": "Running low",
+  "bagFrozen": "Frozen",
+  "bagFinished": "Finished",
+  "daysOffRoast": "{days, plural, =0{Roasted today} =1{1 day off roast} other{{days} days off roast}}",
+  "@daysOffRoast": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "gramsLeft": "{grams} g left of {initial} g",
+  "@gramsLeft": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "int"
+      }
+    }
+  },
+  "dosesLeft": "{count, plural, =0{Less than a dose} =1{About 1 dose} other{About {count} doses}}",
+  "@dosesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weighBag": "Weigh bag",
+  "weighBagHint": "Weigh the beans left and enter the reading",
+  "openBag": "Open",
+  "freezeBag": "Freeze",
+  "thawBag": "Thaw",
+  "finishBag": "Finish",
+  "edit": "Edit",
+  "stockLabel": "Stock"
 }

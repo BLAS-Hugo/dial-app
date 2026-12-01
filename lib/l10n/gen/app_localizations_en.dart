@@ -335,4 +335,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String selectedCount(int count) {
     return '$count selected';
   }
+
+  @override
+  String get addBagTitle => 'Add a bag';
+
+  @override
+  String get bagWeight => 'Weight';
+
+  @override
+  String get roastDate => 'Roast date';
+
+  @override
+  String get bags => 'Bags';
+
+  @override
+  String get noBagsYet => 'No bags of this bean yet';
+
+  @override
+  String get rebuy => 'Rebuy';
+
+  @override
+  String get rebuyHint => 'Same bean, new bag';
+
+  @override
+  String get bagSealed => 'Sealed';
+
+  @override
+  String get bagOpen => 'Open';
+
+  @override
+  String get bagLow => 'Running low';
+
+  @override
+  String get bagFrozen => 'Frozen';
+
+  @override
+  String get bagFinished => 'Finished';
+
+  @override
+  String daysOffRoast(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days off roast',
+      one: '1 day off roast',
+      zero: 'Roasted today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gramsLeft(String grams, int initial) {
+    return '$grams g left of $initial g';
+  }
+
+  @override
+  String dosesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $count doses',
+      one: 'About 1 dose',
+      zero: 'Less than a dose',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weighBag => 'Weigh bag';
+
+  @override
+  String get weighBagHint => 'Weigh the beans left and enter the reading';
+
+  @override
+  String get openBag => 'Open';
+
+  @override
+  String get freezeBag => 'Freeze';
+
+  @override
+  String get thawBag => 'Thaw';
+
+  @override
+  String get finishBag => 'Finish';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get stockLabel => 'Stock';
 }
