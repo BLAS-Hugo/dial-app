@@ -1585,6 +1585,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read milk drinks without flags when suggesting the next shot'**
   String get adviseMilkDrinksHint;
+
+  /// No description provided for @statCups.
+  ///
+  /// In en, this message translates to:
+  /// **'Cups'**
+  String get statCups;
+
+  /// No description provided for @statCupsSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'{home} at home, {cafe} café'**
+  String statCupsSplit(int home, int cafe);
+
+  /// No description provided for @statGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee brewed'**
+  String get statGrams;
+
+  /// No description provided for @statBeans.
+  ///
+  /// In en, this message translates to:
+  /// **'Beans tried'**
+  String get statBeans;
+
+  /// No description provided for @statRoasters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no roaster yet} =1{from 1 roaster} other{from {count} roasters}}'**
+  String statRoasters(int count);
+
+  /// No description provided for @statGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Average rating'**
+  String get statGrade;
+
+  /// No description provided for @statGradeCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no rated cup yet} =1{over 1 rated cup} other{over {count} rated cups}}'**
+  String statGradeCaption(int count);
+
+  /// No description provided for @rankingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you like best'**
+  String get rankingsTitle;
+
+  /// No description provided for @rankRoaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Roaster'**
+  String get rankRoaster;
+
+  /// No description provided for @rankProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Process'**
+  String get rankProcess;
+
+  /// No description provided for @rankVariety.
+  ///
+  /// In en, this message translates to:
+  /// **'Variety'**
+  String get rankVariety;
+
+  /// No description provided for @rankCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get rankCountry;
+
+  /// No description provided for @rankRoastStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Roast'**
+  String get rankRoastStep;
+
+  /// No description provided for @rankCups.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cup} other{{count} cups}}'**
+  String rankCups(int count);
+
+  /// No description provided for @rankEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate at least {count} cups in a group to rank it.'**
+  String rankEmpty(int count);
+
+  /// No description provided for @remakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes to brew again'**
+  String get remakeTitle;
+
+  /// No description provided for @monthsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get monthsTitle;
+
+  /// No description provided for @monthLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No cup} =1{1 cup} other{{count} cups}} · {grams}'**
+  String monthLine(int count, String grams);
 }
 
 class _AppLocalizationsDelegate

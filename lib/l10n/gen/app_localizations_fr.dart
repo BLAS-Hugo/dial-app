@@ -951,4 +951,97 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get adviseMilkDrinksHint =>
       'Prendre en compte les boissons lactées sans défaut signalé pour suggérer le prochain shot';
+
+  @override
+  String get statCups => 'Tasses';
+
+  @override
+  String statCupsSplit(int home, int cafe) {
+    return '$home à la maison, $cafe au café';
+  }
+
+  @override
+  String get statGrams => 'Café utilisé';
+
+  @override
+  String get statBeans => 'Cafés goûtés';
+
+  @override
+  String statRoasters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'chez $count torréfacteurs',
+      one: 'chez 1 torréfacteur',
+      zero: 'aucun torréfacteur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statGrade => 'Note moyenne';
+
+  @override
+  String statGradeCaption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sur $count tasses notées',
+      one: 'sur 1 tasse notée',
+      zero: 'aucune tasse notée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rankingsTitle => 'Ce que vous préférez';
+
+  @override
+  String get rankRoaster => 'Torréfacteur';
+
+  @override
+  String get rankProcess => 'Process';
+
+  @override
+  String get rankVariety => 'Variété';
+
+  @override
+  String get rankCountry => 'Pays';
+
+  @override
+  String get rankRoastStep => 'Torréfaction';
+
+  @override
+  String rankCups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasses',
+      one: '1 tasse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rankEmpty(int count) {
+    return 'Notez au moins $count tasses d\'un même groupe pour le classer.';
+  }
+
+  @override
+  String get remakeTitle => 'Recettes à refaire';
+
+  @override
+  String get monthsTitle => '12 derniers mois';
+
+  @override
+  String monthLine(int count, String grams) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasses',
+      one: '1 tasse',
+      zero: 'Aucune tasse',
+    );
+    return '$_temp0 · $grams';
+  }
 }

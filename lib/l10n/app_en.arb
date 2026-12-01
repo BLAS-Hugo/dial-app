@@ -651,5 +651,71 @@
     }
   },
   "adviseMilkDrinks": "Advice on milk drinks",
-  "adviseMilkDrinksHint": "Read milk drinks without flags when suggesting the next shot"
+  "adviseMilkDrinksHint": "Read milk drinks without flags when suggesting the next shot",
+  "statCups": "Cups",
+  "statCupsSplit": "{home} at home, {cafe} café",
+  "@statCupsSplit": {
+    "placeholders": {
+      "home": {
+        "type": "int"
+      },
+      "cafe": {
+        "type": "int"
+      }
+    }
+  },
+  "statGrams": "Coffee brewed",
+  "statBeans": "Beans tried",
+  "statRoasters": "{count, plural, =0{no roaster yet} =1{from 1 roaster} other{from {count} roasters}}",
+  "@statRoasters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statGrade": "Average rating",
+  "statGradeCaption": "{count, plural, =0{no rated cup yet} =1{over 1 rated cup} other{over {count} rated cups}}",
+  "@statGradeCaption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rankingsTitle": "What you like best",
+  "rankRoaster": "Roaster",
+  "rankProcess": "Process",
+  "rankVariety": "Variety",
+  "rankCountry": "Country",
+  "rankRoastStep": "Roast",
+  "rankCups": "{count, plural, =1{1 cup} other{{count} cups}}",
+  "@rankCups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rankEmpty": "Rate at least {count} cups in a group to rank it.",
+  "@rankEmpty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remakeTitle": "Recipes to brew again",
+  "monthsTitle": "Last 12 months",
+  "monthLine": "{count, plural, =0{No cup} =1{1 cup} other{{count} cups}} · {grams}",
+  "@monthLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  }
 }
