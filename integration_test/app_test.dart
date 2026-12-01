@@ -65,6 +65,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Gear'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Guided tasting'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Guided tasting'));
     await tester.pumpAndSettle();
     await getIt<SettingsStore>().flushed;
@@ -85,6 +87,53 @@ void main() {
     // Leave the device as it was.
     getIt<SettingsStore>().guidedTasting.value = false;
     await getIt<SettingsStore>().flushed;
+  });
+
+  testWidgets('add the K6 and a basic kettle; both survive a restart', (
+    tester,
+  ) async {
+    Future<void> openGear() async {
+      await tester.pumpWidget(const DialApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Gear'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> addPreset(String name) async {
+      await tester.tap(find.text('Add gear'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text(name),
+        200,
+        scrollable: find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.tap(find.text(name));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+    }
+
+    await openGear();
+    await addPreset('KINGrinder K6');
+    await addPreset('Basic kettle');
+
+    await tester.pumpWidget(const SizedBox());
+    await getIt.reset();
+    await bootstrap();
+    getIt<SettingsStore>().locale.value = const Locale('en');
+    await openGear();
+    expect(find.text('KINGrinder K6'), findsOneWidget);
+    expect(find.text('60 clicks per rotation'), findsOneWidget);
+    expect(find.text('Basic kettle'), findsOneWidget);
+
+    // Leave the device database as it was.
+    final db = getIt<AppDatabase>();
+    await (db.delete(
+      db.gear,
+    )..where((t) => t.presetCode.isIn(['kingrinder_k6', 'basic_kettle']))).go();
   });
 
   testWidgets('domain data persists in the on-device database', (tester) async {
@@ -133,7 +182,7 @@ void main() {
 
     await tester.tap(find.text('Gear'));
     await tester.pumpAndSettle();
-    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
 
     await tester.tap(find.text('Journal'));
     await tester.pumpAndSettle();
@@ -146,11 +195,15 @@ void main() {
 
     await tester.tap(find.text('Gear'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Dark'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
     final ctx = tester.element(find.byType(Scaffold).first);
     expect(Theme.of(ctx).brightness, Brightness.dark);
 
+    await tester.ensureVisible(find.text('Français'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Français'));
     await tester.pumpAndSettle();
     expect(find.text('Matériel'), findsWidgets);
