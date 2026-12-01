@@ -390,10 +390,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('method-v60')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
-    await tester.pumpAndSettle();
+    await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tester.tap(find.byKey(const ValueKey('log-save')));
-    await tester.pumpAndSettle();
-    expect(find.text('Cup logged'), findsOneWidget);
+    await waitFor(tester, find.text('Cup logged'));
     expect(await getIt<StockRepository>().remainingG(bag.id), 235);
 
     // Café: venue and drink, no stock change.
@@ -415,9 +414,9 @@ void main() {
     await tester.tap(find.text('Flat white'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
-    await tester.pumpAndSettle();
+    await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tester.tap(find.byKey(const ValueKey('log-save')));
-    await tester.pumpAndSettle();
+    await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
     expect(await getIt<StockRepository>().remainingG(bag.id), 235);
 
     final db = getIt<AppDatabase>();
@@ -499,6 +498,7 @@ void main() {
     await tapIn(find.byTooltip('Log a cup'));
     await tapIn(find.byKey(const ValueKey('method-v60')));
     await tapIn(find.byKey(const ValueKey('log-next')));
+    await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tapIn(find.byKey(const ValueKey('flag-sour')));
     await tapIn(find.byKey(const ValueKey('flag-light')));
     await tapIn(find.text('Jasmine'));
@@ -508,7 +508,7 @@ void main() {
     await tapIn(find.byKey(const ValueKey('flavour-nav-nutty_cocoa')));
     await tapIn(find.byKey(const ValueKey('flavour-nutty_cocoa')));
     await tapIn(find.byKey(const ValueKey('log-save')));
-    expect(find.text('Cup logged'), findsOneWidget);
+    await waitFor(tester, find.text('Cup logged'));
 
     // Restart, then read the cup back.
     await tester.pumpWidget(const SizedBox());
@@ -571,19 +571,27 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    // Next and Save hit the on-device database: wait for their outcome.
+    Future<void> logIt() async {
+      await tapKey('log-next');
+      await waitFor(tester, find.byKey(const ValueKey('log-save')));
+      await tapKey('log-save');
+      await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
+    }
+
     await tester.tap(find.byTooltip('Log a cup'));
     await tester.pumpAndSettle();
     await tapKey('method-v60');
-    await tapKey('log-next');
-    await tapKey('log-save');
+    await logIt();
+    await waitFor(tester, find.byType(CupCard));
     expect(await stock.remainingG(bag.id), 235);
 
     // Swipe right: the same recipe again.
     final width = tester.getSize(find.byType(CupCard).first).width;
     await tester.drag(find.byType(CupCard).first, Offset(width, 0));
-    await tester.pumpAndSettle();
-    await tapKey('log-next');
-    await tapKey('log-save');
+    await waitFor(tester, find.byKey(const ValueKey('log-next')));
+    await logIt();
+    await waitFor(tester, find.byType(CupCard).at(1));
     expect(find.byType(CupCard), findsNWidgets(2));
     expect(await stock.remainingG(bag.id), 220);
 
@@ -591,6 +599,7 @@ void main() {
     await tester.drag(find.byType(CupCard).first, Offset(-width, 0));
     await tester.pumpAndSettle();
     await tapKey('confirm-delete');
+    await waitFor(tester, find.byType(CupCard).at(1), gone: true);
     expect(find.byType(CupCard), findsOneWidget);
     expect(await stock.remainingG(bag.id), 235);
 
@@ -650,9 +659,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('method-v60')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
-    await tester.pumpAndSettle();
+    await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tester.tap(find.byKey(const ValueKey('log-save')));
-    await tester.pumpAndSettle();
+    await waitFor(tester, find.byType(CupCard));
     expect(find.byType(CupCard), findsOneWidget);
 
     Future<void> tapSetting(String key) async {
@@ -670,6 +679,7 @@ void main() {
     await tester.tap(find.text('Gear').last);
     await tester.pumpAndSettle();
     await tapSetting('backup-json');
+    await eventually(() async => files.shared.isNotEmpty);
     final backup = files.shared.single.$2;
 
     await backups.wipe();
@@ -677,12 +687,12 @@ void main() {
 
     files.toPick = backup;
     await tapSetting('restore-json');
+    await waitFor(tester, find.byKey(const ValueKey('confirm-restore')));
     await tester.tap(find.byKey(const ValueKey('confirm-restore')));
-    await tester.pumpAndSettle();
-    expect(find.text('Backup restored'), findsOneWidget);
+    await waitFor(tester, find.text('Backup restored'));
 
     await tester.tap(find.text('Journal').last);
-    await tester.pumpAndSettle();
+    await waitFor(tester, find.byType(CupCard));
     expect(find.byType(CupCard), findsOneWidget);
     expect(find.textContaining('Backup bean'), findsWidgets);
   });
@@ -736,6 +746,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('What are you brewing?'), findsOneWidget);
   });
+}
+
+/// On a device the database is real I/O that `pumpAndSettle` does not wait
+/// for: pump until [f] shows up (or, with [gone], goes away).
+Future<void> waitFor(WidgetTester t, Finder f, {bool gone = false}) async {
+  final end = DateTime.now().add(const Duration(seconds: 20));
+  while (f.evaluate().isEmpty != gone) {
+    if (DateTime.now().isAfter(end)) {
+      fail('Timed out waiting for $f${gone ? ' to go away' : ''}');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await t.pump();
+  }
+  await t.pumpAndSettle();
+}
+
+Future<void> eventually(Future<bool> Function() check) async {
+  final end = DateTime.now().add(const Duration(seconds: 20));
+  while (!await check()) {
+    if (DateTime.now().isAfter(end)) fail('Timed out');
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+  }
 }
 
 class _FakeFiles implements FileGateway {
