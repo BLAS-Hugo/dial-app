@@ -70,6 +70,18 @@ void setupLocator({AppDatabase? database, SeedCatalog? catalog}) {
         suggestions: getIt(),
       ),
     )
+    ..registerLazySingleton(CoffeeEngine.new)
+    ..registerLazySingleton(
+      () => SuggestionService(
+        engine: getIt(),
+        catalog: getIt(),
+        cups: getIt(),
+        bags: getIt(),
+        gear: getIt(),
+        methods: getIt(),
+        suggestions: getIt(),
+      ),
+    )
     ..registerLazySingleton(() => SettingsRepository(getIt()))
     ..registerLazySingleton(() => SeedImporter(getIt(), getIt()))
     ..registerSingleton<SettingsStore>(
