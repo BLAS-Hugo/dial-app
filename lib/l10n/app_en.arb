@@ -726,5 +726,16 @@
         "type": "String"
       }
     }
+  },
+  "hitRateLine": "worked {better} of {followed} times for you",
+  "@hitRateLine": {
+    "placeholders": {
+      "better": {
+        "type": "int"
+      },
+      "followed": {
+        "type": "int"
+      }
+    }
   }
 }

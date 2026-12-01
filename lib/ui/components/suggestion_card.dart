@@ -39,6 +39,13 @@ EngineOption optionFromPayload(Map<String, dynamic> p, String ruleId) =>
       from: p['from'],
       to: p['to'],
       cupId: p['cupId'] as String?,
+      hitRate: switch (p['hitRate']) {
+        {'followed': final int f, 'better': final int b} => HitRate(
+          followed: f,
+          better: b,
+        ),
+        _ => null,
+      },
       reason: Reason(ruleId: ruleId),
       confidence: Confidence.values.byName(
         p['confidence'] as String? ?? 'tentative',
@@ -138,6 +145,15 @@ String confidenceLabel(AppLocalizations l10n, Confidence c) => switch (c) {
   Confidence.likely => l10n.confidenceLikely,
   Confidence.consistent => l10n.confidenceConsistent,
 };
+
+/// How sure, and what this kind of option has done for you once enough
+/// outcomes are known: `Likely · worked 4 of 5 times`.
+String optionConfidence(AppLocalizations l10n, EngineOption o) {
+  final label = confidenceLabel(l10n, o.confidence);
+  final hit = o.hitRate;
+  if (hit == null || hit.followed < minHitRateOutcomes) return label;
+  return '$label · ${l10n.hitRateLine(hit.better, hit.followed)}';
+}
 
 /// One option of the engine: what to change, why, and how sure. Tap to
 /// make it the start of the next cup.

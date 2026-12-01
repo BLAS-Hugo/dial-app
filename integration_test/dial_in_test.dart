@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../test/fixtures/hit_rates.dart';
 import 'support.dart';
 
 /// Phase B flows (the dial-in) on a real device, with the on-device
@@ -139,6 +140,44 @@ void main() {
     final picked = await getIt<SuggestionsRepository>().all();
     expect(picked.single.bagId, bag.id);
     expect(picked.single.ruleId, 'sour');
+  });
+
+  testWidgets('past outcomes raise the confidence and say why', (tester) async {
+    final bag = await seedBag();
+    final v60 = (await getIt<MethodsRepository>().byCode('v60'))!;
+    await seedOutcomes(
+      bagId: bag.id,
+      methodId: v60.id,
+      ruleId: 'sour',
+      variable: 'grind',
+      towards: 'finer',
+      better: 3,
+    );
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    Future<void> logSourCup() async {
+      await tester.tap(find.byTooltip('Log a cup'));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'method-v60');
+      await tapKey(tester, 'log-next');
+      await tapKey(tester, 'flag-sour');
+      await tapKey(tester, 'log-save');
+      await waitFor(tester, find.byKey(const ValueKey('log-done')));
+    }
+
+    await logSourCup();
+    await tapKey(tester, 'log-done');
+    await waitFor(tester, find.byKey(const ValueKey('log-done')), gone: true);
+
+    // Same two cups as above: "Likely" alone, one level up with 3 of 3.
+    await logSourCup();
+    expect(find.text('Grind finer, to 1.36'), findsOneWidget);
+    expect(
+      find.text('Consistent pattern · worked 3 of 3 times for you'),
+      findsOneWidget,
+    );
+    await tapKey(tester, 'log-done');
   });
 
   testWidgets('follow a suggestion, log, the outcome is recorded', (

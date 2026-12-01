@@ -1035,4 +1035,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String startSimilarHint(String beans) {
     return 'New bag: starts from what worked for $beans';
   }
+
+  @override
+  String hitRateLine(int better, int followed) {
+    return 'worked $better of $followed times for you';
+  }
 }

@@ -196,6 +196,33 @@ class SuggestionsRepository
   }
 }
 
+extension SuggestionHitRates on SuggestionsRepository {
+  /// What following each kind of option did, by its key (rule, variable,
+  /// direction): followed suggestions with an outcome, and how many of
+  /// them made the next cup better.
+  Future<Map<String, ({int followed, int better})>> hitRates() async {
+    final rows =
+        await (db.select(db.suggestions)..where(
+              (t) =>
+                  t.deletedAt.isNull() &
+                  t.followedByCupId.isNotNull() &
+                  t.outcome.isNotNull(),
+            ))
+            .get();
+    final out = <String, ({int followed, int better})>{};
+    for (final s in rows) {
+      final p = jsonDecode(s.payloadJson) as Map<String, dynamic>;
+      final key = '${s.ruleId}/${p['variable']}/${p['towards'] ?? ''}';
+      final now = out[key] ?? (followed: 0, better: 0);
+      out[key] = (
+        followed: now.followed + 1,
+        better: now.better + (s.outcome == SuggestionOutcome.better ? 1 : 0),
+      );
+    }
+    return out;
+  }
+}
+
 /// True once at least [minFollowed] suggestions were followed and more
 /// than half of them made the next cup better.
 bool gateMet(({int followed, int better}) g, {int minFollowed = 20}) =>

@@ -15,6 +15,7 @@ import 'package:dial/ui/components/suggestion_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../fixtures/hit_rates.dart';
 import '../../helpers.dart';
 
 void main() {
@@ -269,6 +270,57 @@ void main() {
     await tap(t, find.byKey(const ValueKey('log-done')));
     expect(find.byType(SuggestionCard), findsNothing);
     expect(find.text('Cup logged'), findsOneWidget);
+  });
+
+  testDialWidgets('what worked before ranks first and says so', (t) async {
+    final [bag] = await seed(t);
+    await db(t, () async {
+      final v60 = (await getIt<MethodsRepository>().byCode('v60'))!;
+      await seedOutcomes(
+        bagId: bag.id,
+        methodId: v60.id,
+        ruleId: 'sour+light',
+        variable: 'ratio',
+        towards: 'tighter',
+        better: 3,
+      );
+      await seedOutcomes(
+        bagId: bag.id,
+        methodId: v60.id,
+        ruleId: 'sour+light',
+        variable: 'grind',
+        towards: 'finer',
+        better: 1,
+        worse: 3,
+      );
+    });
+    await openApp(t);
+    await toTaste(t);
+    await tap(t, find.byKey(const ValueKey('flag-sour')));
+    await tap(t, find.byKey(const ValueKey('flag-light')));
+    await tap(t, find.byKey(const ValueKey('log-save')));
+
+    // Without outcomes both read "Tentative" and grind comes first.
+    final first = find.byKey(const ValueKey('suggestion-0'));
+    expect(
+      find.descendant(of: first, matching: find.textContaining('ratio')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: first,
+        matching: find.text('Likely · worked 3 of 3 times for you'),
+      ),
+      findsOneWidget,
+    );
+    final second = find.byKey(const ValueKey('suggestion-1'));
+    expect(
+      find.descendant(
+        of: second,
+        matching: find.text('Tentative · worked 1 of 4 times for you'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testDialWidgets('a cup with nothing to fix closes the sheet on save', (

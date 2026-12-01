@@ -267,5 +267,6 @@
   "monthsTitle": "12 derniers mois",
   "monthLine": "{count, plural, =0{Aucune tasse} =1{1 tasse} other{{count} tasses}} · {grams}",
   "startSimilar": "Cafés proches",
-  "startSimilarHint": "Nouveau sachet : part de ce qui a marché pour {beans}"
+  "startSimilarHint": "Nouveau sachet : part de ce qui a marché pour {beans}",
+  "hitRateLine": "a marché {better} fois sur {followed} pour vous"
 }
