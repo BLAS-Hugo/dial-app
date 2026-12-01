@@ -88,7 +88,9 @@ Data (A12, Gear tab, under Settings): "Back up now" shares a versioned JSON file
 
 Recipes (B1, `lib/ui/screens/recipes/`): Gear tab → Recipes lists each method's recipes. `PourGuideScreen` has ratio and total pickers (dose for fixed-dose espresso recipes), a `PourChart` (`CustomPainter`: solid pours, dashed waits, valve markers for the Switch) and the phase list. "Brew with this recipe" opens the log at the brew step with the resolved dose, water, time, bloom and phases; the cup starts from `recipe`. Logic in `lib/domain/recipes/pour_guide.dart` (`PourGuide.resolve`).
 
-Next: `FlavourWheel` (radial), `RecipeChip`, `SuggestionCard`, `StatTile`.
+Engine (B2, `packages/coffee_engine`, pure Dart): reads the latest cups of a bag on a method (flags first, attributes otherwise) and offers 1 to 3 options, each changing one variable with its reason and confidence. Rules live in `defaultEngineConfig`; options only cover what the gear can change (no temperature on a basic kettle), never repeat a direction that made the bag worse ("back to best" instead), rest very fresh bags first and grind finer first when stale. Milk drinks count only with a flag. `SuggestionService` maps rows in. After saving, the log sheet shows the options as `SuggestionCard`s; tapping one records it in `suggestions` as the next start. Cups with nothing to fix close the sheet as before.
+
+Next: `FlavourWheel` (radial), `RecipeChip`, `StatTile`.
 
 ## Platform behaviours
 

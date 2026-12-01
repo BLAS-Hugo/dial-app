@@ -8,6 +8,7 @@ A feature PR is not complete until it includes all three layers, in the same PR:
 | --- | --- | --- |
 | Unit | `test/<mirror of lib path>/*_test.dart` | Pure Dart logic: domain models, formatting, stores, drift queries (in-memory `NativeDatabase.memory()`). |
 | Widget / UI | `test/ui/...` or next to the unit tests | Each new screen or component renders, reacts to input and shows the right l10n strings. Pump `DialApp` or the widget with `setupLocator(database: AppDatabase(NativeDatabase.memory()))`. |
+| Engine | `packages/coffee_engine/test/` | The pure-Dart rules engine, with fixture cup histories (`dart test` in the package). |
 | Integration | `integration_test/*_test.dart` | The user flow end to end on a real emulator/simulator, with the on-device database and real plugins. |
 
 Bug fixes add a test that fails without the fix. Refactors keep the suite green without weakening it. Never skip or delete a test to make CI pass.
