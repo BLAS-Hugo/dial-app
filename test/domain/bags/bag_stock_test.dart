@@ -86,6 +86,51 @@ void main() {
       ];
       expect(daysOffRoast(roast, DateTime(2026, 12, 25), freezes: freezes), 4);
     });
+
+    FreezePeriod period(DateTime from, [DateTime? to]) => FreezePeriod(
+      id: '$from',
+      createdAt: roast,
+      updatedAt: roast,
+      bagId: 'b',
+      frozenAt: from,
+      thawedAt: to,
+    );
+
+    test('several frozen periods add up', () {
+      final freezes = [
+        // Out of order on purpose.
+        period(DateTime(2026, 11, 20, 9), DateTime(2026, 11, 30, 9)),
+        period(DateTime(2026, 11, 3, 9), DateTime(2026, 11, 8, 9)),
+        period(DateTime(2026, 12, 5, 9)),
+      ];
+      final now = DateTime(2026, 12, 10, 9);
+      expect(frozenFor(freezes, now), const Duration(days: 20));
+      // 39 days since roast, 20 in the freezer.
+      expect(daysOffRoast(roast, now, freezes: freezes), 19);
+    });
+
+    test('overlapping periods count once (a split copies its parent)', () {
+      final freezes = [
+        period(DateTime(2026, 11, 3), DateTime(2026, 11, 13)),
+        period(DateTime(2026, 11, 3), DateTime(2026, 11, 13)),
+        period(DateTime(2026, 11, 10), DateTime(2026, 11, 15)),
+      ];
+      expect(
+        frozenFor(freezes, DateTime(2026, 11, 20)),
+        const Duration(days: 12),
+      );
+    });
+
+    test('periods after now do not count yet', () {
+      final freezes = [
+        period(DateTime(2026, 11, 3), DateTime(2026, 11, 13)),
+        period(DateTime(2026, 11, 30)),
+      ];
+      expect(
+        frozenFor(freezes, DateTime(2026, 11, 8)),
+        const Duration(days: 5),
+      );
+    });
   });
 
   test('card state from status and stock', () {

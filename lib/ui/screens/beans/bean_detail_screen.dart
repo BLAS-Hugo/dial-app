@@ -24,6 +24,7 @@ import '../../components/inputs/step_math.dart';
 import '../log/log_cup_sheet.dart';
 import 'add_bag_sheet.dart';
 import 'bean_form_screen.dart';
+import 'split_bag_sheet.dart';
 
 Future<void> openBeanDetail(BuildContext context, String beanId) =>
     Navigator.of(context).push(
@@ -36,12 +37,18 @@ class BagView {
     this.bag,
     this.stock,
     this.daysOff, {
+    this.frozenDays,
     this.cups = const [],
     this.lastDoses,
   });
   final Bag bag;
   final BagStock stock;
+
+  /// Effective age: days off roast minus freezer time.
   final int daysOff;
+
+  /// Whole days in the freezer, or null if never frozen.
+  final int? frozenDays;
 
   /// How to finish it, when fewer than 3 doses are left.
   final LastDosePlan? lastDoses;
@@ -82,22 +89,22 @@ class BeanDetailScreen extends StatelessWidget {
       final clock = now ?? DateTime.now();
       return [
         for (final (bag, remaining) in rows)
-          BagView(
-            bag,
-            BagStock(
-              initialG: bag.initialWeightG.toDouble(),
-              remainingG: remaining,
-              typicalDoseG: typicalDose(await bags.recentDoses(bag.id)),
-              lowStockDoses: bean.lowStockDoses,
+          if (await bags.freezePeriods(bag.id) case final freezes)
+            BagView(
+              bag,
+              BagStock(
+                initialG: bag.initialWeightG.toDouble(),
+                remainingG: remaining,
+                typicalDoseG: typicalDose(await bags.recentDoses(bag.id)),
+                lowStockDoses: bean.lowStockDoses,
+              ),
+              daysOffRoast(bag.roastDate, clock, freezes: freezes),
+              frozenDays: freezes.isEmpty
+                  ? null
+                  : frozenFor(freezes, clock).inDays,
+              cups: await getIt<CupsRepository>().byBag(bag.id),
+              lastDoses: await getIt<LastDoseService>().planFor(bag),
             ),
-            daysOffRoast(
-              bag.roastDate,
-              clock,
-              freezes: await bags.freezePeriods(bag.id),
-            ),
-            cups: await getIt<CupsRepository>().byBag(bag.id),
-            lastDoses: await getIt<LastDoseService>().planFor(bag),
-          ),
       ];
     });
   }
@@ -203,6 +210,8 @@ class BeanDetailScreen extends StatelessWidget {
                       key: ValueKey('bag-${v.bag.id}'),
                       roastDate: v.bag.roastDate,
                       daysOff: v.daysOff,
+                      frozenDays: v.frozenDays,
+                      splitOff: v.bag.parentBagId != null,
                       state: cardState(v.bag.status, v.stock),
                       stock: v.stock,
                       actions: _actions(context, v),
@@ -254,6 +263,11 @@ class BeanDetailScreen extends StatelessWidget {
           item(l10n.openBag, () => bags.openIfSealed(id)),
         item(l10n.weighBag, () => unawaited(_weigh(context, v))),
         item(l10n.freezeBag, () => bags.freeze(id)),
+        if (v.stock.remainingG >= 2)
+          item(
+            l10n.splitBag,
+            () => unawaited(showSplitBag(context, bagId: id, stock: v.stock)),
+          ),
         item(l10n.finishBag, () => bags.finish(id)),
       ],
     };

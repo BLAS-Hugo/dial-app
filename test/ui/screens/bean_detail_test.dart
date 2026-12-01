@@ -133,4 +133,124 @@ void main() {
     expect(find.text('Running low'), findsOneWidget);
     expect(find.text('About 1 dose'), findsOneWidget);
   });
+
+  group('freezing and splits', () {
+    Future<Bag> seedBag(
+      WidgetTester t,
+      String beanId, {
+      DateTime? roast,
+    }) async => (await t.runAsync(() async {
+      final bag = await getIt<BagsRepository>().create(
+        beanId: beanId,
+        roastDate: roast ?? DateTime.now(),
+        initialWeightG: 250,
+      );
+      await getIt<BagsRepository>().openIfSealed(bag.id);
+      return bag;
+    }))!;
+
+    Future<void> menu(WidgetTester t, String action, {int card = 0}) async {
+      await t.tap(find.byType(PopupMenuButton<VoidCallback>).at(card));
+      await t.pumpAndSettle();
+      await t.tap(find.text(action).last);
+      await t.pumpAndSettle();
+    }
+
+    testDialWidgets('freeze, then thaw', (t) async {
+      final beanId = await seedBean(t);
+      await seedBag(t, beanId);
+      await openKenya(t);
+
+      await menu(t, 'Freeze');
+      expect(find.text('Frozen'), findsOneWidget);
+      expect(find.textContaining('less than a day frozen'), findsOneWidget);
+      // A frozen bag can only be thawed.
+      await t.tap(find.byType(PopupMenuButton<VoidCallback>));
+      await t.pumpAndSettle();
+      expect(find.text('Split'), findsNothing);
+      await t.tap(find.text('Thaw'));
+      await t.pumpAndSettle();
+      expect(find.text('Open'), findsOneWidget, reason: 'state chip');
+    });
+
+    testDialWidgets('split 100 g into a frozen sibling', (t) async {
+      final beanId = await seedBean(t);
+      await seedBag(t, beanId);
+      await openKenya(t);
+
+      await menu(t, 'Split');
+      expect(find.text('Split off part of this bag'), findsOneWidget);
+      expect(find.text('125 g left of 250 g'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('split-grams')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('quick-number-value')));
+      await t.pump();
+      for (final k in ['1', '0', '0']) {
+        await t.tap(find.byKey(ValueKey('numpad-$k')));
+      }
+      await t.tap(find.text('Done'));
+      await t.pumpAndSettle();
+      expect(find.text('150 g left of 250 g'), findsOneWidget);
+      expect(
+        t
+            .widget<SwitchListTile>(find.byKey(const ValueKey('split-freeze')))
+            .value,
+        isTrue,
+      );
+      await t.tap(find.byKey(const ValueKey('split-confirm')));
+      await t.pumpAndSettle();
+
+      expect(find.text('150 g left of 250 g'), findsOneWidget);
+      expect(find.text('100 g left of 100 g'), findsOneWidget);
+      expect(find.text('Frozen'), findsOneWidget);
+      expect(find.textContaining('Split from another bag'), findsOneWidget);
+      final bags = await t.runAsync(
+        () => getIt<BagsRepository>().byBean(beanId),
+      );
+      expect(bags!.where((b) => b.parentBagId != null), hasLength(1));
+    });
+
+    testDialWidgets('split without freezing keeps it open', (t) async {
+      final beanId = await seedBean(t);
+      await seedBag(t, beanId);
+      await openKenya(t);
+      await menu(t, 'Split');
+      await t.tap(find.byKey(const ValueKey('split-freeze')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('split-confirm')));
+      await t.pumpAndSettle();
+      expect(find.text('125 g left of 250 g'), findsOneWidget);
+      expect(find.text('125 g left of 125 g'), findsOneWidget);
+      expect(find.text('Open'), findsNWidgets(2));
+    });
+
+    testDialWidgets('effective age leaves freezer time out, everywhere', (
+      t,
+    ) async {
+      final beanId = await seedBean(t);
+      final now = DateTime.now();
+      final bag = await seedBag(
+        t,
+        beanId,
+        roast: now.subtract(const Duration(days: 30, hours: 1)),
+      );
+      await t.runAsync(() async {
+        final bags = getIt<BagsRepository>();
+        await bags.freeze(bag.id, at: now.subtract(const Duration(days: 25)));
+        await bags.thaw(bag.id, at: now.subtract(const Duration(days: 20)));
+        await bags.freeze(bag.id, at: now.subtract(const Duration(days: 15)));
+        await bags.thaw(bag.id, at: now.subtract(const Duration(days: 10)));
+      });
+      await openKenya(t);
+      expect(find.text('20 days off roast'), findsOneWidget);
+      expect(find.textContaining('10 days frozen'), findsOneWidget);
+
+      // The log sheet shows the same age.
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.tap(find.byTooltip('Log a cup'));
+      await t.pumpAndSettle();
+      expect(find.text('Belleville · 20 days off roast'), findsOneWidget);
+    });
+  });
 }

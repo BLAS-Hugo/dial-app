@@ -237,5 +237,13 @@
   "lastDoseUsual": "Comme d'habitude : {cups} × {grams} g, il reste {left} g",
   "lastDoseShots": "{cups, plural, =1{1 extraction restante} other{{cups} extractions restantes}}, {left} g en trop",
   "grindHintCoarser": "un peu plus gros",
-  "grindHintFiner": "un peu plus fin"
+  "grindHintFiner": "un peu plus fin",
+  "splitBag": "Diviser",
+  "splitBagTitle": "Séparer une partie du sachet",
+  "splitBagHint": "Le nouveau sachet garde la date de torréfaction et le temps au congélateur de celui-ci.",
+  "splitGrams": "Grammes à séparer",
+  "splitFreeze": "Congeler le nouveau sachet",
+  "splitConfirm": "Séparer",
+  "bagSplitOff": "Séparé d'un autre sachet",
+  "frozenDays": "{days, plural, =0{moins d'un jour au congélateur} =1{1 jour au congélateur} other{{days} jours au congélateur}}"
 }

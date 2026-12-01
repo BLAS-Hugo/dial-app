@@ -257,4 +257,71 @@ void main() {
     expect([for (final c in cups) c.doseG], [15, 19, 19]);
     expect([for (final c in cups) c.waterOrYieldG], [240, 304, 304]);
   });
+
+  testWidgets('split a bag, freeze half, thaw it: ages stay right', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    final bags = getIt<BagsRepository>();
+    final bag = await getIt<BagsRepository>().create(
+      beanId: (await seedBag()).beanId,
+      roastDate: now.subtract(const Duration(days: 30, hours: 1)),
+      initialWeightG: 250,
+    );
+    await bags.openIfSealed(bag.id);
+    // Ten days in the freezer last month.
+    await bags.freeze(bag.id, at: now.subtract(const Duration(days: 25)));
+    await bags.thaw(bag.id, at: now.subtract(const Duration(days: 15)));
+    // Only this bag on the bean.
+    final seeded = (await bags.byBean(bag.beanId)).where((b) => b.id != bag.id);
+    for (final b in seeded) {
+      await bags.softDelete(b.id);
+    }
+
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Beans').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Integration bean'));
+    await tester.pumpAndSettle();
+    await waitFor(tester, find.text('20 days off roast'));
+
+    Future<void> menu(String bagId, String action) async {
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(ValueKey('bag-$bagId')),
+          matching: find.byType(PopupMenuButton<VoidCallback>),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(action).last);
+      await tester.pumpAndSettle();
+    }
+
+    // Split 125 g (the default half) into a frozen bag.
+    await menu(bag.id, 'Split');
+    await tapKey(tester, 'split-confirm');
+    await waitFor(tester, find.text('Frozen'));
+    final child = (await bags.byBean(bag.beanId))
+        .singleWhere((b) => b.parentBagId == bag.id);
+    expect(child.status, BagStatus.frozen);
+    expect(await getIt<StockRepository>().remainingG(bag.id), 125);
+    expect(await getIt<StockRepository>().remainingG(child.id), 125);
+    expect(
+      [
+        for (final m in await getIt<StockRepository>().byBag(child.id))
+          m.reason,
+      ],
+      [StockReason.split],
+    );
+    expect(find.text('20 days off roast'), findsNWidgets(2));
+
+    // Thaw it: open again, history kept.
+    await menu(child.id, 'Thaw');
+    await waitFor(tester, find.text('Frozen'), gone: true);
+    expect((await bags.byId(child.id))!.status, BagStatus.open);
+    expect(await bags.freezePeriods(child.id), hasLength(2));
+    expect(find.text('20 days off roast'), findsNWidgets(2));
+    expect(find.textContaining('10 days frozen'), findsNWidgets(2));
+  });
 }

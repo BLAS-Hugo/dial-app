@@ -1525,6 +1525,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a touch finer'**
   String get grindHintFiner;
+
+  /// No description provided for @splitBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get splitBag;
+
+  /// No description provided for @splitBagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Split off part of this bag'**
+  String get splitBagTitle;
+
+  /// No description provided for @splitBagHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The new bag keeps this one\'s roast date and freezer time.'**
+  String get splitBagHint;
+
+  /// No description provided for @splitGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'Grams to move'**
+  String get splitGrams;
+
+  /// No description provided for @splitFreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze the new bag'**
+  String get splitFreeze;
+
+  /// No description provided for @splitConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get splitConfirm;
+
+  /// No description provided for @bagSplitOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Split from another bag'**
+  String get bagSplitOff;
+
+  /// No description provided for @frozenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{less than a day frozen} =1{1 day frozen} other{{days} days frozen}}'**
+  String frozenDays(int days);
 }
 
 class _AppLocalizationsDelegate

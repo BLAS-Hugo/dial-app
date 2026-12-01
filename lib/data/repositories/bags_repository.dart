@@ -202,4 +202,61 @@ class BagsRepository extends SyncableRepository<$BagsTable, Bag> {
         );
     await update(bagId, BagsCompanion(status: Value(status)));
   });
+
+  /// Splits [grams] off [bagId] into a sibling bag of the same bean and
+  /// roast (e.g. half of it into the freezer). Both sides are `split`
+  /// entries in the ledger, so the total is unchanged. The new bag keeps
+  /// the parent's status, opening date and freezer history, so its
+  /// effective age is the same; with [freeze] it goes in the freezer
+  /// right away.
+  Future<Bag> split(
+    String bagId, {
+    required int grams,
+    bool freeze = false,
+    DateTime? at,
+  }) => db.transaction(() async {
+    final parent = await byId(bagId);
+    if (parent == null || parent.status == BagStatus.finished) {
+      throw StateError('Bag $bagId cannot be split');
+    }
+    final left = await _stock.remainingG(bagId);
+    if (grams <= 0 || grams > left) {
+      throw ArgumentError.value(grams, 'grams', 'must be within 1..$left');
+    }
+    final child = await insert(
+      BagsCompanion.insert(
+        beanId: parent.beanId,
+        roastDate: parent.roastDate,
+        initialWeightG: grams,
+        parentBagId: Value(parent.id),
+        status: Value(parent.status),
+        openedAt: Value(parent.openedAt),
+      ),
+    );
+    await _stock.record(
+      bagId: parent.id,
+      deltaG: -grams.toDouble(),
+      reason: StockReason.split,
+    );
+    await _stock.record(
+      bagId: child.id,
+      deltaG: grams.toDouble(),
+      reason: StockReason.split,
+    );
+    for (final f in await freezePeriods(parent.id)) {
+      await db
+          .into(db.freezePeriods)
+          .insert(
+            FreezePeriodsCompanion.insert(
+              bagId: child.id,
+              frozenAt: f.frozenAt,
+              thawedAt: Value(f.thawedAt),
+            ),
+          );
+    }
+    if (freeze && child.status != BagStatus.frozen) {
+      await this.freeze(child.id, at: at);
+    }
+    return (await byId(child.id))!;
+  });
 }
