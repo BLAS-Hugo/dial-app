@@ -116,8 +116,11 @@ void main() {
         final grams = pourTo.containsKey('doseX')
             ? (pourTo['doseX'] as num) * dose
             : (pourTo['pct'] as num) / 100 * total;
-        expect(grams, greaterThanOrEqualTo(lastPour),
-            reason: '${recipe['code']}');
+        expect(
+          grams,
+          greaterThanOrEqualTo(lastPour),
+          reason: '${recipe['code']}',
+        );
         lastPour = grams.toDouble();
       }
       expect(lastPour, total, reason: '${recipe['code']} must end at 100%');

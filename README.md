@@ -10,8 +10,11 @@ Stack: Flutter (stable, `material_ui` + `cupertino_ui` packages), [signals](http
 flutter pub get
 dart run build_runner build   # drift codegen (generated files are committed)
 flutter gen-l10n              # also runs automatically on pub get
-flutter test
+flutter test                                   # unit + widget
+flutter test integration_test -d <device-id>   # integration, on an emulator/simulator
 ```
+
+Every feature ships with unit, widget and integration tests; CI runs all of them on each PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Layout
 
