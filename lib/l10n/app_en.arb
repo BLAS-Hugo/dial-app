@@ -1,0 +1,31 @@
+{
+  "@@locale": "en",
+  "appTitle": "Dial",
+  "navJournal": "Journal",
+  "navBeans": "Beans",
+  "navInsights": "Insights",
+  "navGear": "Gear",
+  "logCup": "Log a cup",
+  "emptyJournalTitle": "Your first cup starts with a bag",
+  "emptyJournalBody": "Add the beans you have open. Roaster, name and roast date are enough, the rest can wait.",
+  "addBag": "Add a bag",
+  "logCafeCup": "Log a café cup",
+  "importBackup": "Import a backup",
+  "emptyBeansTitle": "No beans yet",
+  "emptyBeansBody": "Bags you add show up here with what is left in each.",
+  "emptyInsightsTitle": "Nothing to learn from yet",
+  "emptyInsightsBody": "Log a few cups and Dial starts spotting what works for each bag.",
+  "comingSoon": "Coming in the next PR.",
+  "settingsAppearance": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsLanguage": "Language",
+  "languageSystem": "System",
+  "ratingLabel": "Rated {value} out of 5",
+  "@ratingLabel": {
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  }
+}
