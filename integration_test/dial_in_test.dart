@@ -228,7 +228,10 @@ void main() {
       await tester.tap(find.text('Integration bean'));
       await tester.pumpAndSettle();
       await waitFor(tester, find.byKey(const ValueKey('last-doses')));
-      final option = find.text(label);
+      final option = find.ancestor(
+        of: find.text(label),
+        matching: find.byType(ActionChip),
+      );
       await tester.ensureVisible(option);
       await tester.pumpAndSettle();
       await tester.tap(option);
