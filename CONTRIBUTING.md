@@ -12,6 +12,16 @@ A feature PR is not complete until it includes all three layers, in the same PR:
 
 Bug fixes add a test that fails without the fix. Refactors keep the suite green without weakening it. Never skip or delete a test to make CI pass.
 
+## Database changes
+
+Drift tables live in `lib/core/db/tables.dart`. Every schema change:
+
+1. Bumps `schemaVersion` in `lib/core/db/app_database.dart` and adds a `fromNToM` step to `stepByStep`.
+2. Runs `dart run drift_dev make-migrations`, which dumps `drift_schemas/dial/drift_schema_vN.json`, regenerates `app_database.steps.dart` and the schema helpers in `test/core/db/migrations/`. Commit all of them.
+3. Keeps `test/core/db/migrations/dial/migration_test.dart` green; add a data-integrity test when a migration rewrites existing columns.
+
+Rows in synced tables are never hard-deleted: repositories soft-delete through `deletedAt`, and ids are UUID v7 (`newId()`).
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `develop`:

@@ -2,6 +2,9 @@ import 'package:dial/app.dart';
 import 'package:dial/core/db/app_database.dart';
 import 'package:dial/core/di.dart';
 import 'package:dial/core/settings/settings_store.dart';
+import 'package:dial/data/repositories/bags_repository.dart';
+import 'package:dial/data/repositories/roasters_repository.dart';
+import 'package:dial/data/repositories/settings_repository.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +20,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Your first cup starts with a bag'), findsOneWidget);
     expect(find.text('Journal'), findsOneWidget);
+  });
+
+  testWidgets('boots on schema v2 with every repository wired', (tester) async {
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    final version = await tester.runAsync(
+      () =>
+          getIt<AppDatabase>().customSelect('PRAGMA user_version').getSingle(),
+    );
+    expect(version!.read<int>('user_version'), 2);
+    expect(getIt<AppDatabase>().schemaVersion, 2);
+
+    final roaster = await tester.runAsync(
+      () => getIt<RoastersRepository>().create(name: 'Belleville'),
+    );
+    expect(getIt<BagsRepository>(), isNotNull);
+    expect(getIt<SettingsRepository>(), isNotNull);
+    expect(roaster!.name, 'Belleville');
+    expect(find.text('Your first cup starts with a bag'), findsOneWidget);
   });
 
   testWidgets('theme and language switches apply app-wide', (tester) async {

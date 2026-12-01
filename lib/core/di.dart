@@ -1,5 +1,12 @@
 import 'package:get_it/get_it.dart';
 
+import '../data/repositories/bags_repository.dart';
+import '../data/repositories/beans_repository.dart';
+import '../data/repositories/catalog_repositories.dart';
+import '../data/repositories/cups_repository.dart';
+import '../data/repositories/roasters_repository.dart';
+import '../data/repositories/settings_repository.dart';
+import '../data/repositories/stock_repository.dart';
 import 'db/app_database.dart';
 import 'settings/settings_store.dart';
 
@@ -15,5 +22,16 @@ void setupLocator({AppDatabase? database}) {
     ..registerSingleton<SettingsStore>(
       SettingsStore(),
       dispose: (s) => s.dispose(),
-    );
+    )
+    ..registerLazySingleton(() => RoastersRepository(getIt()))
+    ..registerLazySingleton(() => BeansRepository(getIt()))
+    ..registerLazySingleton(() => StockRepository(getIt()))
+    ..registerLazySingleton(() => BagsRepository(getIt(), getIt()))
+    ..registerLazySingleton(() => GearRepository(getIt()))
+    ..registerLazySingleton(() => MethodsRepository(getIt()))
+    ..registerLazySingleton(() => RecipesRepository(getIt()))
+    ..registerLazySingleton(() => VenuesRepository(getIt()))
+    ..registerLazySingleton(() => CupsRepository(getIt()))
+    ..registerLazySingleton(() => SuggestionsRepository(getIt()))
+    ..registerLazySingleton(() => SettingsRepository(getIt()));
 }
