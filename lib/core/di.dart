@@ -13,6 +13,7 @@ import '../data/seed/seed_importer.dart';
 import '../data/services/backup_service.dart';
 import '../data/services/cup_log_service.dart';
 import '../data/services/file_gateway.dart';
+import '../data/services/last_dose_service.dart';
 import '../data/services/suggestion_service.dart';
 import '../domain/catalog/seed_catalog.dart';
 import 'db/app_database.dart';
@@ -55,6 +56,9 @@ void setupLocator({AppDatabase? database, SeedCatalog? catalog}) {
       () => CupLogService(getIt(), getIt(), getIt(), getIt(), getIt()),
     )
     ..registerLazySingleton(CoffeeEngine.new)
+    ..registerLazySingleton(
+      () => LastDoseService(getIt(), getIt(), getIt(), getIt()),
+    )
     ..registerLazySingleton(
       () => SuggestionService(
         engine: getIt(),

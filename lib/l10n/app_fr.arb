@@ -229,5 +229,13 @@
   "changedValue": "modifié",
   "bestRecipe": "Meilleure recette",
   "bestRecipeLine": "{method} · {grade} sur {count} tasses",
-  "brewBest": "La refaire"
+  "brewBest": "La refaire",
+  "lastDosesTitle": "Finir le sachet en {method}",
+  "lastDoseSplit": "{cups} × {grams} g",
+  "lastDoseWater": "{grams} g d'eau",
+  "lastDoseYield": "{grams} g en tasse",
+  "lastDoseUsual": "Comme d'habitude : {cups} × {grams} g, il reste {left} g",
+  "lastDoseShots": "{cups, plural, =1{1 extraction restante} other{{cups} extractions restantes}}, {left} g en trop",
+  "grindHintCoarser": "un peu plus gros",
+  "grindHintFiner": "un peu plus fin"
 }

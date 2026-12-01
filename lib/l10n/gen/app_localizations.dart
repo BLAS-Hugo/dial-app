@@ -1477,6 +1477,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Brew it'**
   String get brewBest;
+
+  /// No description provided for @lastDosesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the bag on {method}'**
+  String lastDosesTitle(String method);
+
+  /// No description provided for @lastDoseSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'{cups} × {grams} g'**
+  String lastDoseSplit(int cups, String grams);
+
+  /// No description provided for @lastDoseWater.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g water'**
+  String lastDoseWater(String grams);
+
+  /// No description provided for @lastDoseYield.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g out'**
+  String lastDoseYield(String grams);
+
+  /// No description provided for @lastDoseUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'As usual: {cups} × {grams} g, {left} g left'**
+  String lastDoseUsual(int cups, String grams, String left);
+
+  /// No description provided for @lastDoseShots.
+  ///
+  /// In en, this message translates to:
+  /// **'{cups, plural, =1{1 shot left} other{{cups} shots left}}, {left} g spare'**
+  String lastDoseShots(int cups, String left);
+
+  /// No description provided for @grindHintCoarser.
+  ///
+  /// In en, this message translates to:
+  /// **'a touch coarser'**
+  String get grindHintCoarser;
+
+  /// No description provided for @grindHintFiner.
+  ///
+  /// In en, this message translates to:
+  /// **'a touch finer'**
+  String get grindHintFiner;
 }
 
 class _AppLocalizationsDelegate

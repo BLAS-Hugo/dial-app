@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:coffee_engine/coffee_engine.dart' show LastDoseOption;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -12,9 +14,11 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../../data/repositories/catalog_repositories.dart';
 import '../../../data/repositories/cups_repository.dart';
+import '../../../data/services/last_dose_service.dart';
 import '../../../domain/cups/start_points.dart';
 import '../../components/bag_card.dart';
 import '../../components/best_recipe_tile.dart';
+import '../../components/last_doses_banner.dart';
 import '../../components/inputs/quick_number_sheet.dart';
 import '../../components/inputs/step_math.dart';
 import '../log/log_cup_sheet.dart';
@@ -28,10 +32,19 @@ Future<void> openBeanDetail(BuildContext context, String beanId) =>
 
 /// A bag as the detail screen shows it.
 class BagView {
-  const BagView(this.bag, this.stock, this.daysOff, {this.cups = const []});
+  const BagView(
+    this.bag,
+    this.stock,
+    this.daysOff, {
+    this.cups = const [],
+    this.lastDoses,
+  });
   final Bag bag;
   final BagStock stock;
   final int daysOff;
+
+  /// How to finish it, when fewer than 3 doses are left.
+  final LastDosePlan? lastDoses;
 
   /// Live cups of the bag, for its best recipes.
   final List<Cup> cups;
@@ -83,6 +96,7 @@ class BeanDetailScreen extends StatelessWidget {
               freezes: await bags.freezePeriods(bag.id),
             ),
             cups: await getIt<CupsRepository>().byBag(bag.id),
+            lastDoses: await getIt<LastDoseService>().planFor(bag),
           ),
       ];
     });
@@ -192,6 +206,20 @@ class BeanDetailScreen extends StatelessWidget {
                       state: cardState(v.bag.status, v.stock),
                       stock: v.stock,
                       actions: _actions(context, v),
+                      footer: v.lastDoses == null
+                          ? null
+                          : LastDosesBanner(
+                              method: methodLabel(
+                                v.lastDoses!.method,
+                                Localizations.localeOf(context),
+                              ),
+                              espresso:
+                                  v.lastDoses!.method.kind ==
+                                  MethodKind.espresso,
+                              options: v.lastDoses!.options,
+                              onPick: (o) =>
+                                  unawaited(_brewLastDose(context, v, o)),
+                            ),
                     ),
                     for (final (methodId, best) in bestPerMethod(v.cups))
                       Padding(
@@ -229,6 +257,27 @@ class BeanDetailScreen extends StatelessWidget {
         item(l10n.finishBag, () => bags.finish(id)),
       ],
     };
+  }
+
+  Future<void> _brewLastDose(
+    BuildContext context,
+    BagView v,
+    LastDoseOption o,
+  ) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context);
+    final cup = await showLogCup(
+      context,
+      lastDose: (
+        bagId: v.bag.id,
+        methodId: v.lastDoses!.method.id,
+        doseG: o.doseG,
+        outG: o.waterG,
+      ),
+    );
+    if (cup != null) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.cupLogged)));
+    }
   }
 
   Future<void> _weigh(BuildContext context, BagView v) async {

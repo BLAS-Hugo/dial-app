@@ -572,5 +572,67 @@
         "type": "int"
       }
     }
+  },
+  "lastDosesTitle": "Finish the bag on {method}",
+  "lastDoseSplit": "{cups} × {grams} g",
+  "lastDoseWater": "{grams} g water",
+  "lastDoseYield": "{grams} g out",
+  "lastDoseUsual": "As usual: {cups} × {grams} g, {left} g left",
+  "lastDoseShots": "{cups, plural, =1{1 shot left} other{{cups} shots left}}, {left} g spare",
+  "grindHintCoarser": "a touch coarser",
+  "grindHintFiner": "a touch finer",
+  "@lastDosesTitle": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastDoseSplit": {
+    "placeholders": {
+      "cups": {
+        "type": "int"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastDoseWater": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastDoseYield": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastDoseUsual": {
+    "placeholders": {
+      "cups": {
+        "type": "int"
+      },
+      "grams": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastDoseShots": {
+    "placeholders": {
+      "cups": {
+        "type": "int"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
   }
 }
