@@ -99,4 +99,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidedTastingHint => 'Score all 8 attributes after each cup';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get less => 'Less';
+
+  @override
+  String moreCount(int count) {
+    return 'More ($count set)';
+  }
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get notRated => 'Not rated';
+
+  @override
+  String get typeValue => 'Type a value';
+
+  @override
+  String get useSteppers => 'Use steppers';
+
+  @override
+  String decrease(String step) {
+    return 'Decrease by $step';
+  }
+
+  @override
+  String increase(String step) {
+    return 'Increase by $step';
+  }
+
+  @override
+  String outOfRange(String min, String max) {
+    return 'Between $min and $max';
+  }
+
+  @override
+  String get ratingInputHint => 'Drag or tap the beans';
+
+  @override
+  String get pickDate => 'Pick a date';
+
+  @override
+  String get emptyValue => 'Not set';
 }

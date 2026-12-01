@@ -72,7 +72,9 @@ One illustration style (`EmptyState`), one primary action, a no-setup way out (e
 
 Done in this PR: `DialTheme`, `DialTokens`, `DialBottomBar`, `EmptyState`, `BeanRating` (display), `GrindNotation`, `showDialSheet`, `DialHaptics`.
 
-Next: `ValueTile`, `QuickNumberSheet`, `BeanRatingInput`, `AttributeScale`, `FlagChip`, `FlavourPicker`, `FlavourWheel`, `BagCard`, `StockBar`, `CupCard`, `MethodChip`, `RecipeChip`, `SuggestionCard`, `StatTile`, `StepHeader`, `MoreSection`, `AdaptiveDatePicker`.
+Inputs (A4, `lib/ui/components/inputs/`): `ValueTile`, `QuickNumberSheet` (+ `RepeatButton`, `StepRange` maths), `MethodChip`, `FlagChip`, `BeanRatingInput`, `AttributeScale`, `StepHeader`, `MoreSection`, `showAdaptiveDatePicker` / `AdaptiveDateField`. Also `CatalogPicker` (A2).
+
+Next: `FlavourPicker`, `FlavourWheel`, `BagCard`, `StockBar`, `CupCard`, `RecipeChip`, `SuggestionCard`, `StatTile`.
 
 ## Platform behaviours
 

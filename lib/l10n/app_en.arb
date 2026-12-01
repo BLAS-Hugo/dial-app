@@ -41,5 +41,61 @@
   },
   "settingsTasting": "Tasting",
   "guidedTasting": "Guided tasting",
-  "guidedTastingHint": "Score all 8 attributes after each cup"
+  "guidedTastingHint": "Score all 8 attributes after each cup",
+  "more": "More",
+  "less": "Less",
+  "moreCount": "More ({count} set)",
+  "@moreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "done": "Done",
+  "clear": "Clear",
+  "notRated": "Not rated",
+  "typeValue": "Type a value",
+  "useSteppers": "Use steppers",
+  "decrease": "Decrease by {step}",
+  "@decrease": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "increase": "Increase by {step}",
+  "@increase": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "outOfRange": "Between {min} and {max}",
+  "@outOfRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingInputHint": "Drag or tap the beans",
+  "pickDate": "Pick a date",
+  "emptyValue": "Not set"
 }
