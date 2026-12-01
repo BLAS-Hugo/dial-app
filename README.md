@@ -31,3 +31,4 @@ assets/seed/   reference lists: origins, varieties, flavours, gear, methods, rec
 ```
 
 Design rules: [docs/design/DESIGN.md](docs/design/DESIGN.md).
+Implementation plan, PR by PR: [docs/ROADMAP.md](docs/ROADMAP.md).
