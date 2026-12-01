@@ -99,6 +99,9 @@ enum StartKind implements Coded {
   recipe('recipe'),
   suggestion('suggestion'),
   last('last'),
+
+  /// A new bag's start from the most similar past beans.
+  similar('similar'),
   blank('blank');
 
   const StartKind(this.code);

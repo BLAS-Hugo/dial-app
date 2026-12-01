@@ -513,6 +513,7 @@ class _StartBar extends StatelessWidget {
       StartKind.last => l10n.startLast,
       StartKind.recipe => l10n.startRecipe,
       StartKind.suggestion => l10n.startSuggestion,
+      StartKind.similar => l10n.startSimilar,
       StartKind.blank => l10n.startBlank,
     };
     IconData icon(StartKind k) => switch (k) {
@@ -520,6 +521,7 @@ class _StartBar extends StatelessWidget {
       StartKind.last => Icons.history,
       StartKind.recipe => Icons.menu_book_outlined,
       StartKind.suggestion => Icons.tips_and_updates_outlined,
+      StartKind.similar => Icons.auto_awesome_outlined,
       StartKind.blank => Icons.crop_square,
     };
     final hint = switch (current) {
@@ -544,6 +546,8 @@ class _StartBar extends StatelessWidget {
                   ?.toDouble(),
         ),
       ),
+      StartOption(kind: StartKind.similar, :final similarTo) =>
+        l10n.startSimilarHint(similarTo.join(', ')),
       StartOption(kind: StartKind.blank) => l10n.startBlankHint,
       _ => null,
     };

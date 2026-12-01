@@ -1693,6 +1693,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No cup} =1{1 cup} other{{count} cups}} · {grams}'**
   String monthLine(int count, String grams);
+
+  /// No description provided for @startSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar beans'**
+  String get startSimilar;
+
+  /// No description provided for @startSimilarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New bag: starts from what worked for {beans}'**
+  String startSimilarHint(String beans);
 }
 
 class _AppLocalizationsDelegate
