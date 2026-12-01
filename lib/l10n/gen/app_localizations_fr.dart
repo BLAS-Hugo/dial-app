@@ -519,4 +519,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cupNotes => 'Notes';
+
+  @override
+  String get logSameAgain => 'Refaire la même';
+
+  @override
+  String get excludeCup => 'Exclure des suggestions';
+
+  @override
+  String get excludedBadge => 'Exclue';
+
+  @override
+  String get deleteCupTitle => 'Supprimer cette tasse ?';
+
+  @override
+  String get deleteCupBody => 'Sa dose retourne dans le paquet.';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get cupDeleted => 'Tasse supprimée';
+
+  @override
+  String get cupRecipe => 'Recette';
+
+  @override
+  String get cupTasting => 'Dégustation';
+
+  @override
+  String get yes => 'Oui';
+
+  @override
+  String get no => 'Non';
+
+  @override
+  String phaseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phases',
+      one: '1 phase',
+    );
+    return '$_temp0';
+  }
 }

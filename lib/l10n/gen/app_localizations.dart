@@ -973,6 +973,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes'**
   String get cupNotes;
+
+  /// No description provided for @logSameAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Log the same again'**
+  String get logSameAgain;
+
+  /// No description provided for @excludeCup.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out of suggestions'**
+  String get excludeCup;
+
+  /// No description provided for @excludedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out'**
+  String get excludedBadge;
+
+  /// No description provided for @deleteCupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this cup?'**
+  String get deleteCupTitle;
+
+  /// No description provided for @deleteCupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its dose goes back into the bag.'**
+  String get deleteCupBody;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @cupDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup deleted'**
+  String get cupDeleted;
+
+  /// No description provided for @cupRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe'**
+  String get cupRecipe;
+
+  /// No description provided for @cupTasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasting'**
+  String get cupTasting;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @phaseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 phase} other{{count} phases}}'**
+  String phaseCount(int count);
 }
 
 class _AppLocalizationsDelegate

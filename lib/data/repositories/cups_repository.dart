@@ -3,6 +3,27 @@ import 'package:drift/drift.dart';
 import '../../core/db/app_database.dart';
 import 'syncable_repository.dart';
 
+/// A cup with what the journal shows next to it.
+class JournalEntry {
+  const JournalEntry({
+    required this.cup,
+    this.bag,
+    this.bean,
+    this.roaster,
+    this.venue,
+    this.method,
+    this.flavours = const {},
+  });
+
+  final Cup cup;
+  final Bag? bag;
+  final Bean? bean;
+  final Roaster? roaster;
+  final Venue? venue;
+  final MethodDefinition? method;
+  final Set<String> flavours;
+}
+
 class CupsRepository extends SyncableRepository<$CupsTable, Cup> {
   CupsRepository(AppDatabase db) : super(db, db.cups);
 
@@ -12,6 +33,62 @@ class CupsRepository extends SyncableRepository<$CupsTable, Cup> {
             ..where((t) => t.deletedAt.isNull())
             ..orderBy([(t) => OrderingTerm.desc(t.brewedAt)]))
           .watch();
+
+  JoinedSelectStatement<HasResultSet, dynamic> _entries() {
+    final beanId = coalesce([db.bags.beanId, db.cups.beanId]);
+    return db.select(db.cups).join([
+      leftOuterJoin(db.bags, db.bags.id.equalsExp(db.cups.bagId)),
+      leftOuterJoin(db.beans, db.beans.id.equalsExp(beanId)),
+      leftOuterJoin(db.roasters, db.roasters.id.equalsExp(db.beans.roasterId)),
+      leftOuterJoin(db.venues, db.venues.id.equalsExp(db.cups.venueId)),
+      leftOuterJoin(
+        db.methodDefinitions,
+        db.methodDefinitions.id.equalsExp(db.cups.methodId),
+      ),
+    ])..where(db.cups.deletedAt.isNull());
+  }
+
+  Future<List<JournalEntry>> _withFlavours(List<TypedResult> rows) async {
+    final ids = [for (final r in rows) r.readTable(db.cups).id];
+    final tags = ids.isEmpty
+        ? const <CupFlavour>[]
+        : await (db.select(
+            db.cupFlavours,
+          )..where((t) => t.cupId.isIn(ids))).get();
+    final byCup = <String, Set<String>>{};
+    for (final t in tags) {
+      (byCup[t.cupId] ??= {}).add(t.flavour);
+    }
+    return [
+      for (final r in rows)
+        JournalEntry(
+          cup: r.readTable(db.cups),
+          bag: r.readTableOrNull(db.bags),
+          bean: r.readTableOrNull(db.beans),
+          roaster: r.readTableOrNull(db.roasters),
+          venue: r.readTableOrNull(db.venues),
+          method: r.readTableOrNull(db.methodDefinitions),
+          flavours: byCup[r.readTable(db.cups).id] ?? const {},
+        ),
+    ];
+  }
+
+  /// The journal: live cups newest first, with bean, roaster, venue,
+  /// method and flavours.
+  Stream<List<JournalEntry>> watchEntries() =>
+      (_entries()..orderBy([OrderingTerm.desc(db.cups.brewedAt)]))
+          .watch()
+          .asyncMap(_withFlavours);
+
+  /// One journal entry; null once the cup is deleted.
+  Stream<JournalEntry?> watchEntry(String cupId) =>
+      (_entries()..where(db.cups.id.equals(cupId))).watch().asyncMap(
+        (rows) async => rows.isEmpty ? null : (await _withFlavours(rows)).first,
+      );
+
+  /// Leaves the cup out of suggestions and stats, or brings it back.
+  Future<bool> setExcluded(String cupId, {required bool excluded}) =>
+      update(cupId, CupsCompanion(excluded: Value(excluded)));
 
   Future<List<Cup>> byBag(String bagId) =>
       (db.select(db.cups)

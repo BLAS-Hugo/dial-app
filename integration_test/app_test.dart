@@ -13,6 +13,7 @@ import 'package:dial/domain/gear/gear_capabilities.dart';
 import 'package:dial/domain/methods/method_form.dart';
 import 'package:dial/l10n/gen/app_localizations.dart';
 import 'package:dial/theme/dial_theme.dart';
+import 'package:dial/ui/components/cup_card.dart';
 import 'package:dial/ui/components/method_form/method_form_view.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
 import 'package:drift/drift.dart' show BooleanExpressionOperators;
@@ -530,6 +531,74 @@ void main() {
       await (db.delete(
         db.beanRoasterNotes,
       )..where((t) => t.beanId.equals(bean.id))).go();
+      await (db.delete(db.beans)..where((t) => t.id.equals(bean.id))).go();
+      await (db.delete(
+        db.roasters,
+      )..where((t) => t.id.equals(roaster.id))).go();
+      await (db.delete(db.gear)..where((t) => t.id.equals(k6.id))).go();
+    });
+  });
+
+  testWidgets('journal: log the same again, then delete; stock stays right', (
+    tester,
+  ) async {
+    final catalog = getIt<SeedCatalog>();
+    final k6 = await getIt<GearRepository>().insert(
+      GearDraft.fromPreset(
+        catalog.gearPresets.firstWhere((p) => p.code == 'kingrinder_k6'),
+        french: false,
+      ).toCompanion(),
+    );
+    final roaster = await getIt<RoastersRepository>().create(
+      name: 'Integration roaster',
+    );
+    final bean = await getIt<BeansRepository>().insert(
+      BeansCompanion.insert(roasterId: roaster.id, name: 'Integration bean'),
+    );
+    final bag = await getIt<BagsRepository>().create(
+      beanId: bean.id,
+      roastDate: DateTime(2026, 11, 20),
+      initialWeightG: 250,
+    );
+    final stock = getIt<StockRepository>();
+
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    Future<void> tapKey(String key) async {
+      await tester.tap(find.byKey(ValueKey(key)));
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    await tapKey('method-v60');
+    await tapKey('log-next');
+    await tapKey('log-save');
+    expect(await stock.remainingG(bag.id), 235);
+
+    // Swipe right: the same recipe again.
+    final width = tester.getSize(find.byType(CupCard).first).width;
+    await tester.drag(find.byType(CupCard).first, Offset(width, 0));
+    await tester.pumpAndSettle();
+    await tapKey('log-next');
+    await tapKey('log-save');
+    expect(find.byType(CupCard), findsNWidgets(2));
+    expect(await stock.remainingG(bag.id), 220);
+
+    // Swipe left: delete one, its dose goes back.
+    await tester.drag(find.byType(CupCard).first, Offset(-width, 0));
+    await tester.pumpAndSettle();
+    await tapKey('confirm-delete');
+    expect(find.byType(CupCard), findsOneWidget);
+    expect(await stock.remainingG(bag.id), 235);
+
+    final db = getIt<AppDatabase>();
+    await db.transaction(() async {
+      await (db.delete(
+        db.stockMovements,
+      )..where((t) => t.bagId.equals(bag.id))).go();
+      await (db.delete(db.cups)..where((t) => t.bagId.equals(bag.id))).go();
+      await (db.delete(db.bags)..where((t) => t.id.equals(bag.id))).go();
       await (db.delete(db.beans)..where((t) => t.id.equals(bean.id))).go();
       await (db.delete(
         db.roasters,

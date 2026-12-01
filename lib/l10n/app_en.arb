@@ -286,5 +286,24 @@
   "logStepTaste": "How was it?",
   "next": "Next",
   "tasteFlags": "Anything off?",
-  "cupNotes": "Notes"
+  "cupNotes": "Notes",
+  "logSameAgain": "Log the same again",
+  "excludeCup": "Leave out of suggestions",
+  "excludedBadge": "Left out",
+  "deleteCupTitle": "Delete this cup?",
+  "deleteCupBody": "Its dose goes back into the bag.",
+  "cancel": "Cancel",
+  "cupDeleted": "Cup deleted",
+  "cupRecipe": "Recipe",
+  "cupTasting": "Tasting",
+  "yes": "Yes",
+  "no": "No",
+  "phaseCount": "{count, plural, =1{1 phase} other{{count} phases}}",
+  "@phaseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

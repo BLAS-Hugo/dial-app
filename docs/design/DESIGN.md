@@ -82,7 +82,9 @@ Log flow (A9, `lib/ui/screens/log/`): `LogCupSheet` with a signals `LogCupContro
 
 Tasting (A10, `lib/ui/components/tasting/`): `FlavourPicker` (roaster notes as dashed suggestion chips, your recent flavours, family → group → note with a family or group taggable alone, "More flavours" searches every level), `FlavourChip` (family colour dot, dashed when suggested), `ComparePanel` (both, not tasted, only you). Flavours are stored by their bare code, unique across the three levels; `FlavourTaxonomy.pathOf` gives the path.
 
-Next: `FlavourWheel` (radial), `CupCard`, `RecipeChip`, `SuggestionCard`, `StatTile`.
+Journal (A11): `CupCard` (bean or café, roaster and method, time, rating, flags, flavour dots, "left out" badge), swipe right to log the same again, swipe left to delete after a confirm. `CupDetailScreen` shows the tasting, the compare panel and the recipe read-only (`displayVariable`), with edit, log the same again, leave out of suggestions and delete.
+
+Next: `FlavourWheel` (radial), `RecipeChip`, `SuggestionCard`, `StatTile`.
 
 ## Platform behaviours
 

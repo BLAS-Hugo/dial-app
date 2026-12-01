@@ -36,7 +36,10 @@ class _AppShellState extends State<AppShell> {
         child: IndexedStack(
           index: _index,
           children: [
-            JournalScreen(onLogCup: _openLog),
+            JournalScreen(
+              onLogCup: _openLog,
+              onAddBag: () => setState(() => _index = 1),
+            ),
             const BeansScreen(),
             const InsightsScreen(),
             const GearScreen(),

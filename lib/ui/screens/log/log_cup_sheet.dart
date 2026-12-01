@@ -27,8 +27,18 @@ import '../../components/tasting/flavour_picker.dart';
 import 'log_cup_controller.dart';
 
 /// Opens the log flow as a full-height sheet. Returns the saved cup.
-Future<Cup?> showLogCup(BuildContext context, {DateTime Function()? clock}) =>
-    showDialSheet<Cup>(context, builder: (_) => LogCupSheet(clock: clock));
+///
+/// With [from], starts at the brew step from that cup: [edit] saves over
+/// it, otherwise it logs the same recipe again.
+Future<Cup?> showLogCup(
+  BuildContext context, {
+  Cup? from,
+  bool edit = false,
+  DateTime Function()? clock,
+}) => showDialSheet<Cup>(
+  context,
+  builder: (_) => LogCupSheet(from: from, edit: edit, clock: clock),
+);
 
 /// Label of a method: the seed label for built-ins, the custom name else.
 String methodLabel(MethodDefinition m, Locale locale) {
@@ -47,7 +57,11 @@ IconData methodIcon(MethodDefinition m) => switch (m.kind) {
 };
 
 class LogCupSheet extends StatefulWidget {
-  const LogCupSheet({super.key, this.clock});
+  const LogCupSheet({super.key, this.from, this.edit = false, this.clock});
+
+  /// Cup to edit or duplicate.
+  final Cup? from;
+  final bool edit;
 
   /// Clock for tests.
   final DateTime Function()? clock;
@@ -62,7 +76,8 @@ class _LogCupSheetState extends State<LogCupSheet> {
   @override
   void initState() {
     super.initState();
-    unawaited(c.load());
+    final from = widget.from;
+    unawaited(from == null ? c.load() : c.startFrom(from, edit: widget.edit));
   }
 
   @override

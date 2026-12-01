@@ -506,4 +506,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cupNotes => 'Notes';
+
+  @override
+  String get logSameAgain => 'Log the same again';
+
+  @override
+  String get excludeCup => 'Leave out of suggestions';
+
+  @override
+  String get excludedBadge => 'Left out';
+
+  @override
+  String get deleteCupTitle => 'Delete this cup?';
+
+  @override
+  String get deleteCupBody => 'Its dose goes back into the bag.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get cupDeleted => 'Cup deleted';
+
+  @override
+  String get cupRecipe => 'Recipe';
+
+  @override
+  String get cupTasting => 'Tasting';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String phaseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phases',
+      one: '1 phase',
+    );
+    return '$_temp0';
+  }
 }

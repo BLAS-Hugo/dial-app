@@ -145,5 +145,17 @@
   "logStepTaste": "Alors, c'était comment ?",
   "next": "Suivant",
   "tasteFlags": "Un défaut ?",
-  "cupNotes": "Notes"
+  "cupNotes": "Notes",
+  "logSameAgain": "Refaire la même",
+  "excludeCup": "Exclure des suggestions",
+  "excludedBadge": "Exclue",
+  "deleteCupTitle": "Supprimer cette tasse ?",
+  "deleteCupBody": "Sa dose retourne dans le paquet.",
+  "cancel": "Annuler",
+  "cupDeleted": "Tasse supprimée",
+  "cupRecipe": "Recette",
+  "cupTasting": "Dégustation",
+  "yes": "Oui",
+  "no": "Non",
+  "phaseCount": "{count, plural, =1{1 phase} other{{count} phases}}"
 }

@@ -6,9 +6,11 @@ import '../../../core/settings/settings_store.dart';
 import '../../../data/repositories/bags_repository.dart';
 import '../../../data/repositories/beans_repository.dart';
 import '../../../data/repositories/catalog_repositories.dart';
+import '../../../data/repositories/roasters_repository.dart';
 import '../../../data/repositories/cups_repository.dart';
 import '../../../data/services/cup_log_service.dart';
 import '../../../domain/catalog/seed_catalog.dart';
+import '../../../domain/cups/cup_values.dart';
 import '../../../domain/cups/prefill.dart';
 import '../../../domain/methods/method_form.dart';
 import '../../../domain/tasting/tasting.dart';
@@ -62,7 +64,10 @@ class LogCupController {
   List<GearItem> _gear = const [];
   MethodDefinition? _cafe;
 
-  Future<void> load() async {
+  /// The cup being edited; null when logging a new one.
+  Cup? editing;
+
+  Future<void> load({bool done = true}) async {
     final choices = [
       for (final (bag, bean, roaster)
           in await getIt<BagsRepository>().forLogging())
@@ -81,6 +86,67 @@ class LogCupController {
       bagId.value = choices.isEmpty ? null : choices.first.bag.id;
       methods.value = list;
       venues.value = venueList;
+      loading.value = !done;
+    });
+  }
+
+  /// Opens the brew step from an existing cup. With [edit] the cup keeps
+  /// its tasting and date and Save writes over it; otherwise it is a
+  /// duplicate ("log the same again"): same recipe, fresh tasting, now.
+  Future<void> startFrom(Cup cup, {required bool edit}) async {
+    await load(done: false);
+    if (cup.bagId case final id? when bags.value.every((b) => b.bag.id != id)) {
+      // A finished bag is not offered for new cups but its cups stay
+      // editable.
+      final bag = await getIt<BagsRepository>().byId(id);
+      final bean = bag == null
+          ? null
+          : await getIt<BeansRepository>().byId(bag.beanId);
+      final roaster = bean == null
+          ? null
+          : await getIt<RoastersRepository>().byId(bean.roasterId);
+      if (bag != null && bean != null && roaster != null) {
+        bags.value = [...bags.value, BagChoice(bag, bean, roaster)];
+      }
+    }
+    final m = cup.methodId == null
+        ? null
+        : await getIt<MethodsRepository>().byId(cup.methodId!);
+    if (m == null) {
+      loading.value = false;
+      return;
+    }
+    final f = MethodForm.fromDefinition(
+      m,
+      catalog: getIt<SeedCatalog>(),
+      gear: _gear,
+    );
+    final venue = cup.venueId == null
+        ? null
+        : await getIt<VenuesRepository>().byId(cup.venueId!);
+    final taste = edit
+        ? Tasting.fromCup(
+            cup,
+            flavours: await getIt<CupsRepository>().flavours(cup.id),
+          )
+        : const Tasting();
+    final start = {...f.defaults(), ...valuesFromCup(cup, f.variables)};
+    _prefill = edit
+        ? Prefill(
+            start,
+            cup.startKind ?? StartKind.blank,
+            startRefId: cup.startRefId,
+          )
+        : Prefill(start, StartKind.last, startRefId: cup.id);
+    editing = edit ? cup : null;
+    batch(() {
+      bagId.value = cup.bagId ?? bagId.value;
+      method.value = m;
+      form.value = f;
+      values.value = start;
+      venueName.value = venue?.name ?? '';
+      tasting.value = taste;
+      step.value = 2;
       loading.value = false;
     });
   }
@@ -182,20 +248,23 @@ class LogCupController {
           ? await getIt<VenuesRepository>().findOrCreate(venueName.value)
           : null;
       final bag = selectedBag;
-      final cup = await getIt<CupLogService>().log(
-        CupDraft(
-          kind: cafe ? CupKind.cafe : CupKind.home,
-          bagId: cafe ? null : bag?.bag.id,
-          venueId: venue?.id,
-          methodId: m.id,
-          brewedAt: _clock(),
-          startKind: _prefill?.start,
-          startRefId: _prefill?.startRefId,
-          values: kept,
-          variables: f.variables,
-          tasting: tasting.value,
-        ),
+      final service = getIt<CupLogService>();
+      final original = editing;
+      final draft = CupDraft(
+        kind: cafe ? CupKind.cafe : CupKind.home,
+        bagId: cafe ? null : bag?.bag.id,
+        venueId: venue?.id,
+        methodId: m.id,
+        brewedAt: original?.brewedAt ?? _clock(),
+        startKind: _prefill?.start,
+        startRefId: _prefill?.startRefId,
+        values: kept,
+        variables: f.variables,
+        tasting: tasting.value,
       );
+      final cup = original == null
+          ? await service.log(draft)
+          : await service.edit(original.id, draft);
       final settings = getIt<SettingsStore>();
       if (cup.paperId != null) settings.lastPaperId.value = cup.paperId;
       if (cup.waterId != null) settings.lastWaterId.value = cup.waterId;
