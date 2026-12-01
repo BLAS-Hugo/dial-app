@@ -115,7 +115,17 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: flutter test integration_test -d emulator-5554 --reporter github
+          # On failure, dump the app's logcat so crashes on launch are visible.
+          script: |
+            adb logcat -c
+            flutter test integration_test -d emulator-5554 --reporter github || { adb logcat -d -t 600 > logcat.txt; grep -E "AndroidRuntime|flutter|FATAL|E/" logcat.txt | tail -200; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: android-logcat
+          path: logcat.txt
+          if-no-files-found: ignore
 
   integration-ios:
     name: Integration tests (iOS simulator)
