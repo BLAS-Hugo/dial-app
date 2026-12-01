@@ -62,13 +62,20 @@ class TastingAttribute extends CatalogItem {
         for (final e in (json['anchors'] as Map<String, dynamic>).entries)
           int.parse(e.key): LocalizedText.fromJson(e.value),
       },
+      inverted = json['inverted'] as bool? ?? false,
       super(
         code: json['code'] as String,
         label: LocalizedText.fromJson(json['label']),
+        hint: json['hint'] == null
+            ? null
+            : LocalizedText.fromJson(json['hint']),
       );
 
   /// Column in `cups`.
   final String column;
+
+  /// Lower is better (astringency).
+  final bool inverted;
 
   /// Descriptions of scale points 1, 3 and 5.
   final Map<int, LocalizedText> anchors;
@@ -210,6 +217,50 @@ class FlavourTaxonomy {
     for (final n in notes)
       if (n.group == group) n,
   ];
+
+  /// Family, group and note of a stored flavour code. A cup can carry a
+  /// family or a group alone, so the deeper parts may be null. Codes are
+  /// unique across the three levels, so the bare code is what is stored.
+  FlavourPath? pathOf(String code) {
+    CatalogItem? find(List<CatalogItem> list) {
+      for (final i in list) {
+        if (i.code == code) return i;
+      }
+      return null;
+    }
+
+    if (find(families) case final f?) return FlavourPath(f);
+    if (find(groups) case final g?) {
+      return FlavourPath(byCode(families, g.group!)!, group: g);
+    }
+    if (find(notes) case final n?) {
+      final g = byCode(groups, n.group!)!;
+      return FlavourPath(byCode(families, g.group!)!, group: g, note: n);
+    }
+    return null;
+  }
+
+  static CatalogItem? byCode(List<CatalogItem> list, String code) {
+    for (final i in list) {
+      if (i.code == code) return i;
+    }
+    return null;
+  }
+}
+
+/// Where a flavour sits in the taxonomy.
+class FlavourPath {
+  const FlavourPath(this.family, {this.group, this.note});
+
+  final CatalogItem family;
+  final CatalogItem? group;
+  final CatalogItem? note;
+
+  /// The most precise level: note, else group, else family.
+  CatalogItem get leaf => note ?? group ?? family;
+
+  /// Dotted path, e.g. `fruity.berry.blueberry`.
+  String get dotted => [family.code, ?group?.code, ?note?.code].join('.');
 }
 
 /// Typed, in-memory view of `assets/seed/*.json`: every picklist by code,

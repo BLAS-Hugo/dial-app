@@ -470,4 +470,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cupLogged => 'Cup logged';
+
+  @override
+  String get compareTitle => 'You vs the roaster';
+
+  @override
+  String get compareMatched => 'Both';
+
+  @override
+  String get compareMissed => 'Not tasted';
+
+  @override
+  String get compareExtra => 'Only you';
+
+  @override
+  String get moreFlavours => 'More flavours';
+
+  @override
+  String get recentFlavours => 'Your recent flavours';
+
+  @override
+  String get yourFlavours => 'Your flavours';
+
+  @override
+  String get flavourFamilies => 'Flavours';
+
+  @override
+  String get logStepTaste => 'How was it?';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get tasteFlags => 'Anything off?';
+
+  @override
+  String get cupNotes => 'Notes';
 }

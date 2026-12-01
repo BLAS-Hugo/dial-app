@@ -51,9 +51,24 @@ void main() {
       (await t.runAsync(run)) as T;
 
   var taps = 0;
+
+  /// Scrolls the log sheet until [f] is built (its list is lazy).
+  Future<void> reveal(WidgetTester t, Finder f) async {
+    if (f.evaluate().isEmpty) {
+      final sheet = find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(Scrollable),
+      );
+      await t.scrollUntilVisible(f, 150, scrollable: sheet.first);
+    }
+    // Centre it: the sheet's bottom button covers the list's last pixels.
+    await Scrollable.ensureVisible(t.element(f), alignment: 0.5);
+    await t.pumpAndSettle();
+  }
+
   Future<void> tap(WidgetTester t, Finder f) async {
     taps++;
-    await t.ensureVisible(f);
+    await reveal(t, f);
     await t.tap(f);
     await t.pumpAndSettle();
   }
@@ -65,32 +80,39 @@ void main() {
     await t.pumpAndSettle();
   }
 
-  testDialWidgets('V60 in 4 taps or fewer; the dose leaves the bag', (t) async {
-    final [bag] = await seed(t);
-    await openApp(t);
+  testDialWidgets(
+    'V60 in 4 taps: log, V60, next, save; the dose leaves the bag',
+    (t) async {
+      final [bag] = await seed(t);
+      await openApp(t);
 
-    await tap(t, find.byTooltip('Log a cup'));
-    expect(find.text('What are you brewing?'), findsOneWidget);
-    expect(find.text('Kenya'), findsOneWidget);
-    await tap(t, find.byKey(const ValueKey('method-v60')));
-    // Prefilled from the default recipe and the K6's filter setting.
-    expect(find.text('Ratio 1:16.7'), findsOneWidget);
-    expect(find.text('1.40'), findsOneWidget);
-    expect(find.text('3:30'), findsOneWidget);
-    await tap(t, find.byKey(const ValueKey('log-save')));
+      await tap(t, find.byTooltip('Log a cup'));
+      expect(find.text('What are you brewing?'), findsOneWidget);
+      expect(find.text('Kenya'), findsOneWidget);
+      await tap(t, find.byKey(const ValueKey('method-v60')));
+      // Prefilled from the default recipe and the K6's filter setting.
+      expect(find.text('Ratio 1:16.7'), findsOneWidget);
+      expect(find.text('1.40'), findsOneWidget);
+      expect(find.text('3:30'), findsOneWidget);
+      await tap(t, find.byKey(const ValueKey('log-next')));
+      await tap(t, find.byKey(const ValueKey('log-save')));
 
-    expect(taps, lessThanOrEqualTo(4));
-    expect(find.text('Cup logged'), findsOneWidget);
-    final cup = (await db(t, getIt<CupsRepository>().all)).single;
-    expect(cup.bagId, bag.id);
-    expect(cup.doseG, 15);
-    expect(cup.grindSetting, 100);
-    expect(await db(t, () => getIt<StockRepository>().remainingG(bag.id)), 235);
-    expect(
-      (await db(t, () => getIt<BagsRepository>().byId(bag.id)))!.status,
-      BagStatus.open,
-    );
-  });
+      expect(taps, 4);
+      expect(find.text('Cup logged'), findsOneWidget);
+      final cup = (await db(t, getIt<CupsRepository>().all)).single;
+      expect(cup.bagId, bag.id);
+      expect(cup.doseG, 15);
+      expect(cup.grindSetting, 100);
+      expect(
+        await db(t, () => getIt<StockRepository>().remainingG(bag.id)),
+        235,
+      );
+      expect(
+        (await db(t, () => getIt<BagsRepository>().byId(bag.id)))!.status,
+        BagStatus.open,
+      );
+    },
+  );
 
   testDialWidgets('the next cup of the bag starts from the last one', (
     t,
@@ -106,6 +128,7 @@ void main() {
       await t.tap(find.byKey(ValueKey('numpad-$k')));
     }
     await tap(t, find.text('Done'));
+    await tap(t, find.byKey(const ValueKey('log-next')));
     await tap(t, find.byKey(const ValueKey('log-save')));
 
     await tap(t, find.byTooltip('Log a cup'));
@@ -125,6 +148,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'flat');
     await t.pumpAndSettle();
     await tap(t, find.text('Flat white'));
+    await tap(t, find.byKey(const ValueKey('log-next')));
     await tap(t, find.byKey(const ValueKey('log-save')));
 
     final cup = (await db(t, getIt<CupsRepository>().all)).single;
@@ -139,12 +163,12 @@ void main() {
     expect(await db(t, () => getIt<StockRepository>().remainingG(bag.id)), 250);
   });
 
-  testDialWidgets('missing grind blocks the save', (t) async {
+  testDialWidgets('missing grind blocks the next step', (t) async {
     await seed(t, gear: const []);
     await openApp(t);
     await tap(t, find.byTooltip('Log a cup'));
     await tap(t, find.byKey(const ValueKey('method-v60')));
-    await tap(t, find.byKey(const ValueKey('log-save')));
+    await tap(t, find.byKey(const ValueKey('log-next')));
     expect(find.text('Required'), findsOneWidget);
     expect(await db(t, getIt<CupsRepository>().all), isEmpty);
     // Grinder is not required without one in Gear.
@@ -168,6 +192,7 @@ void main() {
     await tap(t, find.byTooltip('Back'));
     expect(find.text('What are you brewing?'), findsOneWidget);
     await tap(t, find.byKey(const ValueKey('method-v60')));
+    await tap(t, find.byKey(const ValueKey('log-next')));
     await tap(t, find.byKey(const ValueKey('log-save')));
     final cup = (await db(t, getIt<CupsRepository>().all)).single;
     expect(cup.bagId, bags.first.id);
@@ -182,5 +207,91 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text("Qu'est-ce que vous préparez ?"), findsOneWidget);
     expect(find.text('Café (dehors)'), findsOneWidget);
+  });
+
+  Future<void> toTaste(WidgetTester t) async {
+    await tap(t, find.byTooltip('Log a cup'));
+    await tap(t, find.byKey(const ValueKey('method-v60')));
+    await tap(t, find.byKey(const ValueKey('log-next')));
+  }
+
+  testDialWidgets('quick tasting: rating and a flag', (t) async {
+    await seed(t);
+    await openApp(t);
+    await toTaste(t);
+    expect(find.text('How was it?'), findsOneWidget);
+    // Guided tasting is off: its attributes wait behind the expander.
+    expect(find.text('Sweetness'), findsNothing);
+
+    final beans = t.getRect(find.byKey(const ValueKey('taste-grade')));
+    await t.tapAt(beans.centerRight - const Offset(2, 0));
+    await t.pumpAndSettle();
+    await tap(t, find.byKey(const ValueKey('flag-sour')));
+    await tap(t, find.byKey(const ValueKey('log-save')));
+
+    final cup = (await db(t, getIt<CupsRepository>().all)).single;
+    expect(cup.grade, 5);
+    expect(CupFlag.decode(cup.flags), {CupFlag.sour});
+    expect(cup.sweetness, isNull, reason: 'unset, not 3');
+  });
+
+  testDialWidgets('guided tasting opens inline when the setting is on', (
+    t,
+  ) async {
+    await seed(t);
+    getIt<SettingsStore>().guidedTasting.value = true;
+    await openApp(t);
+    await toTaste(t);
+    final sweetness = find.descendant(
+      of: find.byKey(const ValueKey('attr-sweetness')),
+      matching: find.byType(Slider),
+    );
+    await reveal(t, sweetness);
+    await t.tap(sweetness);
+    await t.pumpAndSettle();
+    await tap(t, find.byKey(const ValueKey('log-save')));
+    final cup = (await db(t, getIt<CupsRepository>().all)).single;
+    expect(cup.sweetness, 3);
+    expect(cup.acidity, isNull);
+  });
+
+  testDialWidgets('roaster notes: confirm one, add a family', (t) async {
+    final [bag] = await seed(t);
+    await db(t, () async {
+      final beanId = bag.beanId;
+      await getIt<BeansRepository>().setTags(
+        beanId,
+        roasterNotes: {'jasmine', 'peach'},
+      );
+    });
+    await openApp(t);
+    await toTaste(t);
+    await tap(t, find.text('Jasmine'));
+    await tap(t, find.byKey(const ValueKey('flavour-nav-sweet')));
+    await tap(t, find.byKey(const ValueKey('flavour-sweet')));
+    await reveal(t, find.byKey(const ValueKey('compare-panel')));
+    expect(find.textContaining('Both: Jasmine'), findsOneWidget);
+    await tap(t, find.byKey(const ValueKey('log-save')));
+    final cup = (await db(t, getIt<CupsRepository>().all)).single;
+    expect(await db(t, () => getIt<CupsRepository>().flavours(cup.id)), {
+      'jasmine',
+      'sweet',
+    });
+  });
+
+  testDialWidgets('taste step in French', (t) async {
+    await seed(t);
+    getIt<SettingsStore>().locale.value = const Locale('fr');
+    await t.pumpWidget(const DialApp());
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Noter une tasse'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('method-v60')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('log-next')));
+    await t.pumpAndSettle();
+    expect(find.text("Alors, c'était comment ?"), findsOneWidget);
+    expect(find.text('Note globale'), findsOneWidget);
+    expect(find.text('Acide'), findsOneWidget);
   });
 }

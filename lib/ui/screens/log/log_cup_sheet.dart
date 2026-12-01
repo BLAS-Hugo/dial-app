@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:signals/signals_flutter.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/di.dart';
+import '../../../core/settings/settings_store.dart';
 import '../../../domain/bags/bag_stock.dart';
 import '../../../domain/catalog/catalog_item.dart';
 import '../../../domain/catalog/localized_text.dart';
@@ -13,10 +15,15 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../components/catalog_picker.dart';
+import '../../components/inputs/bean_rating_input.dart';
+import '../../components/inputs/attribute_scale.dart';
 import '../../components/inputs/chips.dart';
+import '../../components/inputs/more_section.dart';
 import '../../components/inputs/step_header.dart';
 import '../../components/inputs/value_tile.dart';
 import '../../components/method_form/method_form_view.dart';
+import '../../components/tasting/compare_panel.dart';
+import '../../components/tasting/flavour_picker.dart';
 import 'log_cup_controller.dart';
 
 /// Opens the log flow as a full-height sheet. Returns the saved cup.
@@ -77,9 +84,11 @@ class _LogCupSheetState extends State<LogCupSheet> {
     child: SignalBuilder(
       builder: (context) => c.loading.value
           ? const Center(child: CircularProgressIndicator.adaptive())
-          : c.step.value == 1
-          ? _WhatStep(c: c)
-          : _BrewStep(c: c, onSave: _save),
+          : switch (c.step.value) {
+              1 => _WhatStep(c: c),
+              2 => _BrewStep(c: c),
+              _ => _TasteStep(c: c, onSave: _save),
+            },
     ),
   );
 }
@@ -108,7 +117,11 @@ class _WhatStep extends StatelessWidget {
         DialSpace.xxl,
       ),
       children: [
-        StepHeader(current: 1, total: 2, title: l10n.logStepWhat),
+        StepHeader(
+          current: 1,
+          total: LogCupController.totalSteps,
+          title: l10n.logStepWhat,
+        ),
         const SizedBox(height: DialSpace.l),
         if (c.bags.value.isEmpty)
           Text(
@@ -182,11 +195,75 @@ class _WhatStep extends StatelessWidget {
   }
 }
 
-class _BrewStep extends StatelessWidget {
-  const _BrewStep({required this.c, required this.onSave});
+/// Steps 2 and 3: back, header, scrolling body, one button at the bottom.
+class _StepScaffold extends StatelessWidget {
+  const _StepScaffold({
+    required this.c,
+    required this.title,
+    required this.children,
+    required this.button,
+  });
 
   final LogCupController c;
-  final VoidCallback onSave;
+  final String title;
+  final List<Widget> children;
+  final Widget button;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(
+            DialSpace.l,
+            0,
+            DialSpace.l,
+            DialSpace.l,
+          ),
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                IconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: c.back,
+                ),
+                const SizedBox(width: DialSpace.s),
+                Expanded(
+                  child: StepHeader(
+                    current: c.step.value,
+                    total: LogCupController.totalSteps,
+                    title: title,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: DialSpace.l),
+            ...children,
+          ],
+        ),
+      ),
+      SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            DialSpace.l,
+            DialSpace.s,
+            DialSpace.l,
+            DialSpace.l,
+          ),
+          child: button,
+        ),
+      ),
+    ],
+  );
+}
+
+class _BrewStep extends StatelessWidget {
+  const _BrewStep({required this.c});
+
+  final LogCupController c;
 
   @override
   Widget build(BuildContext context) =>
@@ -196,71 +273,144 @@ class _BrewStep extends StatelessWidget {
   Widget _build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
-    final m = c.method.value!;
-    final form = c.form.value!;
-    return Column(
+    return _StepScaffold(
+      c: c,
+      title: methodLabel(c.method.value!, locale),
+      button: FilledButton(
+        key: const ValueKey('log-next'),
+        onPressed: () => unawaited(c.next()),
+        child: Text(l10n.next),
+      ),
       children: [
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(
-              DialSpace.l,
-              0,
-              DialSpace.l,
-              DialSpace.l,
-            ),
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  IconButton(
-                    tooltip: MaterialLocalizations.of(context)
-                        .backButtonTooltip,
-                    icon: const Icon(Icons.arrow_back),
-                    onPressed: c.back,
-                  ),
-                  const SizedBox(width: DialSpace.s),
-                  Expanded(
-                    child: StepHeader(
-                      current: 2,
-                      total: 2,
-                      title: methodLabel(m, locale),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: DialSpace.l),
-              if (c.isCafe.value) ...[
-                _VenueField(c: c),
-                const SizedBox(height: DialSpace.l),
-              ],
-              MethodFormView(
-                form: form,
-                values: c.values.value,
-                errors: c.errors.value,
-                onChanged: c.setValue,
-              ),
-            ],
-          ),
-        ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              DialSpace.l,
-              DialSpace.s,
-              DialSpace.l,
-              DialSpace.l,
-            ),
-            child: FilledButton(
-              key: const ValueKey('log-save'),
-              onPressed: c.saving.value ? null : onSave,
-              child: Text(l10n.save),
-            ),
-          ),
+        if (c.isCafe.value) ...[
+          _VenueField(c: c),
+          const SizedBox(height: DialSpace.l),
+        ],
+        MethodFormView(
+          form: c.form.value!,
+          values: c.values.value,
+          errors: c.errors.value,
+          onChanged: c.setValue,
         ),
       ],
     );
   }
+}
+
+class _TasteStep extends StatelessWidget {
+  const _TasteStep({required this.c, required this.onSave});
+
+  final LogCupController c;
+  final VoidCallback onSave;
+
+  @override
+  Widget build(BuildContext context) =>
+      SignalBuilder(builder: (context) => _build(context));
+
+  Widget _build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final theme = Theme.of(context);
+    final catalog = getIt<SeedCatalog>();
+    final t = c.tasting.value;
+    final guided = getIt<SettingsStore>().guidedTasting.value;
+    Widget caption(String text) => Padding(
+      padding: const EdgeInsets.only(bottom: DialSpace.s),
+      child: Text(text, style: theme.textTheme.titleMedium),
+    );
+    return _StepScaffold(
+      c: c,
+      title: l10n.logStepTaste,
+      button: FilledButton(
+        key: const ValueKey('log-save'),
+        onPressed: c.saving.value ? null : onSave,
+        child: Text(l10n.save),
+      ),
+      children: [
+        caption(catalog.grade.label.of(locale)),
+        BeanRatingInput(
+          key: const ValueKey('taste-grade'),
+          value: t.grade,
+          step: catalog.grade.step,
+          min: catalog.grade.min,
+          onChanged: (v) => c.setTasting(t.copyWith(grade: Value(v))),
+        ),
+        const SizedBox(height: DialSpace.l),
+        caption(l10n.tasteFlags),
+        Wrap(
+          spacing: DialSpace.s,
+          runSpacing: DialSpace.s,
+          children: [
+            for (final f in catalog.quickFlags)
+              FlagChip(
+                key: ValueKey('flag-${f.code}'),
+                label: f.label.of(locale),
+                tooltip: f.hint?.of(locale),
+                selected: t.flags.contains(_flag(f.code)),
+                onChanged: (_) => c.setTasting(t.toggleFlag(_flag(f.code))),
+              ),
+          ],
+        ),
+        const SizedBox(height: DialSpace.l),
+        FlavourPicker(
+          taxonomy: catalog.flavours,
+          selected: t.flavours,
+          roasterNotes: c.roasterNotes.value,
+          recent: c.recentFlavours.value,
+          onToggle: (code) => c.setTasting(c.tasting.value.toggleFlavour(code)),
+        ),
+        if (c.roasterNotes.value.isNotEmpty && t.flavours.isNotEmpty) ...[
+          const SizedBox(height: DialSpace.m),
+          ComparePanel(
+            taxonomy: catalog.flavours,
+            roasterNotes: c.roasterNotes.value,
+            mine: t.flavours,
+          ),
+        ],
+        const SizedBox(height: DialSpace.l),
+        MoreSection(
+          key: ValueKey('guided-$guided'),
+          title: l10n.guidedTasting,
+          initiallyExpanded: guided,
+          setCount: t.attributes.length,
+          child: Column(
+            children: [
+              for (final a in catalog.attributes)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: DialSpace.m),
+                  child: AttributeScale(
+                    key: ValueKey('attr-${a.column}'),
+                    label: a.label.of(locale),
+                    value: t.attributes[a.column],
+                    anchors: {
+                      for (final e in a.anchors.entries)
+                        e.key: e.value.of(locale),
+                    },
+                    onChanged: (v) => c.setTasting(
+                      c.tasting.value.withAttribute(a.column, v),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: DialSpace.m),
+        TextFormField(
+          key: const ValueKey('taste-notes'),
+          initialValue: t.notes,
+          minLines: 2,
+          maxLines: 5,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(labelText: l10n.cupNotes),
+          onChanged: (v) =>
+              c.setTasting(c.tasting.value.copyWith(notes: Value(v))),
+        ),
+      ],
+    );
+  }
+
+  static CupFlag _flag(String code) =>
+      CupFlag.values.firstWhere((f) => f.code == code);
 }
 
 /// Where the café cup was had: free text with known venues suggested.

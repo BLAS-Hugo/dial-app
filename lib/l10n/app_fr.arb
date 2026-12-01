@@ -133,5 +133,17 @@
   "logBag": "Paquet",
   "logMethod": "Méthode",
   "logVenue": "Où ?",
-  "cupLogged": "Tasse enregistrée"
+  "cupLogged": "Tasse enregistrée",
+  "compareTitle": "Vous et le torréfacteur",
+  "compareMatched": "En commun",
+  "compareMissed": "Pas perçu",
+  "compareExtra": "Vous seul",
+  "moreFlavours": "Plus de saveurs",
+  "recentFlavours": "Vos saveurs récentes",
+  "yourFlavours": "Vos saveurs",
+  "flavourFamilies": "Saveurs",
+  "logStepTaste": "Alors, c'était comment ?",
+  "next": "Suivant",
+  "tasteFlags": "Un défaut ?",
+  "cupNotes": "Notes"
 }

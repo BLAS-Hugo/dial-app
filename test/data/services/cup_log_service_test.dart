@@ -12,6 +12,7 @@ import 'package:dial/data/seed/seed_importer.dart';
 import 'package:dial/data/services/cup_log_service.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
 import 'package:dial/domain/methods/variable_def.dart';
+import 'package:dial/domain/tasting/tasting.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers.dart';
@@ -53,7 +54,9 @@ void main() {
     double dose = 15,
     String? bagId,
     Map<String, Object?>? extra,
+    Tasting tasting = const Tasting(),
   }) => CupDraft(
+    tasting: tasting,
     kind: CupKind.home,
     bagId: bagId ?? bag.id,
     methodId: v60.id,
@@ -165,5 +168,37 @@ void main() {
       seedOrder: [for (final r in catalog.recipes) r.code],
     );
     expect(recipe!.code, 'v60_double_bloom_single_pour');
+  });
+
+  test('tasting, flags and flavours are saved and replaced on edit', () async {
+    final cupsRepo = getIt<CupsRepository>();
+    final cup = await log.log(
+      v60Cup(
+        tasting: const Tasting(
+          grade: 4.25,
+          flags: {CupFlag.sour},
+          flavours: {'blueberry', 'jasmine', 'cocoa'},
+        ).withAttribute('acidity', 4),
+      ),
+    );
+    expect(cup.grade, 4.25);
+    expect(cup.flags, CupFlag.sour.bit);
+    expect(cup.acidity, 4);
+    expect(cup.sweetness, isNull);
+    expect(await cupsRepo.flavours(cup.id), {'blueberry', 'jasmine', 'cocoa'});
+
+    final edited = await log.edit(
+      cup.id,
+      v60Cup(tasting: const Tasting(flavours: {'cocoa'})),
+    );
+    expect(edited.grade, isNull);
+    expect(edited.acidity, isNull);
+    expect(await cupsRepo.flavours(cup.id), {'cocoa'});
+  });
+
+  test('recent flavours: most used first', () async {
+    await log.log(v60Cup(tasting: const Tasting(flavours: {'cocoa', 'plum'})));
+    await log.log(v60Cup(tasting: const Tasting(flavours: {'cocoa'})));
+    expect(await getIt<CupsRepository>().recentFlavours(), ['cocoa', 'plum']);
   });
 }
