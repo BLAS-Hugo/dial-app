@@ -248,5 +248,26 @@
   "thawBag": "Thaw",
   "finishBag": "Finish",
   "edit": "Edit",
-  "stockLabel": "Stock"
+  "stockLabel": "Stock",
+  "fieldRequired": "Required",
+  "fieldOutOfRange": "Out of range",
+  "noGearOfType": "Add one in Gear",
+  "grindClicks": "{count, plural, =1{1 click} other{{count} clicks}}",
+  "@grindClicks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phaseNumber": "Phase {number}",
+  "@phaseNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "removePhase": "Remove phase",
+  "addPhase": "Add phase"
 }
