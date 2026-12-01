@@ -44,6 +44,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   cupertino_ui: ^1.1.7
+  uuid: ^4.6.0
 
 dev_dependencies:
   flutter_test:

@@ -2,6 +2,10 @@ import 'package:dial/app.dart';
 import 'package:dial/core/db/app_database.dart';
 import 'package:dial/core/di.dart';
 import 'package:dial/core/settings/settings_store.dart';
+import 'package:dial/data/repositories/bags_repository.dart';
+import 'package:dial/data/repositories/beans_repository.dart';
+import 'package:dial/data/repositories/roasters_repository.dart';
+import 'package:dial/data/repositories/stock_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,7 +33,39 @@ void main() {
     final version = await getIt<AppDatabase>()
         .customSelect('PRAGMA user_version')
         .getSingle();
-    expect(version.read<int>('user_version'), 1);
+    expect(version.read<int>('user_version'), 2);
+  });
+
+  testWidgets('domain data persists in the on-device database', (tester) async {
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    final roasters = getIt<RoastersRepository>();
+    final roaster = await roasters.create(name: 'Integration roaster');
+    final bean = await getIt<BeansRepository>().insert(
+      BeansCompanion.insert(roasterId: roaster.id, name: 'Integration bean'),
+    );
+    final bag = await getIt<BagsRepository>().create(
+      beanId: bean.id,
+      roastDate: DateTime(2026, 11, 20),
+      initialWeightG: 250,
+    );
+    final stock = getIt<StockRepository>();
+    await stock.record(bagId: bag.id, deltaG: -15, reason: StockReason.cup);
+    expect(await stock.remainingG(bag.id), 235);
+
+    // Clean up: the device database outlives the test run.
+    final db = getIt<AppDatabase>();
+    await db.transaction(() async {
+      await (db.delete(
+        db.stockMovements,
+      )..where((t) => t.bagId.equals(bag.id))).go();
+      await (db.delete(db.bags)..where((t) => t.id.equals(bag.id))).go();
+      await (db.delete(db.beans)..where((t) => t.id.equals(bean.id))).go();
+      await (db.delete(
+        db.roasters,
+      )..where((t) => t.id.equals(roaster.id))).go();
+    });
   });
 
   testWidgets('every tab is reachable from the bottom bar', (tester) async {
