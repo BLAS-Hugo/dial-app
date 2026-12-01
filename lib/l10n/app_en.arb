@@ -333,6 +333,146 @@
       }
     }
   },
+  "suggestNext": "Try one change next time",
+  "suggestChosen": "Your next cup of this bag starts here",
+  "suggestGrindFiner": "Grind finer, to {value}",
+  "suggestGrindCoarser": "Grind coarser, to {value}",
+  "suggestRatioTighter": "Tighter ratio, 1:{ratio} ({water} g)",
+  "suggestRatioWider": "Wider ratio, 1:{ratio} ({water} g)",
+  "suggestDoseLower": "Lower dose, {grams} g",
+  "suggestDoseHigher": "Higher dose, {grams} g",
+  "suggestYieldLonger": "Longer shot, {grams} g",
+  "suggestYieldShorter": "Shorter shot, {grams} g",
+  "suggestTempHotter": "Hotter, {value}",
+  "suggestTempCooler": "Cooler, {value}",
+  "suggestAgitationLess": "Less agitation: {value}",
+  "suggestRest": "Let the bag rest a few days",
+  "suggestBackToBest": "Back to your best cup of this bag",
+  "suggestKeep": "Keep this recipe",
+  "reasonCups": "{count, plural, =1{Last cup} other{Last {count} cups}}: {signal}",
+  "reasonKeep": "{count, plural, =1{No flags and a good grade} other{{count} good cups in a row}}",
+  "reasonRest": "{days} days off roast: very fresh coffee can taste sour or flat",
+  "reasonStale": "{days} days off roast: older coffee needs a finer grind",
+  "reasonBackToBest": "Going that way made this bag worse before",
+  "reasonMultiChange": "The last cup changed several things at once",
+  "tasteBalanced": "Balanced",
+  "confidenceTentative": "Tentative",
+  "confidenceLikely": "Likely",
+  "confidenceConsistent": "Consistent pattern",
+  "@suggestGrindFiner": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestGrindCoarser": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestRatioTighter": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      },
+      "water": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestRatioWider": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      },
+      "water": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestDoseLower": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestDoseHigher": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestYieldLonger": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestYieldShorter": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestTempHotter": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestTempCooler": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestAgitationLess": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@reasonCups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "signal": {
+        "type": "String"
+      }
+    }
+  },
+  "@reasonKeep": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@reasonRest": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@reasonStale": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "recipesTitle": "Recipes",
   "recipesHint": "Pour guides for every method",
   "recipesEmpty": "No recipe for this method yet.",

@@ -99,4 +99,38 @@ void main() {
       closeTo(220.1, 0.001),
     );
   });
+
+  testWidgets('two sour cups lead to a "grind finer" suggestion', (
+    tester,
+  ) async {
+    final bag = await seedBag();
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    Future<void> logSourCup() async {
+      await tester.tap(find.byTooltip('Log a cup'));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'method-v60');
+      await tapKey(tester, 'log-next');
+      await tapKey(tester, 'flag-sour');
+      await tapKey(tester, 'log-save');
+      await waitFor(tester, find.byKey(const ValueKey('log-done')));
+    }
+
+    await logSourCup();
+    await tapKey(tester, 'log-done');
+    await waitFor(tester, find.byKey(const ValueKey('log-done')), gone: true);
+
+    await logSourCup();
+    expect(find.text('Grind finer, to 1.36'), findsOneWidget);
+    expect(find.text('Last 2 cups: Sour'), findsOneWidget);
+    expect(find.text('Likely'), findsOneWidget);
+    await tapKey(tester, 'suggestion-0');
+    await waitFor(tester, find.text('Your next cup of this bag starts here'));
+    await tapKey(tester, 'log-done');
+
+    final picked = await getIt<SuggestionsRepository>().all();
+    expect(picked.single.bagId, bag.id);
+    expect(picked.single.ruleId, 'sour');
+  });
 }

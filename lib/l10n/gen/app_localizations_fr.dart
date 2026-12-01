@@ -630,6 +630,128 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette sauvegarde vient d\'une version plus récente de Dial. Mettez l\'application à jour.';
 
   @override
+  String get suggestNext => 'Essayez un seul changement la prochaine fois';
+
+  @override
+  String get suggestChosen => 'La prochaine tasse de ce sachet part d\'ici';
+
+  @override
+  String suggestGrindFiner(String value) {
+    return 'Moudre plus fin, à $value';
+  }
+
+  @override
+  String suggestGrindCoarser(String value) {
+    return 'Moudre plus gros, à $value';
+  }
+
+  @override
+  String suggestRatioTighter(String ratio, String water) {
+    return 'Ratio plus serré, 1:$ratio ($water g)';
+  }
+
+  @override
+  String suggestRatioWider(String ratio, String water) {
+    return 'Ratio plus large, 1:$ratio ($water g)';
+  }
+
+  @override
+  String suggestDoseLower(String grams) {
+    return 'Dose plus faible, $grams g';
+  }
+
+  @override
+  String suggestDoseHigher(String grams) {
+    return 'Dose plus forte, $grams g';
+  }
+
+  @override
+  String suggestYieldLonger(String grams) {
+    return 'Extraction plus longue, $grams g';
+  }
+
+  @override
+  String suggestYieldShorter(String grams) {
+    return 'Extraction plus courte, $grams g';
+  }
+
+  @override
+  String suggestTempHotter(String value) {
+    return 'Plus chaud, $value';
+  }
+
+  @override
+  String suggestTempCooler(String value) {
+    return 'Moins chaud, $value';
+  }
+
+  @override
+  String suggestAgitationLess(String value) {
+    return 'Moins d\'agitation : $value';
+  }
+
+  @override
+  String get suggestRest => 'Laissez reposer le sachet quelques jours';
+
+  @override
+  String get suggestBackToBest =>
+      'Revenir à votre meilleure tasse de ce sachet';
+
+  @override
+  String get suggestKeep => 'Gardez cette recette';
+
+  @override
+  String reasonCups(int count, String signal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dernières tasses',
+      one: 'Dernière tasse',
+    );
+    return '$_temp0 : $signal';
+  }
+
+  @override
+  String reasonKeep(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bonnes tasses d\'affilée',
+      one: 'Aucun défaut et une bonne note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reasonRest(int days) {
+    return '$days jours après torréfaction : un café très frais peut sembler acide ou plat';
+  }
+
+  @override
+  String reasonStale(int days) {
+    return '$days jours après torréfaction : un café plus vieux demande une mouture plus fine';
+  }
+
+  @override
+  String get reasonBackToBest => 'Aller dans ce sens a déjà dégradé ce sachet';
+
+  @override
+  String get reasonMultiChange =>
+      'La dernière tasse a changé plusieurs choses à la fois';
+
+  @override
+  String get tasteBalanced => 'Équilibré';
+
+  @override
+  String get confidenceTentative => 'Provisoire';
+
+  @override
+  String get confidenceLikely => 'Probable';
+
+  @override
+  String get confidenceConsistent => 'Tendance nette';
+
+  @override
   String get recipesTitle => 'Recettes';
 
   @override

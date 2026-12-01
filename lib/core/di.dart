@@ -1,3 +1,4 @@
+import 'package:coffee_engine/coffee_engine.dart';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:get_it/get_it.dart';
 
@@ -12,6 +13,7 @@ import '../data/seed/seed_importer.dart';
 import '../data/services/backup_service.dart';
 import '../data/services/cup_log_service.dart';
 import '../data/services/file_gateway.dart';
+import '../data/services/suggestion_service.dart';
 import '../domain/catalog/seed_catalog.dart';
 import 'db/app_database.dart';
 import 'settings/settings_store.dart';
@@ -51,6 +53,18 @@ void setupLocator({AppDatabase? database, SeedCatalog? catalog}) {
     ..registerLazySingleton(FileGateway.new)
     ..registerLazySingleton(
       () => CupLogService(getIt(), getIt(), getIt(), getIt()),
+    )
+    ..registerLazySingleton(CoffeeEngine.new)
+    ..registerLazySingleton(
+      () => SuggestionService(
+        engine: getIt(),
+        catalog: getIt(),
+        cups: getIt(),
+        bags: getIt(),
+        gear: getIt(),
+        methods: getIt(),
+        suggestions: getIt(),
+      ),
     )
     ..registerLazySingleton(() => SettingsRepository(getIt()))
     ..registerLazySingleton(() => SeedImporter(getIt(), getIt()))

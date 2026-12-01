@@ -1130,6 +1130,162 @@ abstract class AppLocalizations {
   /// **'That backup comes from a newer Dial. Update the app first.'**
   String get restoreTooNew;
 
+  /// No description provided for @suggestNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Try one change next time'**
+  String get suggestNext;
+
+  /// No description provided for @suggestChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next cup of this bag starts here'**
+  String get suggestChosen;
+
+  /// No description provided for @suggestGrindFiner.
+  ///
+  /// In en, this message translates to:
+  /// **'Grind finer, to {value}'**
+  String suggestGrindFiner(String value);
+
+  /// No description provided for @suggestGrindCoarser.
+  ///
+  /// In en, this message translates to:
+  /// **'Grind coarser, to {value}'**
+  String suggestGrindCoarser(String value);
+
+  /// No description provided for @suggestRatioTighter.
+  ///
+  /// In en, this message translates to:
+  /// **'Tighter ratio, 1:{ratio} ({water} g)'**
+  String suggestRatioTighter(String ratio, String water);
+
+  /// No description provided for @suggestRatioWider.
+  ///
+  /// In en, this message translates to:
+  /// **'Wider ratio, 1:{ratio} ({water} g)'**
+  String suggestRatioWider(String ratio, String water);
+
+  /// No description provided for @suggestDoseLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower dose, {grams} g'**
+  String suggestDoseLower(String grams);
+
+  /// No description provided for @suggestDoseHigher.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher dose, {grams} g'**
+  String suggestDoseHigher(String grams);
+
+  /// No description provided for @suggestYieldLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer shot, {grams} g'**
+  String suggestYieldLonger(String grams);
+
+  /// No description provided for @suggestYieldShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorter shot, {grams} g'**
+  String suggestYieldShorter(String grams);
+
+  /// No description provided for @suggestTempHotter.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotter, {value}'**
+  String suggestTempHotter(String value);
+
+  /// No description provided for @suggestTempCooler.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooler, {value}'**
+  String suggestTempCooler(String value);
+
+  /// No description provided for @suggestAgitationLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less agitation: {value}'**
+  String suggestAgitationLess(String value);
+
+  /// No description provided for @suggestRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the bag rest a few days'**
+  String get suggestRest;
+
+  /// No description provided for @suggestBackToBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to your best cup of this bag'**
+  String get suggestBackToBest;
+
+  /// No description provided for @suggestKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this recipe'**
+  String get suggestKeep;
+
+  /// No description provided for @reasonCups.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Last cup} other{Last {count} cups}}: {signal}'**
+  String reasonCups(int count, String signal);
+
+  /// No description provided for @reasonKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{No flags and a good grade} other{{count} good cups in a row}}'**
+  String reasonKeep(int count);
+
+  /// No description provided for @reasonRest.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days off roast: very fresh coffee can taste sour or flat'**
+  String reasonRest(int days);
+
+  /// No description provided for @reasonStale.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days off roast: older coffee needs a finer grind'**
+  String reasonStale(int days);
+
+  /// No description provided for @reasonBackToBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Going that way made this bag worse before'**
+  String get reasonBackToBest;
+
+  /// No description provided for @reasonMultiChange.
+  ///
+  /// In en, this message translates to:
+  /// **'The last cup changed several things at once'**
+  String get reasonMultiChange;
+
+  /// No description provided for @tasteBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get tasteBalanced;
+
+  /// No description provided for @confidenceTentative.
+  ///
+  /// In en, this message translates to:
+  /// **'Tentative'**
+  String get confidenceTentative;
+
+  /// No description provided for @confidenceLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely'**
+  String get confidenceLikely;
+
+  /// No description provided for @confidenceConsistent.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistent pattern'**
+  String get confidenceConsistent;
+
   /// No description provided for @recipesTitle.
   ///
   /// In en, this message translates to:
