@@ -7882,6 +7882,37 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
     type: DriftSqlType.double,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _doseGMeta = const VerificationMeta('doseG');
+  @override
+  late final GeneratedColumn<double> doseG = GeneratedColumn<double>(
+    'dose_g',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetTimeSMeta = const VerificationMeta(
+    'targetTimeS',
+  );
+  @override
+  late final GeneratedColumn<int> targetTimeS = GeneratedColumn<int>(
+    'target_time_s',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _agitationMeta = const VerificationMeta(
+    'agitation',
+  );
+  @override
+  late final GeneratedColumn<String> agitation = GeneratedColumn<String>(
+    'agitation',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _phasesJsonMeta = const VerificationMeta(
     'phasesJson',
   );
@@ -7905,6 +7936,9 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
     methodId,
     name,
     ratio,
+    doseG,
+    targetTimeS,
+    agitation,
     phasesJson,
   ];
   @override
@@ -7976,6 +8010,27 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
     } else if (isInserting) {
       context.missing(_ratioMeta);
     }
+    if (data.containsKey('dose_g')) {
+      context.handle(
+        _doseGMeta,
+        doseG.isAcceptableOrUnknown(data['dose_g']!, _doseGMeta),
+      );
+    }
+    if (data.containsKey('target_time_s')) {
+      context.handle(
+        _targetTimeSMeta,
+        targetTimeS.isAcceptableOrUnknown(
+          data['target_time_s']!,
+          _targetTimeSMeta,
+        ),
+      );
+    }
+    if (data.containsKey('agitation')) {
+      context.handle(
+        _agitationMeta,
+        agitation.isAcceptableOrUnknown(data['agitation']!, _agitationMeta),
+      );
+    }
     if (data.containsKey('phases_json')) {
       context.handle(
         _phasesJsonMeta,
@@ -8027,6 +8082,18 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
         DriftSqlType.double,
         data['${effectivePrefix}ratio'],
       )!,
+      doseG: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}dose_g'],
+      ),
+      targetTimeS: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_time_s'],
+      ),
+      agitation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}agitation'],
+      ),
       phasesJson: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}phases_json'],
@@ -8057,6 +8124,15 @@ class Recipe extends DataClass implements Insertable<Recipe> {
   /// 16.7 means 1:16.7.
   final double ratio;
 
+  /// Fixed dose, mostly for espresso recipes; filter recipes scale.
+  final double? doseG;
+
+  /// Target total brew time (filter) or shot time (espresso).
+  final int? targetTimeS;
+
+  /// `none`, `swirl`, `stir`... from the `agitation` variable options.
+  final String? agitation;
+
   /// Relative phases, same format as `recipes.json`.
   final String phasesJson;
   const Recipe({
@@ -8069,6 +8145,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     required this.methodId,
     required this.name,
     required this.ratio,
+    this.doseG,
+    this.targetTimeS,
+    this.agitation,
     required this.phasesJson,
   });
   @override
@@ -8089,6 +8168,15 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     map['method_id'] = Variable<String>(methodId);
     map['name'] = Variable<String>(name);
     map['ratio'] = Variable<double>(ratio);
+    if (!nullToAbsent || doseG != null) {
+      map['dose_g'] = Variable<double>(doseG);
+    }
+    if (!nullToAbsent || targetTimeS != null) {
+      map['target_time_s'] = Variable<int>(targetTimeS);
+    }
+    if (!nullToAbsent || agitation != null) {
+      map['agitation'] = Variable<String>(agitation);
+    }
     map['phases_json'] = Variable<String>(phasesJson);
     return map;
   }
@@ -8108,6 +8196,15 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       methodId: Value(methodId),
       name: Value(name),
       ratio: Value(ratio),
+      doseG: doseG == null && nullToAbsent
+          ? const Value.absent()
+          : Value(doseG),
+      targetTimeS: targetTimeS == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetTimeS),
+      agitation: agitation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(agitation),
       phasesJson: Value(phasesJson),
     );
   }
@@ -8127,6 +8224,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       methodId: serializer.fromJson<String>(json['methodId']),
       name: serializer.fromJson<String>(json['name']),
       ratio: serializer.fromJson<double>(json['ratio']),
+      doseG: serializer.fromJson<double?>(json['doseG']),
+      targetTimeS: serializer.fromJson<int?>(json['targetTimeS']),
+      agitation: serializer.fromJson<String?>(json['agitation']),
       phasesJson: serializer.fromJson<String>(json['phasesJson']),
     );
   }
@@ -8143,6 +8243,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       'methodId': serializer.toJson<String>(methodId),
       'name': serializer.toJson<String>(name),
       'ratio': serializer.toJson<double>(ratio),
+      'doseG': serializer.toJson<double?>(doseG),
+      'targetTimeS': serializer.toJson<int?>(targetTimeS),
+      'agitation': serializer.toJson<String?>(agitation),
       'phasesJson': serializer.toJson<String>(phasesJson),
     };
   }
@@ -8157,6 +8260,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     String? methodId,
     String? name,
     double? ratio,
+    Value<double?> doseG = const Value.absent(),
+    Value<int?> targetTimeS = const Value.absent(),
+    Value<String?> agitation = const Value.absent(),
     String? phasesJson,
   }) => Recipe(
     id: id ?? this.id,
@@ -8168,6 +8274,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     methodId: methodId ?? this.methodId,
     name: name ?? this.name,
     ratio: ratio ?? this.ratio,
+    doseG: doseG.present ? doseG.value : this.doseG,
+    targetTimeS: targetTimeS.present ? targetTimeS.value : this.targetTimeS,
+    agitation: agitation.present ? agitation.value : this.agitation,
     phasesJson: phasesJson ?? this.phasesJson,
   );
   Recipe copyWithCompanion(RecipesCompanion data) {
@@ -8181,6 +8290,11 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       methodId: data.methodId.present ? data.methodId.value : this.methodId,
       name: data.name.present ? data.name.value : this.name,
       ratio: data.ratio.present ? data.ratio.value : this.ratio,
+      doseG: data.doseG.present ? data.doseG.value : this.doseG,
+      targetTimeS: data.targetTimeS.present
+          ? data.targetTimeS.value
+          : this.targetTimeS,
+      agitation: data.agitation.present ? data.agitation.value : this.agitation,
       phasesJson: data.phasesJson.present
           ? data.phasesJson.value
           : this.phasesJson,
@@ -8199,6 +8313,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
           ..write('methodId: $methodId, ')
           ..write('name: $name, ')
           ..write('ratio: $ratio, ')
+          ..write('doseG: $doseG, ')
+          ..write('targetTimeS: $targetTimeS, ')
+          ..write('agitation: $agitation, ')
           ..write('phasesJson: $phasesJson')
           ..write(')'))
         .toString();
@@ -8215,6 +8332,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     methodId,
     name,
     ratio,
+    doseG,
+    targetTimeS,
+    agitation,
     phasesJson,
   );
   @override
@@ -8230,6 +8350,9 @@ class Recipe extends DataClass implements Insertable<Recipe> {
           other.methodId == this.methodId &&
           other.name == this.name &&
           other.ratio == this.ratio &&
+          other.doseG == this.doseG &&
+          other.targetTimeS == this.targetTimeS &&
+          other.agitation == this.agitation &&
           other.phasesJson == this.phasesJson);
 }
 
@@ -8243,6 +8366,9 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
   final Value<String> methodId;
   final Value<String> name;
   final Value<double> ratio;
+  final Value<double?> doseG;
+  final Value<int?> targetTimeS;
+  final Value<String?> agitation;
   final Value<String> phasesJson;
   final Value<int> rowid;
   const RecipesCompanion({
@@ -8255,6 +8381,9 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     this.methodId = const Value.absent(),
     this.name = const Value.absent(),
     this.ratio = const Value.absent(),
+    this.doseG = const Value.absent(),
+    this.targetTimeS = const Value.absent(),
+    this.agitation = const Value.absent(),
     this.phasesJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -8268,6 +8397,9 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     required String methodId,
     required String name,
     required double ratio,
+    this.doseG = const Value.absent(),
+    this.targetTimeS = const Value.absent(),
+    this.agitation = const Value.absent(),
     this.phasesJson = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : methodId = Value(methodId),
@@ -8283,6 +8415,9 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     Expression<String>? methodId,
     Expression<String>? name,
     Expression<double>? ratio,
+    Expression<double>? doseG,
+    Expression<int>? targetTimeS,
+    Expression<String>? agitation,
     Expression<String>? phasesJson,
     Expression<int>? rowid,
   }) {
@@ -8296,6 +8431,9 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
       if (methodId != null) 'method_id': methodId,
       if (name != null) 'name': name,
       if (ratio != null) 'ratio': ratio,
+      if (doseG != null) 'dose_g': doseG,
+      if (targetTimeS != null) 'target_time_s': targetTimeS,
+      if (agitation != null) 'agitation': agitation,
       if (phasesJson != null) 'phases_json': phasesJson,
       if (rowid != null) 'rowid': rowid,
     });
@@ -8311,6 +8449,9 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     Value<String>? methodId,
     Value<String>? name,
     Value<double>? ratio,
+    Value<double?>? doseG,
+    Value<int?>? targetTimeS,
+    Value<String?>? agitation,
     Value<String>? phasesJson,
     Value<int>? rowid,
   }) {
@@ -8324,6 +8465,9 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
       methodId: methodId ?? this.methodId,
       name: name ?? this.name,
       ratio: ratio ?? this.ratio,
+      doseG: doseG ?? this.doseG,
+      targetTimeS: targetTimeS ?? this.targetTimeS,
+      agitation: agitation ?? this.agitation,
       phasesJson: phasesJson ?? this.phasesJson,
       rowid: rowid ?? this.rowid,
     );
@@ -8359,6 +8503,15 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     if (ratio.present) {
       map['ratio'] = Variable<double>(ratio.value);
     }
+    if (doseG.present) {
+      map['dose_g'] = Variable<double>(doseG.value);
+    }
+    if (targetTimeS.present) {
+      map['target_time_s'] = Variable<int>(targetTimeS.value);
+    }
+    if (agitation.present) {
+      map['agitation'] = Variable<String>(agitation.value);
+    }
     if (phasesJson.present) {
       map['phases_json'] = Variable<String>(phasesJson.value);
     }
@@ -8380,6 +8533,9 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
           ..write('methodId: $methodId, ')
           ..write('name: $name, ')
           ..write('ratio: $ratio, ')
+          ..write('doseG: $doseG, ')
+          ..write('targetTimeS: $targetTimeS, ')
+          ..write('agitation: $agitation, ')
           ..write('phasesJson: $phasesJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -16939,6 +17095,9 @@ typedef $$RecipesTableCreateCompanionBuilder = RecipesCompanion Function({
   required String methodId,
   required String name,
   required double ratio,
+  Value<double?> doseG,
+  Value<int?> targetTimeS,
+  Value<String?> agitation,
   Value<String> phasesJson,
   Value<int> rowid,
 });
@@ -16952,6 +17111,9 @@ typedef $$RecipesTableUpdateCompanionBuilder = RecipesCompanion Function({
   Value<String> methodId,
   Value<String> name,
   Value<double> ratio,
+  Value<double?> doseG,
+  Value<int?> targetTimeS,
+  Value<String?> agitation,
   Value<String> phasesJson,
   Value<int> rowid,
 });
@@ -17025,6 +17187,21 @@ class $$RecipesTableFilterComposer
 
   ColumnFilters<double> get ratio => $composableBuilder(
     column: $table.ratio,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get doseG => $composableBuilder(
+    column: $table.doseG,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetTimeS => $composableBuilder(
+    column: $table.targetTimeS,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get agitation => $composableBuilder(
+    column: $table.agitation,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -17106,6 +17283,21 @@ class $$RecipesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get doseG => $composableBuilder(
+    column: $table.doseG,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetTimeS => $composableBuilder(
+    column: $table.targetTimeS,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get agitation => $composableBuilder(
+    column: $table.agitation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get phasesJson => $composableBuilder(
     column: $table.phasesJson,
     builder: (column) => ColumnOrderings(column),
@@ -17167,6 +17359,17 @@ class $$RecipesTableAnnotationComposer
 
   GeneratedColumn<double> get ratio =>
       $composableBuilder(column: $table.ratio, builder: (column) => column);
+
+  GeneratedColumn<double> get doseG =>
+      $composableBuilder(column: $table.doseG, builder: (column) => column);
+
+  GeneratedColumn<int> get targetTimeS => $composableBuilder(
+    column: $table.targetTimeS,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get agitation =>
+      $composableBuilder(column: $table.agitation, builder: (column) => column);
 
   GeneratedColumn<String> get phasesJson => $composableBuilder(
     column: $table.phasesJson,
@@ -17235,6 +17438,9 @@ class $$RecipesTableTableManager
                 Value<String> methodId = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<double> ratio = const Value.absent(),
+                Value<double?> doseG = const Value.absent(),
+                Value<int?> targetTimeS = const Value.absent(),
+                Value<String?> agitation = const Value.absent(),
                 Value<String> phasesJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RecipesCompanion(
@@ -17247,6 +17453,9 @@ class $$RecipesTableTableManager
                 methodId: methodId,
                 name: name,
                 ratio: ratio,
+                doseG: doseG,
+                targetTimeS: targetTimeS,
+                agitation: agitation,
                 phasesJson: phasesJson,
                 rowid: rowid,
               ),
@@ -17261,6 +17470,9 @@ class $$RecipesTableTableManager
                 required String methodId,
                 required String name,
                 required double ratio,
+                Value<double?> doseG = const Value.absent(),
+                Value<int?> targetTimeS = const Value.absent(),
+                Value<String?> agitation = const Value.absent(),
                 Value<String> phasesJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RecipesCompanion.insert(
@@ -17273,6 +17485,9 @@ class $$RecipesTableTableManager
                 methodId: methodId,
                 name: name,
                 ratio: ratio,
+                doseG: doseG,
+                targetTimeS: targetTimeS,
+                agitation: agitation,
                 phasesJson: phasesJson,
                 rowid: rowid,
               ),

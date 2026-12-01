@@ -167,6 +167,15 @@ class Recipes extends Table with Syncable {
   /// 16.7 means 1:16.7.
   RealColumn get ratio => real()();
 
+  /// Fixed dose, mostly for espresso recipes; filter recipes scale.
+  RealColumn get doseG => real().nullable()();
+
+  /// Target total brew time (filter) or shot time (espresso).
+  IntColumn get targetTimeS => integer().nullable()();
+
+  /// `none`, `swirl`, `stir`... from the `agitation` variable options.
+  TextColumn get agitation => text().nullable()();
+
   /// Relative phases, same format as `recipes.json`.
   TextColumn get phasesJson => text().withDefault(const Constant('[]'))();
 }
