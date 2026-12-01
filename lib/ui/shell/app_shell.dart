@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/adaptive.dart';
 import '../../theme/dial_tokens.dart';
-import '../screens/beans_screen.dart';
+import '../screens/beans/beans_screen.dart';
 import '../screens/gear/gear_screen.dart';
 import '../screens/insights_screen.dart';
 import '../screens/journal_screen.dart';

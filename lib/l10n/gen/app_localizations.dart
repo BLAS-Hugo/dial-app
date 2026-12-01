@@ -505,6 +505,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} clicks per rotation'**
   String clicksPerRotationValue(int count);
+
+  /// No description provided for @addBean.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a bean'**
+  String get addBean;
+
+  /// No description provided for @editBean.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit bean'**
+  String get editBean;
+
+  /// No description provided for @beanRoaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Roaster'**
+  String get beanRoaster;
+
+  /// No description provided for @beanName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get beanName;
+
+  /// No description provided for @pickRoaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a roaster'**
+  String get pickRoaster;
+
+  /// No description provided for @createRoaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Add “{name}”'**
+  String createRoaster(String name);
+
+  /// No description provided for @roasterRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick or add a roaster'**
+  String get roasterRequired;
+
+  /// No description provided for @beanNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the bean'**
+  String get beanNameRequired;
+
+  /// No description provided for @moreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get moreDetails;
+
+  /// No description provided for @origin.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get origin;
+
+  /// No description provided for @countries.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries'**
+  String get countries;
+
+  /// No description provided for @region.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get region;
+
+  /// No description provided for @farm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get farm;
+
+  /// No description provided for @varieties.
+  ///
+  /// In en, this message translates to:
+  /// **'Varieties'**
+  String get varieties;
+
+  /// No description provided for @process.
+  ///
+  /// In en, this message translates to:
+  /// **'Process'**
+  String get process;
+
+  /// No description provided for @roast.
+  ///
+  /// In en, this message translates to:
+  /// **'Roast'**
+  String get roast;
+
+  /// No description provided for @roastIntent.
+  ///
+  /// In en, this message translates to:
+  /// **'Roasted for'**
+  String get roastIntent;
+
+  /// No description provided for @roastStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Roast level'**
+  String get roastStep;
+
+  /// No description provided for @agtron.
+  ///
+  /// In en, this message translates to:
+  /// **'Agtron'**
+  String get agtron;
+
+  /// No description provided for @agtronInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Agtron goes from 0 to 150'**
+  String get agtronInvalid;
+
+  /// No description provided for @decaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Decaf'**
+  String get decaf;
+
+  /// No description provided for @decafMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Decaf method'**
+  String get decafMethod;
+
+  /// No description provided for @staple.
+  ///
+  /// In en, this message translates to:
+  /// **'Staple'**
+  String get staple;
+
+  /// No description provided for @stapleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A regular you rebuy'**
+  String get stapleHint;
+
+  /// No description provided for @roasterNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Roaster\'s notes'**
+  String get roasterNotes;
+
+  /// No description provided for @searchBeans.
+  ///
+  /// In en, this message translates to:
+  /// **'Search beans, roasters, regions'**
+  String get searchBeans;
+
+  /// No description provided for @filterStaples.
+  ///
+  /// In en, this message translates to:
+  /// **'Staples'**
+  String get filterStaples;
+
+  /// No description provided for @filterDecaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Decaf'**
+  String get filterDecaf;
+
+  /// No description provided for @noBeansMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No bean matches these filters'**
+  String get noBeansMatch;
+
+  /// No description provided for @none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get none;
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedCount(int count);
 }
 
 class _AppLocalizationsDelegate

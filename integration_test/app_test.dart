@@ -136,6 +136,68 @@ void main() {
     )..where((t) => t.presetCode.isIn(['kingrinder_k6', 'basic_kettle']))).go();
   });
 
+  testWidgets('create a roaster and a bean; both survive a restart', (
+    tester,
+  ) async {
+    Future<void> openBeans() async {
+      await tester.pumpWidget(const DialApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Beans').last);
+      await tester.pumpAndSettle();
+    }
+
+    await openBeans();
+    await tester.tap(
+      find.byTooltip('Add a bean').evaluate().isEmpty
+          ? find.text('Add a bean')
+          : find.byTooltip('Add a bean'),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('bean-roaster')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(TextField),
+      ),
+      'Integration Roasters',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add “Integration Roasters”'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('bean-name')),
+      'Integration Kenya',
+    );
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Integration Kenya'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await getIt.reset();
+    await bootstrap();
+    getIt<SettingsStore>().locale.value = const Locale('en');
+    await openBeans();
+    expect(find.text('Integration Kenya'), findsOneWidget);
+    expect(find.textContaining('Integration Roasters'), findsOneWidget);
+
+    // Leave the device database as it was.
+    final db = getIt<AppDatabase>();
+    await db.transaction(() async {
+      final roaster = await (db.select(
+        db.roasters,
+      )..where((t) => t.name.equals('Integration Roasters'))).getSingle();
+      await (db.delete(
+        db.beans,
+      )..where((t) => t.roasterId.equals(roaster.id))).go();
+      await (db.delete(
+        db.roasters,
+      )..where((t) => t.id.equals(roaster.id))).go();
+    });
+  });
+
   testWidgets('domain data persists in the on-device database', (tester) async {
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();

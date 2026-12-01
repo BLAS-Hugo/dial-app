@@ -238,4 +238,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String clicksPerRotationValue(int count) {
     return '$count clicks per rotation';
   }
+
+  @override
+  String get addBean => 'Add a bean';
+
+  @override
+  String get editBean => 'Edit bean';
+
+  @override
+  String get beanRoaster => 'Roaster';
+
+  @override
+  String get beanName => 'Name';
+
+  @override
+  String get pickRoaster => 'Pick a roaster';
+
+  @override
+  String createRoaster(String name) {
+    return 'Add “$name”';
+  }
+
+  @override
+  String get roasterRequired => 'Pick or add a roaster';
+
+  @override
+  String get beanNameRequired => 'Name the bean';
+
+  @override
+  String get moreDetails => 'More details';
+
+  @override
+  String get origin => 'Origin';
+
+  @override
+  String get countries => 'Countries';
+
+  @override
+  String get region => 'Region';
+
+  @override
+  String get farm => 'Farm';
+
+  @override
+  String get varieties => 'Varieties';
+
+  @override
+  String get process => 'Process';
+
+  @override
+  String get roast => 'Roast';
+
+  @override
+  String get roastIntent => 'Roasted for';
+
+  @override
+  String get roastStep => 'Roast level';
+
+  @override
+  String get agtron => 'Agtron';
+
+  @override
+  String get agtronInvalid => 'Agtron goes from 0 to 150';
+
+  @override
+  String get decaf => 'Decaf';
+
+  @override
+  String get decafMethod => 'Decaf method';
+
+  @override
+  String get staple => 'Staple';
+
+  @override
+  String get stapleHint => 'A regular you rebuy';
+
+  @override
+  String get roasterNotes => 'Roaster\'s notes';
+
+  @override
+  String get searchBeans => 'Search beans, roasters, regions';
+
+  @override
+  String get filterStaples => 'Staples';
+
+  @override
+  String get filterDecaf => 'Decaf';
+
+  @override
+  String get noBeansMatch => 'No bean matches these filters';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String selectedCount(int count) {
+    return '$count selected';
+  }
 }

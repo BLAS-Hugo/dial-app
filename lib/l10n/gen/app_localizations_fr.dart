@@ -244,4 +244,107 @@ class AppLocalizationsFr extends AppLocalizations {
   String clicksPerRotationValue(int count) {
     return '$count clics par tour';
   }
+
+  @override
+  String get addBean => 'Ajouter un café';
+
+  @override
+  String get editBean => 'Modifier le café';
+
+  @override
+  String get beanRoaster => 'Torréfacteur';
+
+  @override
+  String get beanName => 'Nom';
+
+  @override
+  String get pickRoaster => 'Choisir un torréfacteur';
+
+  @override
+  String createRoaster(String name) {
+    return 'Ajouter « $name »';
+  }
+
+  @override
+  String get roasterRequired => 'Choisissez ou ajoutez un torréfacteur';
+
+  @override
+  String get beanNameRequired => 'Nommez le café';
+
+  @override
+  String get moreDetails => 'Plus de détails';
+
+  @override
+  String get origin => 'Origine';
+
+  @override
+  String get countries => 'Pays';
+
+  @override
+  String get region => 'Région';
+
+  @override
+  String get farm => 'Ferme';
+
+  @override
+  String get varieties => 'Variétés';
+
+  @override
+  String get process => 'Process';
+
+  @override
+  String get roast => 'Torréfaction';
+
+  @override
+  String get roastIntent => 'Torréfié pour';
+
+  @override
+  String get roastStep => 'Niveau de torréfaction';
+
+  @override
+  String get agtron => 'Agtron';
+
+  @override
+  String get agtronInvalid => 'L\'Agtron va de 0 à 150';
+
+  @override
+  String get decaf => 'Déca';
+
+  @override
+  String get decafMethod => 'Méthode de décaféination';
+
+  @override
+  String get staple => 'Café habituel';
+
+  @override
+  String get stapleHint => 'Un café que vous rachetez';
+
+  @override
+  String get roasterNotes => 'Notes du torréfacteur';
+
+  @override
+  String get searchBeans => 'Chercher un café, un torréfacteur, une région';
+
+  @override
+  String get filterStaples => 'Habituels';
+
+  @override
+  String get filterDecaf => 'Déca';
+
+  @override
+  String get noBeansMatch => 'Aucun café ne correspond à ces filtres';
+
+  @override
+  String get none => 'Aucun';
+
+  @override
+  String selectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sélectionnés',
+      one: '1 sélectionné',
+    );
+    return '$_temp0';
+  }
 }

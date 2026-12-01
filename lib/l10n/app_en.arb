@@ -156,5 +156,50 @@
         "type": "int"
       }
     }
+  },
+  "addBean": "Add a bean",
+  "editBean": "Edit bean",
+  "beanRoaster": "Roaster",
+  "beanName": "Name",
+  "pickRoaster": "Pick a roaster",
+  "createRoaster": "Add “{name}”",
+  "@createRoaster": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roasterRequired": "Pick or add a roaster",
+  "beanNameRequired": "Name the bean",
+  "moreDetails": "More details",
+  "origin": "Origin",
+  "countries": "Countries",
+  "region": "Region",
+  "farm": "Farm",
+  "varieties": "Varieties",
+  "process": "Process",
+  "roast": "Roast",
+  "roastIntent": "Roasted for",
+  "roastStep": "Roast level",
+  "agtron": "Agtron",
+  "agtronInvalid": "Agtron goes from 0 to 150",
+  "decaf": "Decaf",
+  "decafMethod": "Decaf method",
+  "staple": "Staple",
+  "stapleHint": "A regular you rebuy",
+  "roasterNotes": "Roaster's notes",
+  "searchBeans": "Search beans, roasters, regions",
+  "filterStaples": "Staples",
+  "filterDecaf": "Decaf",
+  "noBeansMatch": "No bean matches these filters",
+  "none": "None",
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
