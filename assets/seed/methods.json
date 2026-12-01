@@ -1,0 +1,716 @@
+{
+  "schema": "methods",
+  "version": 1,
+  "notes": "Built-in method definitions. Custom methods (phase 2) use the same VariableDef format. 'column' names a typed column on cups; variables without one live in cups.valuesJson. 'role' is what the engine reads. 'showIf' hides a field unless the selected gear has that capability.",
+  "variableDefFormat": {
+    "key": "stable identifier, never renamed once shipped",
+    "label": "{ en, fr }",
+    "type": "number | integer | choice | bool | duration | gearRef | phaseList | computed",
+    "unit": "g | °C | s | clicks | setting | %",
+    "min / max / step / default": "for number, integer and duration",
+    "options": "inline list or a reference like 'drinks.drinkTypes'",
+    "required": "bool",
+    "role": "dose | water | yield | grind | temp | time | ratio | agitation | none",
+    "column": "typed column on cups, or null for valuesJson",
+    "showIf": "capability condition on the selected gear, e.g. kettle.tempControl == precise",
+    "section": "recipe | milk"
+  },
+  "sharedVariables": {
+    "grinder": {
+      "key": "grinder",
+      "label": {
+        "en": "Grinder",
+        "fr": "Moulin"
+      },
+      "type": "gearRef",
+      "gearTypes": [
+        "grinder",
+        "espresso_machine"
+      ],
+      "required": true,
+      "role": "none",
+      "column": "grinderId",
+      "section": "recipe"
+    },
+    "grind_setting": {
+      "key": "grind_setting",
+      "label": {
+        "en": "Grind",
+        "fr": "Mouture"
+      },
+      "type": "integer",
+      "unit": "clicks",
+      "unitFromGear": true,
+      "required": true,
+      "role": "grind",
+      "column": "grindSetting",
+      "section": "recipe"
+    },
+    "temp_c": {
+      "key": "temp_c",
+      "label": {
+        "en": "Water temperature",
+        "fr": "Température de l'eau"
+      },
+      "type": "number",
+      "unit": "°C",
+      "min": 80,
+      "max": 100,
+      "step": 1,
+      "default": 94,
+      "required": false,
+      "role": "temp",
+      "column": "tempC",
+      "showIf": "heatSource.tempControl == precise",
+      "section": "recipe"
+    },
+    "temp_level": {
+      "key": "temp_level",
+      "label": {
+        "en": "Temperature",
+        "fr": "Température"
+      },
+      "type": "choice",
+      "options": "heatSource.tempLevels",
+      "required": false,
+      "role": "temp",
+      "column": "tempLevel",
+      "showIf": "heatSource.tempControl == levels",
+      "section": "recipe"
+    },
+    "total_time_s": {
+      "key": "total_time_s",
+      "label": {
+        "en": "Total time",
+        "fr": "Temps total"
+      },
+      "type": "duration",
+      "unit": "s",
+      "min": 30,
+      "max": 900,
+      "step": 5,
+      "required": true,
+      "role": "time",
+      "column": "totalTimeS",
+      "section": "recipe"
+    },
+    "paper": {
+      "key": "paper",
+      "label": {
+        "en": "Filter paper",
+        "fr": "Filtre"
+      },
+      "type": "gearRef",
+      "gearTypes": [
+        "filter_paper"
+      ],
+      "required": false,
+      "role": "none",
+      "column": "paperId",
+      "rememberLast": true,
+      "section": "recipe"
+    },
+    "water": {
+      "key": "water",
+      "label": {
+        "en": "Water",
+        "fr": "Eau"
+      },
+      "type": "gearRef",
+      "gearTypes": [
+        "water"
+      ],
+      "required": false,
+      "role": "none",
+      "column": "waterId",
+      "rememberLast": true,
+      "section": "recipe"
+    },
+    "agitation": {
+      "key": "agitation",
+      "label": {
+        "en": "Agitation",
+        "fr": "Agitation"
+      },
+      "type": "choice",
+      "options": [
+        {
+          "code": "none",
+          "label": {
+            "en": "None",
+            "fr": "Aucune"
+          }
+        },
+        {
+          "code": "swirl",
+          "label": {
+            "en": "Swirl",
+            "fr": "Rotation"
+          }
+        },
+        {
+          "code": "stir",
+          "label": {
+            "en": "Stir",
+            "fr": "Remuer"
+          }
+        },
+        {
+          "code": "swirl_and_stir",
+          "label": {
+            "en": "Swirl and stir",
+            "fr": "Rotation et remuer"
+          }
+        }
+      ],
+      "default": "swirl",
+      "required": false,
+      "role": "agitation",
+      "column": null,
+      "section": "recipe"
+    }
+  },
+  "methods": [
+    {
+      "code": "v60",
+      "kind": "pour_over",
+      "label": {
+        "en": "V60",
+        "fr": "V60"
+      },
+      "heatSource": "kettle",
+      "variables": [
+        {
+          "key": "dose_g",
+          "label": {
+            "en": "Dose",
+            "fr": "Dose"
+          },
+          "type": "number",
+          "unit": "g",
+          "min": 5,
+          "max": 40,
+          "step": 0.1,
+          "default": 15,
+          "required": true,
+          "role": "dose",
+          "column": "doseG",
+          "section": "recipe"
+        },
+        {
+          "key": "water_g",
+          "label": {
+            "en": "Water",
+            "fr": "Eau"
+          },
+          "type": "number",
+          "unit": "g",
+          "min": 50,
+          "max": 1000,
+          "step": 5,
+          "default": 250,
+          "required": true,
+          "role": "water",
+          "column": "waterOrYieldG",
+          "section": "recipe"
+        },
+        {
+          "key": "ratio",
+          "label": {
+            "en": "Ratio",
+            "fr": "Ratio"
+          },
+          "type": "computed",
+          "expression": "water_g / dose_g",
+          "display": "1:{value:0.0}",
+          "role": "ratio",
+          "column": null,
+          "section": "recipe"
+        },
+        {
+          "ref": "grinder"
+        },
+        {
+          "ref": "grind_setting"
+        },
+        {
+          "ref": "temp_c"
+        },
+        {
+          "key": "bloom_water_g",
+          "label": {
+            "en": "Bloom water",
+            "fr": "Eau de pré-infusion"
+          },
+          "type": "number",
+          "unit": "g",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "defaultExpression": "dose_g * 2",
+          "required": false,
+          "role": "none",
+          "column": null,
+          "section": "recipe"
+        },
+        {
+          "key": "bloom_time_s",
+          "label": {
+            "en": "Bloom time",
+            "fr": "Temps de pré-infusion"
+          },
+          "type": "duration",
+          "unit": "s",
+          "min": 0,
+          "max": 120,
+          "step": 5,
+          "default": 40,
+          "required": false,
+          "role": "none",
+          "column": null,
+          "section": "recipe"
+        },
+        {
+          "key": "pour_count",
+          "label": {
+            "en": "Pours after bloom",
+            "fr": "Versements après pré-infusion"
+          },
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "required": false,
+          "role": "none",
+          "column": null,
+          "section": "recipe"
+        },
+        {
+          "ref": "agitation"
+        },
+        {
+          "key": "drawdown_time_s",
+          "label": {
+            "en": "Drawdown",
+            "fr": "Écoulement final"
+          },
+          "type": "duration",
+          "unit": "s",
+          "min": 0,
+          "max": 300,
+          "step": 5,
+          "required": false,
+          "role": "none",
+          "column": null,
+          "section": "recipe"
+        },
+        {
+          "ref": "total_time_s"
+        },
+        {
+          "ref": "paper"
+        },
+        {
+          "ref": "water"
+        }
+      ]
+    },
+    {
+      "code": "switch",
+      "kind": "hybrid",
+      "label": {
+        "en": "Switch",
+        "fr": "Switch"
+      },
+      "heatSource": "kettle",
+      "variables": [
+        {
+          "key": "dose_g",
+          "label": {
+            "en": "Dose",
+            "fr": "Dose"
+          },
+          "type": "number",
+          "unit": "g",
+          "min": 5,
+          "max": 40,
+          "step": 0.1,
+          "default": 15,
+          "required": true,
+          "role": "dose",
+          "column": "doseG",
+          "section": "recipe"
+        },
+        {
+          "key": "water_g",
+          "label": {
+            "en": "Water",
+            "fr": "Eau"
+          },
+          "type": "number",
+          "unit": "g",
+          "min": 50,
+          "max": 1000,
+          "step": 5,
+          "default": 240,
+          "required": true,
+          "role": "water",
+          "column": "waterOrYieldG",
+          "section": "recipe"
+        },
+        {
+          "key": "ratio",
+          "label": {
+            "en": "Ratio",
+            "fr": "Ratio"
+          },
+          "type": "computed",
+          "expression": "water_g / dose_g",
+          "display": "1:{value:0.0}",
+          "role": "ratio",
+          "column": null,
+          "section": "recipe"
+        },
+        {
+          "ref": "grinder"
+        },
+        {
+          "ref": "grind_setting"
+        },
+        {
+          "ref": "temp_c"
+        },
+        {
+          "key": "phases",
+          "label": {
+            "en": "Phases",
+            "fr": "Phases"
+          },
+          "type": "phaseList",
+          "required": true,
+          "role": "none",
+          "column": null,
+          "section": "recipe",
+          "phaseFields": [
+            {
+              "key": "valve",
+              "type": "choice",
+              "options": [
+                {
+                  "code": "open",
+                  "label": {
+                    "en": "Open",
+                    "fr": "Ouvert"
+                  }
+                },
+                {
+                  "code": "closed",
+                  "label": {
+                    "en": "Closed",
+                    "fr": "Fermé"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "water_to_g",
+              "type": "number",
+              "unit": "g",
+              "step": 5,
+              "label": {
+                "en": "Pour to",
+                "fr": "Verser jusqu'à"
+              }
+            },
+            {
+              "key": "at_s",
+              "type": "duration",
+              "unit": "s",
+              "step": 5,
+              "label": {
+                "en": "At",
+                "fr": "À"
+              }
+            }
+          ]
+        },
+        {
+          "ref": "agitation"
+        },
+        {
+          "ref": "total_time_s"
+        },
+        {
+          "ref": "paper"
+        },
+        {
+          "ref": "water"
+        }
+      ]
+    },
+    {
+      "code": "espresso",
+      "kind": "espresso",
+      "label": {
+        "en": "Espresso",
+        "fr": "Espresso"
+      },
+      "heatSource": "machine",
+      "variables": [
+        {
+          "key": "dose_g",
+          "label": {
+            "en": "Dose",
+            "fr": "Dose"
+          },
+          "type": "number",
+          "unit": "g",
+          "min": 7,
+          "max": 25,
+          "step": 0.1,
+          "default": 18,
+          "required": true,
+          "role": "dose",
+          "column": "doseG",
+          "section": "recipe"
+        },
+        {
+          "key": "yield_g",
+          "label": {
+            "en": "Yield",
+            "fr": "Rendement"
+          },
+          "type": "number",
+          "unit": "g",
+          "min": 10,
+          "max": 100,
+          "step": 0.5,
+          "default": 36,
+          "required": true,
+          "role": "yield",
+          "column": "waterOrYieldG",
+          "section": "recipe"
+        },
+        {
+          "key": "ratio",
+          "label": {
+            "en": "Ratio",
+            "fr": "Ratio"
+          },
+          "type": "computed",
+          "expression": "yield_g / dose_g",
+          "display": "1:{value:0.0}",
+          "role": "ratio",
+          "column": null,
+          "section": "recipe"
+        },
+        {
+          "key": "time_s",
+          "label": {
+            "en": "Shot time",
+            "fr": "Temps d'extraction"
+          },
+          "type": "duration",
+          "unit": "s",
+          "min": 5,
+          "max": 90,
+          "step": 1,
+          "default": 28,
+          "required": true,
+          "role": "time",
+          "column": "totalTimeS",
+          "section": "recipe"
+        },
+        {
+          "ref": "grinder"
+        },
+        {
+          "ref": "grind_setting"
+        },
+        {
+          "ref": "temp_level"
+        },
+        {
+          "ref": "temp_c"
+        },
+        {
+          "key": "basket",
+          "label": {
+            "en": "Basket",
+            "fr": "Panier"
+          },
+          "type": "choice",
+          "options": "machine.baskets",
+          "required": false,
+          "role": "none",
+          "column": null,
+          "rememberLast": true,
+          "section": "recipe"
+        },
+        {
+          "key": "preinfusion_s",
+          "label": {
+            "en": "Preinfusion",
+            "fr": "Pré-infusion"
+          },
+          "type": "duration",
+          "unit": "s",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "required": false,
+          "role": "none",
+          "column": null,
+          "showIf": "machine.preinfusionControl",
+          "section": "recipe"
+        },
+        {
+          "key": "pressure_profile",
+          "label": {
+            "en": "Pressure profile",
+            "fr": "Profil de pression"
+          },
+          "type": "choice",
+          "options": [
+            {
+              "code": "flat_9",
+              "label": {
+                "en": "Flat 9 bar",
+                "fr": "Constant 9 bar"
+              }
+            },
+            {
+              "code": "declining",
+              "label": {
+                "en": "Declining",
+                "fr": "Décroissant"
+              }
+            },
+            {
+              "code": "blooming",
+              "label": {
+                "en": "Blooming",
+                "fr": "Blooming"
+              }
+            },
+            {
+              "code": "custom",
+              "label": {
+                "en": "Custom",
+                "fr": "Personnalisé"
+              }
+            }
+          ],
+          "required": false,
+          "role": "none",
+          "column": null,
+          "showIf": "machine.pressureControl",
+          "section": "recipe"
+        },
+        {
+          "key": "drink_type",
+          "label": {
+            "en": "Drink",
+            "fr": "Boisson"
+          },
+          "type": "choice",
+          "options": "drinks.drinkTypes",
+          "default": "espresso",
+          "required": true,
+          "role": "none",
+          "column": "drinkType",
+          "section": "milk"
+        },
+        {
+          "key": "milk_type",
+          "label": {
+            "en": "Milk",
+            "fr": "Lait"
+          },
+          "type": "choice",
+          "options": "drinks.milkTypes",
+          "required": false,
+          "role": "none",
+          "column": "milkType",
+          "showIf": "drink_type.milk",
+          "rememberLast": true,
+          "section": "milk"
+        },
+        {
+          "key": "milk_g",
+          "label": {
+            "en": "Milk amount",
+            "fr": "Quantité de lait"
+          },
+          "type": "number",
+          "unit": "g",
+          "min": 0,
+          "max": 400,
+          "step": 5,
+          "required": false,
+          "role": "none",
+          "column": "milkG",
+          "showIf": "drink_type.milk",
+          "section": "milk"
+        },
+        {
+          "key": "frother_setting",
+          "label": {
+            "en": "Frother",
+            "fr": "Mousseur"
+          },
+          "type": "choice",
+          "options": "drinks.frotherSettings",
+          "required": false,
+          "role": "none",
+          "column": null,
+          "showIf": "drink_type.milk && machine.frother",
+          "rememberLast": true,
+          "section": "milk"
+        },
+        {
+          "ref": "water"
+        }
+      ]
+    },
+    {
+      "code": "cafe",
+      "kind": "cafe",
+      "label": {
+        "en": "Café",
+        "fr": "Café (dehors)"
+      },
+      "heatSource": null,
+      "variables": [
+        {
+          "key": "drink_type",
+          "label": {
+            "en": "Drink",
+            "fr": "Boisson"
+          },
+          "type": "choice",
+          "options": "drinks.drinkTypes",
+          "required": true,
+          "role": "none",
+          "column": "drinkType",
+          "section": "milk"
+        },
+        {
+          "key": "milk_type",
+          "label": {
+            "en": "Milk",
+            "fr": "Lait"
+          },
+          "type": "choice",
+          "options": "drinks.milkTypes",
+          "required": false,
+          "role": "none",
+          "column": "milkType",
+          "showIf": "drink_type.milk",
+          "section": "milk"
+        }
+      ]
+    }
+  ]
+}

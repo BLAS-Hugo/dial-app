@@ -1,0 +1,221 @@
+{
+  "schema": "drinks",
+  "version": 1,
+  "drinkTypes": [
+    {
+      "code": "espresso",
+      "milk": false,
+      "label": {
+        "en": "Espresso",
+        "fr": "Espresso"
+      }
+    },
+    {
+      "code": "ristretto",
+      "milk": false,
+      "label": {
+        "en": "Ristretto",
+        "fr": "Ristretto"
+      }
+    },
+    {
+      "code": "lungo",
+      "milk": false,
+      "label": {
+        "en": "Lungo",
+        "fr": "Lungo"
+      }
+    },
+    {
+      "code": "americano",
+      "milk": false,
+      "label": {
+        "en": "Americano",
+        "fr": "Americano"
+      }
+    },
+    {
+      "code": "iced_americano",
+      "milk": false,
+      "label": {
+        "en": "Iced americano",
+        "fr": "Americano glacé"
+      }
+    },
+    {
+      "code": "macchiato",
+      "milk": true,
+      "label": {
+        "en": "Macchiato",
+        "fr": "Macchiato"
+      }
+    },
+    {
+      "code": "cortado",
+      "milk": true,
+      "label": {
+        "en": "Cortado",
+        "fr": "Cortado"
+      }
+    },
+    {
+      "code": "flat_white",
+      "milk": true,
+      "label": {
+        "en": "Flat white",
+        "fr": "Flat white"
+      }
+    },
+    {
+      "code": "cappuccino",
+      "milk": true,
+      "label": {
+        "en": "Cappuccino",
+        "fr": "Cappuccino"
+      }
+    },
+    {
+      "code": "latte",
+      "milk": true,
+      "label": {
+        "en": "Latte",
+        "fr": "Latte"
+      }
+    },
+    {
+      "code": "iced_latte",
+      "milk": true,
+      "label": {
+        "en": "Iced latte",
+        "fr": "Latte glacé"
+      }
+    },
+    {
+      "code": "mocha",
+      "milk": true,
+      "label": {
+        "en": "Mocha",
+        "fr": "Moka (chocolat)"
+      }
+    },
+    {
+      "code": "filter",
+      "milk": false,
+      "cafeOnly": true,
+      "label": {
+        "en": "Filter coffee",
+        "fr": "Café filtre"
+      }
+    },
+    {
+      "code": "other",
+      "milk": false,
+      "label": {
+        "en": "Other",
+        "fr": "Autre"
+      }
+    }
+  ],
+  "milkTypes": [
+    {
+      "code": "whole",
+      "label": {
+        "en": "Whole",
+        "fr": "Entier"
+      }
+    },
+    {
+      "code": "semi_skimmed",
+      "label": {
+        "en": "Semi-skimmed",
+        "fr": "Demi-écrémé"
+      }
+    },
+    {
+      "code": "skimmed",
+      "label": {
+        "en": "Skimmed",
+        "fr": "Écrémé"
+      }
+    },
+    {
+      "code": "lactose_free",
+      "label": {
+        "en": "Lactose-free",
+        "fr": "Sans lactose"
+      }
+    },
+    {
+      "code": "oat",
+      "label": {
+        "en": "Oat",
+        "fr": "Avoine"
+      }
+    },
+    {
+      "code": "almond",
+      "label": {
+        "en": "Almond",
+        "fr": "Amande"
+      }
+    },
+    {
+      "code": "soy",
+      "label": {
+        "en": "Soy",
+        "fr": "Soja"
+      }
+    },
+    {
+      "code": "coconut",
+      "label": {
+        "en": "Coconut",
+        "fr": "Coco"
+      }
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other",
+        "fr": "Autre"
+      }
+    }
+  ],
+  "frotherSettings": [
+    {
+      "code": "steamed_milk",
+      "label": {
+        "en": "Steamed milk",
+        "fr": "Lait chaud"
+      }
+    },
+    {
+      "code": "thin_froth",
+      "label": {
+        "en": "Thin froth",
+        "fr": "Mousse légère"
+      }
+    },
+    {
+      "code": "thick_froth",
+      "label": {
+        "en": "Thick froth",
+        "fr": "Mousse épaisse"
+      }
+    },
+    {
+      "code": "cold_foam",
+      "label": {
+        "en": "Cold foam",
+        "fr": "Mousse froide"
+      }
+    },
+    {
+      "code": "manual",
+      "label": {
+        "en": "Manual",
+        "fr": "Manuel"
+      }
+    }
+  ]
+}

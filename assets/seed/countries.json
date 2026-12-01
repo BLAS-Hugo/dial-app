@@ -1,0 +1,788 @@
+{
+  "schema": "countries",
+  "version": 1,
+  "notes": "Coffee-producing countries, ISO 3166-1 alpha-2 codes. 'regions' are seeds for the learned picklist: the user can still add new ones. Region names are proper nouns and are not translated.",
+  "continents": [
+    {
+      "code": "africa",
+      "label": {
+        "en": "Africa",
+        "fr": "Afrique"
+      }
+    },
+    {
+      "code": "americas",
+      "label": {
+        "en": "Americas",
+        "fr": "Amériques"
+      }
+    },
+    {
+      "code": "asia_pacific",
+      "label": {
+        "en": "Asia and Pacific",
+        "fr": "Asie et Pacifique"
+      }
+    },
+    {
+      "code": "middle_east",
+      "label": {
+        "en": "Middle East",
+        "fr": "Moyen-Orient"
+      }
+    }
+  ],
+  "items": [
+    {
+      "code": "ET",
+      "continent": "africa",
+      "label": {
+        "en": "Ethiopia",
+        "fr": "Éthiopie"
+      },
+      "popular": true,
+      "regions": [
+        "Yirgacheffe",
+        "Sidama",
+        "Guji",
+        "Gedeo",
+        "West Arsi",
+        "Arsi",
+        "Bale",
+        "Harrar",
+        "Limu",
+        "Jimma",
+        "Kaffa",
+        "Bench Sheko",
+        "West Guji",
+        "Nekemte",
+        "Gera",
+        "Illubabor"
+      ]
+    },
+    {
+      "code": "KE",
+      "continent": "africa",
+      "label": {
+        "en": "Kenya",
+        "fr": "Kenya"
+      },
+      "popular": true,
+      "regions": [
+        "Nyeri",
+        "Kirinyaga",
+        "Murang'a",
+        "Embu",
+        "Kiambu",
+        "Meru",
+        "Machakos",
+        "Nakuru",
+        "Bungoma",
+        "Kisii",
+        "Tharaka-Nithi"
+      ]
+    },
+    {
+      "code": "RW",
+      "continent": "africa",
+      "label": {
+        "en": "Rwanda",
+        "fr": "Rwanda"
+      },
+      "popular": true,
+      "regions": [
+        "Nyamasheke",
+        "Huye",
+        "Nyaruguru",
+        "Rutsiro",
+        "Karongi",
+        "Gakenke",
+        "Rulindo",
+        "Nyamagabe",
+        "Rusizi"
+      ]
+    },
+    {
+      "code": "BI",
+      "continent": "africa",
+      "label": {
+        "en": "Burundi",
+        "fr": "Burundi"
+      },
+      "popular": true,
+      "regions": [
+        "Kayanza",
+        "Ngozi",
+        "Kirundo",
+        "Muramvya",
+        "Gitega",
+        "Mwaro"
+      ]
+    },
+    {
+      "code": "UG",
+      "continent": "africa",
+      "label": {
+        "en": "Uganda",
+        "fr": "Ouganda"
+      },
+      "regions": [
+        "Mount Elgon",
+        "Bugisu",
+        "Rwenzori",
+        "Kapchorwa",
+        "West Nile"
+      ]
+    },
+    {
+      "code": "TZ",
+      "continent": "africa",
+      "label": {
+        "en": "Tanzania",
+        "fr": "Tanzanie"
+      },
+      "regions": [
+        "Kilimanjaro",
+        "Arusha",
+        "Mbeya",
+        "Mbozi",
+        "Ruvuma",
+        "Kagera"
+      ]
+    },
+    {
+      "code": "CD",
+      "continent": "africa",
+      "label": {
+        "en": "DR Congo",
+        "fr": "RD Congo"
+      },
+      "regions": [
+        "South Kivu",
+        "North Kivu",
+        "Ituri"
+      ]
+    },
+    {
+      "code": "MW",
+      "continent": "africa",
+      "label": {
+        "en": "Malawi",
+        "fr": "Malawi"
+      },
+      "regions": [
+        "Mzuzu",
+        "Chitipa",
+        "Misuku Hills"
+      ]
+    },
+    {
+      "code": "ZM",
+      "continent": "africa",
+      "label": {
+        "en": "Zambia",
+        "fr": "Zambie"
+      },
+      "regions": []
+    },
+    {
+      "code": "ZW",
+      "continent": "africa",
+      "label": {
+        "en": "Zimbabwe",
+        "fr": "Zimbabwe"
+      },
+      "regions": [
+        "Chipinge",
+        "Honde Valley"
+      ]
+    },
+    {
+      "code": "CM",
+      "continent": "africa",
+      "label": {
+        "en": "Cameroon",
+        "fr": "Cameroun"
+      },
+      "regions": []
+    },
+    {
+      "code": "CI",
+      "continent": "africa",
+      "label": {
+        "en": "Côte d'Ivoire",
+        "fr": "Côte d'Ivoire"
+      },
+      "regions": []
+    },
+    {
+      "code": "MG",
+      "continent": "africa",
+      "label": {
+        "en": "Madagascar",
+        "fr": "Madagascar"
+      },
+      "regions": []
+    },
+    {
+      "code": "SL",
+      "continent": "africa",
+      "label": {
+        "en": "Sierra Leone",
+        "fr": "Sierra Leone"
+      },
+      "regions": []
+    },
+    {
+      "code": "TG",
+      "continent": "africa",
+      "label": {
+        "en": "Togo",
+        "fr": "Togo"
+      },
+      "regions": []
+    },
+    {
+      "code": "GN",
+      "continent": "africa",
+      "label": {
+        "en": "Guinea",
+        "fr": "Guinée"
+      },
+      "regions": []
+    },
+    {
+      "code": "AO",
+      "continent": "africa",
+      "label": {
+        "en": "Angola",
+        "fr": "Angola"
+      },
+      "regions": []
+    },
+    {
+      "code": "MZ",
+      "continent": "africa",
+      "label": {
+        "en": "Mozambique",
+        "fr": "Mozambique"
+      },
+      "regions": []
+    },
+    {
+      "code": "CF",
+      "continent": "africa",
+      "label": {
+        "en": "Central African Republic",
+        "fr": "République centrafricaine"
+      },
+      "regions": []
+    },
+    {
+      "code": "GH",
+      "continent": "africa",
+      "label": {
+        "en": "Ghana",
+        "fr": "Ghana"
+      },
+      "regions": []
+    },
+    {
+      "code": "LR",
+      "continent": "africa",
+      "label": {
+        "en": "Liberia",
+        "fr": "Libéria"
+      },
+      "regions": []
+    },
+    {
+      "code": "NG",
+      "continent": "africa",
+      "label": {
+        "en": "Nigeria",
+        "fr": "Nigéria"
+      },
+      "regions": []
+    },
+    {
+      "code": "SH",
+      "continent": "africa",
+      "label": {
+        "en": "Saint Helena",
+        "fr": "Sainte-Hélène"
+      },
+      "regions": []
+    },
+    {
+      "code": "BR",
+      "continent": "americas",
+      "label": {
+        "en": "Brazil",
+        "fr": "Brésil"
+      },
+      "popular": true,
+      "regions": [
+        "Sul de Minas",
+        "Cerrado Mineiro",
+        "Mogiana",
+        "Matas de Minas",
+        "Chapada Diamantina",
+        "Espírito Santo",
+        "Paraná",
+        "Alta Mogiana",
+        "Mantiqueira de Minas"
+      ]
+    },
+    {
+      "code": "CO",
+      "continent": "americas",
+      "label": {
+        "en": "Colombia",
+        "fr": "Colombie"
+      },
+      "popular": true,
+      "regions": [
+        "Huila",
+        "Nariño",
+        "Cauca",
+        "Tolima",
+        "Antioquia",
+        "Quindío",
+        "Risaralda",
+        "Caldas",
+        "Santander",
+        "Valle del Cauca",
+        "Sierra Nevada",
+        "Boyacá",
+        "Cundinamarca"
+      ]
+    },
+    {
+      "code": "PE",
+      "continent": "americas",
+      "label": {
+        "en": "Peru",
+        "fr": "Pérou"
+      },
+      "popular": true,
+      "regions": [
+        "Cajamarca",
+        "Amazonas",
+        "San Martín",
+        "Junín",
+        "Cusco",
+        "Puno",
+        "Pasco"
+      ]
+    },
+    {
+      "code": "EC",
+      "continent": "americas",
+      "label": {
+        "en": "Ecuador",
+        "fr": "Équateur"
+      },
+      "regions": [
+        "Loja",
+        "Pichincha",
+        "Zamora-Chinchipe",
+        "Imbabura",
+        "Carchi"
+      ]
+    },
+    {
+      "code": "BO",
+      "continent": "americas",
+      "label": {
+        "en": "Bolivia",
+        "fr": "Bolivie"
+      },
+      "regions": [
+        "Caranavi",
+        "Yungas"
+      ]
+    },
+    {
+      "code": "VE",
+      "continent": "americas",
+      "label": {
+        "en": "Venezuela",
+        "fr": "Venezuela"
+      },
+      "regions": []
+    },
+    {
+      "code": "GT",
+      "continent": "americas",
+      "label": {
+        "en": "Guatemala",
+        "fr": "Guatemala"
+      },
+      "popular": true,
+      "regions": [
+        "Antigua",
+        "Huehuetenango",
+        "Acatenango",
+        "Atitlán",
+        "Cobán",
+        "Fraijanes",
+        "Nuevo Oriente",
+        "San Marcos"
+      ]
+    },
+    {
+      "code": "HN",
+      "continent": "americas",
+      "label": {
+        "en": "Honduras",
+        "fr": "Honduras"
+      },
+      "regions": [
+        "Marcala",
+        "Santa Bárbara",
+        "Copán",
+        "Opalaca",
+        "Montecillos",
+        "Agalta",
+        "El Paraíso"
+      ]
+    },
+    {
+      "code": "SV",
+      "continent": "americas",
+      "label": {
+        "en": "El Salvador",
+        "fr": "Salvador"
+      },
+      "regions": [
+        "Santa Ana",
+        "Apaneca-Ilamatepec",
+        "Chalatenango",
+        "Tecapa-Chinameca",
+        "Alotepec-Metapán"
+      ]
+    },
+    {
+      "code": "NI",
+      "continent": "americas",
+      "label": {
+        "en": "Nicaragua",
+        "fr": "Nicaragua"
+      },
+      "regions": [
+        "Jinotega",
+        "Matagalpa",
+        "Nueva Segovia",
+        "Madriz"
+      ]
+    },
+    {
+      "code": "CR",
+      "continent": "americas",
+      "label": {
+        "en": "Costa Rica",
+        "fr": "Costa Rica"
+      },
+      "popular": true,
+      "regions": [
+        "Tarrazú",
+        "West Valley",
+        "Central Valley",
+        "Tres Ríos",
+        "Brunca",
+        "Orosi",
+        "Turrialba",
+        "Guanacaste"
+      ]
+    },
+    {
+      "code": "PA",
+      "continent": "americas",
+      "label": {
+        "en": "Panama",
+        "fr": "Panama"
+      },
+      "popular": true,
+      "regions": [
+        "Boquete",
+        "Volcán",
+        "Renacimiento"
+      ]
+    },
+    {
+      "code": "MX",
+      "continent": "americas",
+      "label": {
+        "en": "Mexico",
+        "fr": "Mexique"
+      },
+      "regions": [
+        "Chiapas",
+        "Oaxaca",
+        "Veracruz",
+        "Puebla",
+        "Guerrero"
+      ]
+    },
+    {
+      "code": "JM",
+      "continent": "americas",
+      "label": {
+        "en": "Jamaica",
+        "fr": "Jamaïque"
+      },
+      "regions": [
+        "Blue Mountains"
+      ]
+    },
+    {
+      "code": "HT",
+      "continent": "americas",
+      "label": {
+        "en": "Haiti",
+        "fr": "Haïti"
+      },
+      "regions": []
+    },
+    {
+      "code": "DO",
+      "continent": "americas",
+      "label": {
+        "en": "Dominican Republic",
+        "fr": "République dominicaine"
+      },
+      "regions": []
+    },
+    {
+      "code": "CU",
+      "continent": "americas",
+      "label": {
+        "en": "Cuba",
+        "fr": "Cuba"
+      },
+      "regions": []
+    },
+    {
+      "code": "PR",
+      "continent": "americas",
+      "label": {
+        "en": "Puerto Rico",
+        "fr": "Porto Rico"
+      },
+      "regions": []
+    },
+    {
+      "code": "US",
+      "continent": "americas",
+      "label": {
+        "en": "United States (Hawaii)",
+        "fr": "États-Unis (Hawaï)"
+      },
+      "regions": [
+        "Kona",
+        "Ka'u",
+        "Maui",
+        "Kauai"
+      ]
+    },
+    {
+      "code": "ID",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Indonesia",
+        "fr": "Indonésie"
+      },
+      "popular": true,
+      "regions": [
+        "Aceh (Gayo)",
+        "North Sumatra",
+        "Lintong",
+        "Java",
+        "Sulawesi (Toraja)",
+        "Bali (Kintamani)",
+        "Flores"
+      ]
+    },
+    {
+      "code": "PG",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Papua New Guinea",
+        "fr": "Papouasie-Nouvelle-Guinée"
+      },
+      "regions": [
+        "Eastern Highlands",
+        "Western Highlands",
+        "Simbu"
+      ]
+    },
+    {
+      "code": "IN",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "India",
+        "fr": "Inde"
+      },
+      "regions": [
+        "Chikmagalur",
+        "Coorg",
+        "Baba Budangiri",
+        "Araku Valley",
+        "Nilgiris"
+      ]
+    },
+    {
+      "code": "VN",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Vietnam",
+        "fr": "Viêt Nam"
+      },
+      "regions": [
+        "Da Lat",
+        "Lam Dong",
+        "Son La"
+      ]
+    },
+    {
+      "code": "TH",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Thailand",
+        "fr": "Thaïlande"
+      },
+      "regions": [
+        "Chiang Rai",
+        "Chiang Mai"
+      ]
+    },
+    {
+      "code": "LA",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Laos",
+        "fr": "Laos"
+      },
+      "regions": [
+        "Bolaven Plateau"
+      ]
+    },
+    {
+      "code": "MM",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Myanmar",
+        "fr": "Myanmar"
+      },
+      "regions": [
+        "Shan State"
+      ]
+    },
+    {
+      "code": "CN",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "China",
+        "fr": "Chine"
+      },
+      "regions": [
+        "Yunnan"
+      ]
+    },
+    {
+      "code": "PH",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Philippines",
+        "fr": "Philippines"
+      },
+      "regions": []
+    },
+    {
+      "code": "TL",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Timor-Leste",
+        "fr": "Timor oriental"
+      },
+      "regions": [
+        "Ermera",
+        "Aileu"
+      ]
+    },
+    {
+      "code": "TW",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Taiwan",
+        "fr": "Taïwan"
+      },
+      "regions": [
+        "Alishan"
+      ]
+    },
+    {
+      "code": "NP",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Nepal",
+        "fr": "Népal"
+      },
+      "regions": []
+    },
+    {
+      "code": "LK",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Sri Lanka",
+        "fr": "Sri Lanka"
+      },
+      "regions": []
+    },
+    {
+      "code": "MY",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Malaysia",
+        "fr": "Malaisie"
+      },
+      "regions": []
+    },
+    {
+      "code": "AU",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Australia",
+        "fr": "Australie"
+      },
+      "regions": []
+    },
+    {
+      "code": "VU",
+      "continent": "asia_pacific",
+      "label": {
+        "en": "Vanuatu",
+        "fr": "Vanuatu"
+      },
+      "regions": []
+    },
+    {
+      "code": "YE",
+      "continent": "middle_east",
+      "label": {
+        "en": "Yemen",
+        "fr": "Yémen"
+      },
+      "popular": true,
+      "regions": [
+        "Haraz",
+        "Bani Matar",
+        "Hayma",
+        "Yafa'",
+        "Bani Ismail",
+        "Sa'dah"
+      ]
+    }
+  ]
+}

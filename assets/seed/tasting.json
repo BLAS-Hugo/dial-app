@@ -1,0 +1,289 @@
+{
+  "schema": "tasting",
+  "version": 1,
+  "grade": {
+    "min": 1,
+    "max": 5,
+    "step": 0.5,
+    "label": {
+      "en": "Overall",
+      "fr": "Note globale"
+    }
+  },
+  "attributeScale": {
+    "min": 1,
+    "max": 5,
+    "step": 0.5,
+    "defaultUnset": true
+  },
+  "attributes": [
+    {
+      "code": "sweetness",
+      "column": "sweetness",
+      "label": {
+        "en": "Sweetness",
+        "fr": "Sucrosité"
+      },
+      "anchors": {
+        "1": {
+          "en": "None, dry",
+          "fr": "Aucune, sec"
+        },
+        "3": {
+          "en": "Noticeable, rounds the cup",
+          "fr": "Présente, arrondit la tasse"
+        },
+        "5": {
+          "en": "Syrupy, candy-like",
+          "fr": "Sirupeuse, confiserie"
+        }
+      }
+    },
+    {
+      "code": "acidity",
+      "column": "acidity",
+      "label": {
+        "en": "Acidity",
+        "fr": "Acidité"
+      },
+      "hint": {
+        "en": "Brightness, as a quality. Sharp unpleasant sourness goes in the Sour flag.",
+        "fr": "Vivacité, comme qualité. L'aigreur désagréable va dans le drapeau Acide."
+      },
+      "anchors": {
+        "1": {
+          "en": "Flat, no brightness",
+          "fr": "Plate, aucune vivacité"
+        },
+        "3": {
+          "en": "Lively, present",
+          "fr": "Vive, présente"
+        },
+        "5": {
+          "en": "Very bright, juicy",
+          "fr": "Très vive, juteuse"
+        }
+      }
+    },
+    {
+      "code": "bitterness",
+      "column": "bitterness",
+      "label": {
+        "en": "Bitterness",
+        "fr": "Amertume"
+      },
+      "anchors": {
+        "1": {
+          "en": "None",
+          "fr": "Aucune"
+        },
+        "3": {
+          "en": "Present, pleasant",
+          "fr": "Présente, agréable"
+        },
+        "5": {
+          "en": "Dominant, harsh",
+          "fr": "Dominante, dure"
+        }
+      }
+    },
+    {
+      "code": "body",
+      "column": "body",
+      "label": {
+        "en": "Body",
+        "fr": "Corps"
+      },
+      "anchors": {
+        "1": {
+          "en": "Tea-like, watery",
+          "fr": "Comme un thé, aqueux"
+        },
+        "3": {
+          "en": "Medium, like milk",
+          "fr": "Moyen, comme du lait"
+        },
+        "5": {
+          "en": "Heavy, syrupy",
+          "fr": "Lourd, sirupeux"
+        }
+      }
+    },
+    {
+      "code": "clarity",
+      "column": "clarity",
+      "label": {
+        "en": "Clarity",
+        "fr": "Clarté"
+      },
+      "anchors": {
+        "1": {
+          "en": "Muddy, flavours blur",
+          "fr": "Boueuse, saveurs confuses"
+        },
+        "3": {
+          "en": "Clean, a few distinct notes",
+          "fr": "Propre, quelques notes distinctes"
+        },
+        "5": {
+          "en": "Crystal clear, every note separate",
+          "fr": "Limpide, chaque note distincte"
+        }
+      }
+    },
+    {
+      "code": "finish",
+      "column": "finish",
+      "label": {
+        "en": "Finish",
+        "fr": "Finale"
+      },
+      "anchors": {
+        "1": {
+          "en": "Short or unpleasant",
+          "fr": "Courte ou désagréable"
+        },
+        "3": {
+          "en": "Pleasant, medium length",
+          "fr": "Agréable, longueur moyenne"
+        },
+        "5": {
+          "en": "Long, sweet, lingering",
+          "fr": "Longue, douce, persistante"
+        }
+      }
+    },
+    {
+      "code": "balance",
+      "column": "balance",
+      "label": {
+        "en": "Balance",
+        "fr": "Équilibre"
+      },
+      "anchors": {
+        "1": {
+          "en": "One element dominates",
+          "fr": "Un élément domine"
+        },
+        "3": {
+          "en": "Mostly balanced",
+          "fr": "Plutôt équilibré"
+        },
+        "5": {
+          "en": "Everything in harmony",
+          "fr": "Tout est en harmonie"
+        }
+      }
+    },
+    {
+      "code": "astringency",
+      "column": "astringency",
+      "label": {
+        "en": "Astringency",
+        "fr": "Astringence"
+      },
+      "hint": {
+        "en": "Drying, chalky feeling on the tongue. Lower is better.",
+        "fr": "Sensation sèche et crayeuse sur la langue. Moins, c'est mieux."
+      },
+      "inverted": true,
+      "anchors": {
+        "1": {
+          "en": "None",
+          "fr": "Aucune"
+        },
+        "3": {
+          "en": "Some dryness",
+          "fr": "Un peu sèche"
+        },
+        "5": {
+          "en": "Very drying",
+          "fr": "Très asséchante"
+        }
+      }
+    }
+  ],
+  "quickFlags": {
+    "notes": "Stored as a bitmask on cups.flags. 'bit' must never change once shipped. 'direction' is what the engine reads.",
+    "items": [
+      {
+        "code": "sour",
+        "bit": 0,
+        "direction": "under_extracted",
+        "label": {
+          "en": "Sour",
+          "fr": "Acide"
+        },
+        "hint": {
+          "en": "Sharp, unripe, makes you pucker",
+          "fr": "Aigre, vert, fait grimacer"
+        }
+      },
+      {
+        "code": "bitter",
+        "bit": 1,
+        "direction": "over_extracted",
+        "label": {
+          "en": "Bitter",
+          "fr": "Amer"
+        },
+        "hint": {
+          "en": "Harsh bitterness that lingers",
+          "fr": "Amertume dure qui persiste"
+        }
+      },
+      {
+        "code": "light",
+        "bit": 2,
+        "direction": "too_weak",
+        "label": {
+          "en": "Light",
+          "fr": "Léger"
+        },
+        "hint": {
+          "en": "Thin, watery, weak",
+          "fr": "Mince, aqueux, faible"
+        }
+      },
+      {
+        "code": "heavy",
+        "bit": 3,
+        "direction": "too_strong",
+        "label": {
+          "en": "Heavy",
+          "fr": "Lourd"
+        },
+        "hint": {
+          "en": "Too strong, muddy",
+          "fr": "Trop fort, boueux"
+        }
+      },
+      {
+        "code": "astringent",
+        "bit": 4,
+        "direction": "over_extracted",
+        "label": {
+          "en": "Astringent",
+          "fr": "Astringent"
+        },
+        "hint": {
+          "en": "Dry, chalky finish",
+          "fr": "Finale sèche, crayeuse"
+        }
+      },
+      {
+        "code": "flat",
+        "bit": 5,
+        "direction": "lifeless",
+        "label": {
+          "en": "Flat",
+          "fr": "Plat"
+        },
+        "hint": {
+          "en": "Dull, no character",
+          "fr": "Terne, sans caractère"
+        }
+      }
+    ]
+  }
+}

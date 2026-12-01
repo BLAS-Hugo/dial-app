@@ -1,0 +1,407 @@
+{
+  "schema": "recipes",
+  "version": 1,
+  "notes": "Recipe templates. Phases are relative so they rescale with any total: pourTo.doseX = multiple of the dose, pourTo.pct = percentage of total water. atS is the target start time of the phase. Switch phases add a valve state; an 'action' phase changes the valve or agitates without pouring. Times are targets for the guide, not measurements.",
+  "phaseFormat": {
+    "key": "stable id within the recipe",
+    "label": "{ en, fr }",
+    "atS": "target start time in seconds",
+    "pourTo": "{ doseX: number } | { pct: number } (cumulative)",
+    "valve": "open | closed (Switch only)",
+    "action": "open_valve | close_valve | swirl | stir (optional, no pour)"
+  },
+  "items": [
+    {
+      "code": "v60_double_bloom_single_pour",
+      "method": "v60",
+      "label": {
+        "en": "Double bloom + single pour",
+        "fr": "Double bloom + versement unique"
+      },
+      "ratio": 16.7,
+      "targetTotalS": 210,
+      "agitation": "swirl",
+      "phases": [
+        {
+          "key": "bloom1",
+          "label": {
+            "en": "Bloom 1",
+            "fr": "Bloom 1"
+          },
+          "atS": 0,
+          "pourTo": {
+            "doseX": 2
+          }
+        },
+        {
+          "key": "bloom2",
+          "label": {
+            "en": "Bloom 2",
+            "fr": "Bloom 2"
+          },
+          "atS": 45,
+          "pourTo": {
+            "doseX": 4
+          }
+        },
+        {
+          "key": "main",
+          "label": {
+            "en": "Main pour",
+            "fr": "Versement principal"
+          },
+          "atS": 90,
+          "pourTo": {
+            "pct": 100
+          }
+        }
+      ]
+    },
+    {
+      "code": "v60_bloom_two_pours",
+      "method": "v60",
+      "label": {
+        "en": "Bloom + two pours (60/40)",
+        "fr": "Bloom + deux versements (60/40)"
+      },
+      "ratio": 16.7,
+      "targetTotalS": 180,
+      "agitation": "swirl",
+      "phases": [
+        {
+          "key": "bloom",
+          "label": {
+            "en": "Bloom",
+            "fr": "Bloom"
+          },
+          "atS": 0,
+          "pourTo": {
+            "doseX": 2
+          }
+        },
+        {
+          "key": "pour1",
+          "label": {
+            "en": "Pour 1",
+            "fr": "Versement 1"
+          },
+          "atS": 45,
+          "pourTo": {
+            "pct": 60
+          }
+        },
+        {
+          "key": "pour2",
+          "label": {
+            "en": "Pour 2",
+            "fr": "Versement 2"
+          },
+          "atS": 75,
+          "pourTo": {
+            "pct": 100
+          }
+        }
+      ]
+    },
+    {
+      "code": "v60_bloom_one_pour",
+      "method": "v60",
+      "label": {
+        "en": "Bloom + one pour",
+        "fr": "Bloom + un versement"
+      },
+      "ratio": 16,
+      "targetTotalS": 180,
+      "agitation": "swirl",
+      "phases": [
+        {
+          "key": "bloom",
+          "label": {
+            "en": "Bloom",
+            "fr": "Bloom"
+          },
+          "atS": 0,
+          "pourTo": {
+            "doseX": 2
+          }
+        },
+        {
+          "key": "main",
+          "label": {
+            "en": "Main pour",
+            "fr": "Versement principal"
+          },
+          "atS": 40,
+          "pourTo": {
+            "pct": 100
+          }
+        }
+      ]
+    },
+    {
+      "code": "v60_4_6",
+      "method": "v60",
+      "label": {
+        "en": "4:6 (five pours)",
+        "fr": "4:6 (cinq versements)"
+      },
+      "description": {
+        "en": "After Tetsu Kasuya's 4:6 method: the first 40% tunes sweetness and acidity, the last 60% tunes strength.",
+        "fr": "D'après la méthode 4:6 de Tetsu Kasuya : les premiers 40 % règlent sucrosité et acidité, les 60 % suivants la force."
+      },
+      "ratio": 15,
+      "targetTotalS": 210,
+      "agitation": "none",
+      "phases": [
+        {
+          "key": "p1",
+          "label": {
+            "en": "Pour 1",
+            "fr": "Versement 1"
+          },
+          "atS": 0,
+          "pourTo": {
+            "pct": 20
+          }
+        },
+        {
+          "key": "p2",
+          "label": {
+            "en": "Pour 2",
+            "fr": "Versement 2"
+          },
+          "atS": 45,
+          "pourTo": {
+            "pct": 40
+          }
+        },
+        {
+          "key": "p3",
+          "label": {
+            "en": "Pour 3",
+            "fr": "Versement 3"
+          },
+          "atS": 90,
+          "pourTo": {
+            "pct": 60
+          }
+        },
+        {
+          "key": "p4",
+          "label": {
+            "en": "Pour 4",
+            "fr": "Versement 4"
+          },
+          "atS": 135,
+          "pourTo": {
+            "pct": 80
+          }
+        },
+        {
+          "key": "p5",
+          "label": {
+            "en": "Pour 5",
+            "fr": "Versement 5"
+          },
+          "atS": 180,
+          "pourTo": {
+            "pct": 100
+          }
+        }
+      ]
+    },
+    {
+      "code": "switch_closed_steep_open",
+      "method": "switch",
+      "label": {
+        "en": "Closed steep, then open",
+        "fr": "Infusion fermée, puis ouverture"
+      },
+      "ratio": 16,
+      "targetTotalS": 180,
+      "agitation": "stir",
+      "phases": [
+        {
+          "key": "fill",
+          "label": {
+            "en": "Fill",
+            "fr": "Remplir"
+          },
+          "atS": 0,
+          "valve": "closed",
+          "pourTo": {
+            "pct": 100
+          }
+        },
+        {
+          "key": "stir",
+          "label": {
+            "en": "Stir",
+            "fr": "Remuer"
+          },
+          "atS": 30,
+          "valve": "closed",
+          "action": "stir"
+        },
+        {
+          "key": "release",
+          "label": {
+            "en": "Open",
+            "fr": "Ouvrir"
+          },
+          "atS": 120,
+          "valve": "open",
+          "action": "open_valve"
+        }
+      ]
+    },
+    {
+      "code": "switch_open_bloom_closed_open",
+      "method": "switch",
+      "label": {
+        "en": "Open bloom, closed steep, open",
+        "fr": "Bloom ouvert, infusion fermée, ouverture"
+      },
+      "ratio": 16,
+      "targetTotalS": 180,
+      "agitation": "swirl",
+      "phases": [
+        {
+          "key": "bloom",
+          "label": {
+            "en": "Bloom (open)",
+            "fr": "Bloom (ouvert)"
+          },
+          "atS": 0,
+          "valve": "open",
+          "pourTo": {
+            "doseX": 2
+          }
+        },
+        {
+          "key": "steep",
+          "label": {
+            "en": "Close and fill",
+            "fr": "Fermer et remplir"
+          },
+          "atS": 30,
+          "valve": "closed",
+          "pourTo": {
+            "pct": 100
+          }
+        },
+        {
+          "key": "release",
+          "label": {
+            "en": "Open",
+            "fr": "Ouvrir"
+          },
+          "atS": 120,
+          "valve": "open",
+          "action": "open_valve"
+        }
+      ]
+    },
+    {
+      "code": "switch_pour_over_then_steep",
+      "method": "switch",
+      "label": {
+        "en": "Pour-over start, steeped finish",
+        "fr": "Début en filtre, fin en infusion"
+      },
+      "ratio": 16,
+      "targetTotalS": 180,
+      "agitation": "swirl",
+      "phases": [
+        {
+          "key": "bloom",
+          "label": {
+            "en": "Bloom (open)",
+            "fr": "Bloom (ouvert)"
+          },
+          "atS": 0,
+          "valve": "open",
+          "pourTo": {
+            "doseX": 2
+          }
+        },
+        {
+          "key": "pour",
+          "label": {
+            "en": "Pour (open)",
+            "fr": "Versement (ouvert)"
+          },
+          "atS": 40,
+          "valve": "open",
+          "pourTo": {
+            "pct": 60
+          }
+        },
+        {
+          "key": "steep",
+          "label": {
+            "en": "Close and fill",
+            "fr": "Fermer et remplir"
+          },
+          "atS": 70,
+          "valve": "closed",
+          "pourTo": {
+            "pct": 100
+          }
+        },
+        {
+          "key": "release",
+          "label": {
+            "en": "Open",
+            "fr": "Ouvrir"
+          },
+          "atS": 120,
+          "valve": "open",
+          "action": "open_valve"
+        }
+      ]
+    },
+    {
+      "code": "espresso_classic",
+      "method": "espresso",
+      "label": {
+        "en": "Classic 1:2",
+        "fr": "Classique 1:2"
+      },
+      "doseG": 18,
+      "ratio": 2,
+      "targetTimeS": [
+        25,
+        32
+      ]
+    },
+    {
+      "code": "espresso_ristretto",
+      "method": "espresso",
+      "label": {
+        "en": "Ristretto 1:1.5",
+        "fr": "Ristretto 1:1,5"
+      },
+      "doseG": 18,
+      "ratio": 1.5,
+      "targetTimeS": [
+        20,
+        28
+      ]
+    },
+    {
+      "code": "espresso_lungo",
+      "method": "espresso",
+      "label": {
+        "en": "Lungo 1:3",
+        "fr": "Lungo 1:3"
+      },
+      "doseG": 18,
+      "ratio": 3,
+      "targetTimeS": [
+        30,
+        40
+      ]
+    }
+  ]
+}
