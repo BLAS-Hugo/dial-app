@@ -30,12 +30,21 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
+  // The device database outlives each test: snapshot it first and put it
+  // back after, pass or fail, so one test's rows never reach the next.
+  late String snapshot;
   setUp(() async {
     await bootstrap();
+    snapshot = await getIt<BackupService>().exportJson();
     // The device language is unknown on CI: pin English for stable finders.
     getIt<SettingsStore>().locale.value = const Locale('en');
   });
-  tearDown(() => getIt.reset());
+  tearDown(() async {
+    final backups = getIt<BackupService>();
+    await backups.wipe();
+    await backups.restoreJson(snapshot);
+    await getIt.reset();
+  });
 
   testWidgets('boots with the on-device database', (tester) async {
     await tester.pumpWidget(const DialApp());
@@ -591,7 +600,7 @@ void main() {
     await tester.drag(find.byType(CupCard).first, Offset(width, 0));
     await waitFor(tester, find.byKey(const ValueKey('log-next')));
     await logIt();
-    await waitFor(tester, find.byType(CupCard).at(1));
+    await waitForCount(tester, find.byType(CupCard), 2);
     expect(find.byType(CupCard), findsNWidgets(2));
     expect(await stock.remainingG(bag.id), 220);
 
@@ -599,7 +608,7 @@ void main() {
     await tester.drag(find.byType(CupCard).first, Offset(-width, 0));
     await tester.pumpAndSettle();
     await tapKey('confirm-delete');
-    await waitFor(tester, find.byType(CupCard).at(1), gone: true);
+    await waitForCount(tester, find.byType(CupCard), 1);
     expect(find.byType(CupCard), findsOneWidget);
     expect(await stock.remainingG(bag.id), 235);
 
@@ -620,18 +629,9 @@ void main() {
 
   testWidgets('back up, wipe, restore: the journal comes back', (tester) async {
     final backups = getIt<BackupService>();
-    // Keep whatever the device already holds, and put it back at the end.
-    final before = await backups.exportJson();
     final files = _FakeFiles();
     getIt.unregister<FileGateway>();
     getIt.registerSingleton<FileGateway>(files);
-    // Runs even when the test fails, so later tests see the device as
-    // it was.
-    addTearDown(() async {
-      await backups.wipe();
-      await backups.restoreJson(before);
-    });
-
     await backups.wipe();
     final catalog = getIt<SeedCatalog>();
     await getIt<GearRepository>().insert(
@@ -671,6 +671,10 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
+      // A "Cup logged" snackbar can still cover the last tiles.
+      tester
+          .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
+          .clearSnackBars();
       await tester.pumpAndSettle();
       await tester.tap(f);
       await tester.pumpAndSettle();
@@ -756,6 +760,16 @@ Future<void> waitFor(WidgetTester t, Finder f, {bool gone = false}) async {
     if (DateTime.now().isAfter(end)) {
       fail('Timed out waiting for $f${gone ? ' to go away' : ''}');
     }
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await t.pump();
+  }
+  await t.pumpAndSettle();
+}
+
+Future<void> waitForCount(WidgetTester t, Finder f, int n) async {
+  final end = DateTime.now().add(const Duration(seconds: 20));
+  while (f.evaluate().length != n) {
+    if (DateTime.now().isAfter(end)) fail('Timed out waiting for $n of $f');
     await Future<void>.delayed(const Duration(milliseconds: 100));
     await t.pump();
   }
