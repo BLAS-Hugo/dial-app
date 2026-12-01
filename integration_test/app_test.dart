@@ -23,6 +23,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support.dart';
+
 /// End-to-end flows on a real device or emulator, with the real on-device
 /// drift database (native sqlite) and real platform plugins.
 ///
@@ -30,21 +32,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  // The device database outlives each test: snapshot it first and put it
-  // back after, pass or fail, so one test's rows never reach the next.
-  late String snapshot;
-  setUp(() async {
-    await bootstrap();
-    snapshot = await getIt<BackupService>().exportJson();
-    // The device language is unknown on CI: pin English for stable finders.
-    getIt<SettingsStore>().locale.value = const Locale('en');
-  });
-  tearDown(() async {
-    final backups = getIt<BackupService>();
-    await backups.wipe();
-    await backups.restoreJson(snapshot);
-    await getIt.reset();
-  });
+  useDeviceDatabaseSnapshot();
 
   testWidgets('boots with the on-device database', (tester) async {
     await tester.pumpWidget(const DialApp());
@@ -750,38 +738,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('What are you brewing?'), findsOneWidget);
   });
-}
-
-/// On a device the database is real I/O that `pumpAndSettle` does not wait
-/// for: pump until [f] shows up (or, with [gone], goes away).
-Future<void> waitFor(WidgetTester t, Finder f, {bool gone = false}) async {
-  final end = DateTime.now().add(const Duration(seconds: 20));
-  while (f.evaluate().isEmpty != gone) {
-    if (DateTime.now().isAfter(end)) {
-      fail('Timed out waiting for $f${gone ? ' to go away' : ''}');
-    }
-    await Future<void>.delayed(const Duration(milliseconds: 100));
-    await t.pump();
-  }
-  await t.pumpAndSettle();
-}
-
-Future<void> waitForCount(WidgetTester t, Finder f, int n) async {
-  final end = DateTime.now().add(const Duration(seconds: 20));
-  while (f.evaluate().length != n) {
-    if (DateTime.now().isAfter(end)) fail('Timed out waiting for $n of $f');
-    await Future<void>.delayed(const Duration(milliseconds: 100));
-    await t.pump();
-  }
-  await t.pumpAndSettle();
-}
-
-Future<void> eventually(Future<bool> Function() check) async {
-  final end = DateTime.now().add(const Duration(seconds: 20));
-  while (!await check()) {
-    if (DateTime.now().isAfter(end)) fail('Timed out');
-    await Future<void>.delayed(const Duration(milliseconds: 100));
-  }
 }
 
 class _FakeFiles implements FileGateway {

@@ -4,6 +4,7 @@ import '../../core/db/app_database.dart';
 import '../gear/gear_capabilities.dart';
 import '../methods/method_form.dart';
 import '../methods/variable_def.dart';
+import '../recipes/pour_guide.dart';
 import 'cup_values.dart';
 
 /// Starting values of the brew step and where they came from.
@@ -26,8 +27,10 @@ double _snap(double value, double? step) {
 
 /// Builds the brew step's starting values:
 ///
-/// 1. the last cup of this bag with this method, as is;
-/// 2. otherwise method defaults shaped by [recipe] (ratio, time,
+/// 1. with a [guide] ("Brew with this recipe"), the pour guide's dose,
+///    water, time, bloom and phases for [recipe];
+/// 2. otherwise the last cup of this bag with this method, as is;
+/// 3. otherwise method defaults shaped by [recipe] (ratio, time,
 ///    agitation, Switch phases), the grinder and `rememberLast` values of
 ///    the last cup with this method, the last paper and water, and the
 ///    grinder's seeded setting for the method family.
@@ -37,17 +40,21 @@ Prefill prefill({
   Cup? lastSameBag,
   Cup? lastSameMethod,
   Recipe? recipe,
+  PourGuide? guide,
   String? lastPaperId,
   String? lastWaterId,
 }) {
+  assert(guide == null || recipe != null, 'a guide needs its recipe');
   final vars = form.variables;
   final values = form.defaults();
-  if (lastSameBag != null) {
+  if (lastSameBag != null && guide == null) {
     values.addAll(valuesFromCup(lastSameBag, vars));
     return Prefill(values, StartKind.last, startRefId: lastSameBag.id);
   }
 
-  if (recipe != null) {
+  if (recipe != null && guide != null) {
+    _applyGuide(values, vars, recipe, guide);
+  } else if (recipe != null) {
     final dose = byRole(vars, 'dose');
     if (dose != null && recipe.doseG != null) values[dose.key] = recipe.doseG;
     final doseG = (values[dose?.key] as num?)?.toDouble();
@@ -116,6 +123,36 @@ Prefill prefill({
     recipe == null ? StartKind.blank : StartKind.recipe,
     startRefId: recipe?.id,
   );
+}
+
+/// Writes a resolved pour guide into the form values.
+void _applyGuide(
+  Map<String, Object?> values,
+  List<VariableDef> vars,
+  Recipe recipe,
+  PourGuide guide,
+) {
+  final dose = byRole(vars, 'dose');
+  if (dose != null) values[dose.key] = _snap(guide.doseG, dose.step);
+  final out = byRole(vars, 'water') ?? byRole(vars, 'yield');
+  if (out != null) values[out.key] = guide.waterG;
+  final time = byRole(vars, 'time');
+  if (time != null && guide.targetTimeS != null) {
+    values[time.key] = guide.targetTimeS;
+  }
+  final agitation = byRole(vars, 'agitation');
+  if (agitation != null && recipe.agitation != null) {
+    values[agitation.key] = recipe.agitation;
+  }
+  final keys = {for (final v in vars) v.key};
+  if (keys.contains('bloom_water_g')) values['bloom_water_g'] = guide.bloomG;
+  if (keys.contains('bloom_time_s')) values['bloom_time_s'] = guide.bloomTimeS;
+  if (keys.contains('pour_count') && guide.pours.isNotEmpty) {
+    values['pour_count'] = guide.pourCountAfterBloom;
+  }
+  for (final v in vars.where((v) => v.type == VarType.phaseList)) {
+    values[v.key] = guide.valvePhases();
+  }
 }
 
 /// Espresso prefers a machine with a built-in grinder, filter a grinder.

@@ -11,6 +11,7 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/dial_tokens.dart';
 import 'add_gear_sheet.dart';
 import 'gear_form_screen.dart';
+import '../recipes/recipes_screen.dart';
 import '../settings/data_actions.dart';
 
 /// Your gear, grouped by type, then app settings.
@@ -33,6 +34,16 @@ class GearScreen extends StatelessWidget {
           onPressed: () => showAddGear(context),
           icon: const Icon(Icons.add),
           label: Text(l10n.addGear),
+        ),
+        const SizedBox(height: DialSpace.xl),
+        ListTile(
+          key: const ValueKey('open-recipes'),
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.water_drop_outlined),
+          title: Text(l10n.recipesTitle),
+          subtitle: Text(l10n.recipesHint),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openRecipes(context),
         ),
         const SizedBox(height: DialSpace.xxl),
         Text(l10n.settingsTitle, style: text.headlineSmall),

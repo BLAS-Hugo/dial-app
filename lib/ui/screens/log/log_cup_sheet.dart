@@ -11,6 +11,7 @@ import '../../../domain/bags/bag_stock.dart';
 import '../../../domain/catalog/catalog_item.dart';
 import '../../../domain/catalog/localized_text.dart';
 import '../../../domain/catalog/seed_catalog.dart';
+import '../../../domain/recipes/pour_guide.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
@@ -30,15 +31,17 @@ import 'log_cup_controller.dart';
 /// Opens the log flow as a full-height sheet. Returns the saved cup.
 ///
 /// With [from], starts at the brew step from that cup: [edit] saves over
-/// it, otherwise it logs the same recipe again.
+/// it, otherwise it logs the same recipe again. With [brew], starts at the
+/// brew step from a pour guide.
 Future<Cup?> showLogCup(
   BuildContext context, {
   Cup? from,
   bool edit = false,
+  ({Recipe recipe, PourGuide guide})? brew,
   DateTime Function()? clock,
 }) => showDialSheet<Cup>(
   context,
-  builder: (_) => LogCupSheet(from: from, edit: edit, clock: clock),
+  builder: (_) => LogCupSheet(from: from, edit: edit, brew: brew, clock: clock),
 );
 
 /// Label of a method: the seed label for built-ins, the custom name else.
@@ -58,11 +61,20 @@ IconData methodIcon(MethodDefinition m) => switch (m.kind) {
 };
 
 class LogCupSheet extends StatefulWidget {
-  const LogCupSheet({super.key, this.from, this.edit = false, this.clock});
+  const LogCupSheet({
+    super.key,
+    this.from,
+    this.edit = false,
+    this.brew,
+    this.clock,
+  });
 
   /// Cup to edit or duplicate.
   final Cup? from;
   final bool edit;
+
+  /// Recipe and guide to brew with.
+  final ({Recipe recipe, PourGuide guide})? brew;
 
   /// Clock for tests.
   final DateTime Function()? clock;
@@ -78,7 +90,12 @@ class _LogCupSheetState extends State<LogCupSheet> {
   void initState() {
     super.initState();
     final from = widget.from;
-    unawaited(from == null ? c.load() : c.startFrom(from, edit: widget.edit));
+    final brew = widget.brew;
+    unawaited(switch ((from, brew)) {
+      (final Cup cup, _) => c.startFrom(cup, edit: widget.edit),
+      (null, (:final recipe, :final guide)?) => c.startFromGuide(recipe, guide),
+      _ => c.load(),
+    });
   }
 
   @override

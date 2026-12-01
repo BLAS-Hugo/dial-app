@@ -750,4 +750,74 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get confidenceConsistent => 'Tendance nette';
+
+  @override
+  String get recipesTitle => 'Recettes';
+
+  @override
+  String get recipesHint => 'Guides de versement pour chaque méthode';
+
+  @override
+  String get recipesEmpty => 'Pas encore de recette pour cette méthode.';
+
+  @override
+  String get guideRatio => 'Ratio';
+
+  @override
+  String get guideTotal => 'Eau totale';
+
+  @override
+  String get guideDose => 'Dose';
+
+  @override
+  String guideDoseIs(String dose) {
+    return '$dose g de café';
+  }
+
+  @override
+  String guideYieldIs(String grams) {
+    return '$grams g en tasse';
+  }
+
+  @override
+  String guideShotTime(String min, String max) {
+    return 'Extraction de $min à $max';
+  }
+
+  @override
+  String get brewWithRecipe => 'Préparer avec cette recette';
+
+  @override
+  String pourTo(String grams) {
+    return 'jusqu\'à $grams g';
+  }
+
+  @override
+  String get valveOpen => 'Valve ouverte';
+
+  @override
+  String get valveClosed => 'Valve fermée';
+
+  @override
+  String get actionOpenValve => 'Ouvrir la valve';
+
+  @override
+  String get actionCloseValve => 'Fermer la valve';
+
+  @override
+  String get actionSwirl => 'Faire tourner';
+
+  @override
+  String get actionStir => 'Remuer';
+
+  @override
+  String pourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versements',
+      one: '1 versement',
+    );
+    return '$_temp0';
+  }
 }

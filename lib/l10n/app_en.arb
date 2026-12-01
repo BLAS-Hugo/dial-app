@@ -472,5 +472,61 @@
         "type": "int"
       }
     }
+  },
+  "recipesTitle": "Recipes",
+  "recipesHint": "Pour guides for every method",
+  "recipesEmpty": "No recipe for this method yet.",
+  "guideRatio": "Ratio",
+  "guideTotal": "Total water",
+  "guideDose": "Dose",
+  "guideDoseIs": "{dose} g of coffee",
+  "guideYieldIs": "{grams} g in the cup",
+  "guideShotTime": "Shot time {min} to {max}",
+  "brewWithRecipe": "Brew with this recipe",
+  "pourTo": "to {grams} g",
+  "valveOpen": "Valve open",
+  "valveClosed": "Valve closed",
+  "actionOpenValve": "Open the valve",
+  "actionCloseValve": "Close the valve",
+  "actionSwirl": "Swirl",
+  "actionStir": "Stir",
+  "pourCount": "{count, plural, =1{1 pour} other{{count} pours}}",
+  "@guideDoseIs": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "@guideYieldIs": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@guideShotTime": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "@pourTo": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@pourCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

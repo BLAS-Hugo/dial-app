@@ -733,4 +733,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confidenceConsistent => 'Consistent pattern';
+
+  @override
+  String get recipesTitle => 'Recipes';
+
+  @override
+  String get recipesHint => 'Pour guides for every method';
+
+  @override
+  String get recipesEmpty => 'No recipe for this method yet.';
+
+  @override
+  String get guideRatio => 'Ratio';
+
+  @override
+  String get guideTotal => 'Total water';
+
+  @override
+  String get guideDose => 'Dose';
+
+  @override
+  String guideDoseIs(String dose) {
+    return '$dose g of coffee';
+  }
+
+  @override
+  String guideYieldIs(String grams) {
+    return '$grams g in the cup';
+  }
+
+  @override
+  String guideShotTime(String min, String max) {
+    return 'Shot time $min to $max';
+  }
+
+  @override
+  String get brewWithRecipe => 'Brew with this recipe';
+
+  @override
+  String pourTo(String grams) {
+    return 'to $grams g';
+  }
+
+  @override
+  String get valveOpen => 'Valve open';
+
+  @override
+  String get valveClosed => 'Valve closed';
+
+  @override
+  String get actionOpenValve => 'Open the valve';
+
+  @override
+  String get actionCloseValve => 'Close the valve';
+
+  @override
+  String get actionSwirl => 'Swirl';
+
+  @override
+  String get actionStir => 'Stir';
+
+  @override
+  String pourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pours',
+      one: '1 pour',
+    );
+    return '$_temp0';
+  }
 }
