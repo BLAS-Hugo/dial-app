@@ -1,6 +1,10 @@
 import 'dart:convert';
 
 import 'package:dial/app.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+import 'package:dial/data/repositories/bags_repository.dart';
+import 'package:dial/core/links.dart';
 import 'package:dial/core/db/app_database.dart';
 import 'package:dial/core/di.dart';
 import 'package:dial/data/repositories/cups_repository.dart';
@@ -177,5 +181,37 @@ void main() {
       (c) => c.valuesJson?.contains('my_rinsed_paper') ?? false,
     );
     expect(jsonDecode(cup.valuesJson!), containsPair('my_rinsed_paper', true));
+  });
+
+  testWidgets('the app icon quick action opens the sheet on its bag', (
+    tester,
+  ) async {
+    await getIt<BackupService>().wipe();
+    await getIt<SeedImporter>().run(getIt<SeedCatalog>());
+    final seed = await seedPriorBeans();
+    final kenya = (await getIt<BagsRepository>().byBean(seed.kenya.id)).first;
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await waitFor(tester, find.byTooltip('Log a cup'));
+
+    // What the quick_actions plugin sends when the OS launches the app
+    // from the action: the same message, sent from the native side.
+    final platform = defaultTargetPlatform == TargetPlatform.iOS
+        ? 'ios.IOSQuickActionsFlutterApi'
+        : 'android.AndroidQuickActionsFlutterApi';
+    await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      'dev.flutter.pigeon.quick_actions_$platform.launchAction',
+      const StandardMessageCodec().encodeMessage(<Object?>[
+        LogLink(kenya.id).shortcut,
+      ]),
+      (_) {},
+    );
+    await tester.pumpAndSettle();
+    await waitFor(tester, find.text('Step 2 of 3'));
+    // On the Belleville Kenya bag and its V60, from its last cup: 16 g to
+    // 256 g (the newest bag would start from 15.4 g, see above).
+    expect(find.text('V60'), findsWidgets);
+    expect(find.text('16.0'), findsOneWidget);
+    expect(find.text('256'), findsOneWidget);
   });
 }

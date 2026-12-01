@@ -41,6 +41,7 @@ Future<Cup?> showLogCup(
   ({Recipe recipe, PourGuide guide})? brew,
   StartKind startAs = StartKind.last,
   LastDoseStart? lastDose,
+  String? bagId,
   DateTime Function()? clock,
 }) => showDialSheet<Cup>(
   context,
@@ -50,6 +51,7 @@ Future<Cup?> showLogCup(
     brew: brew,
     startAs: startAs,
     lastDose: lastDose,
+    bagId: bagId,
     clock: clock,
   ),
 );
@@ -86,6 +88,7 @@ class LogCupSheet extends StatefulWidget {
     this.brew,
     this.startAs = StartKind.last,
     this.lastDose,
+    this.bagId,
     this.clock,
   });
 
@@ -101,6 +104,9 @@ class LogCupSheet extends StatefulWidget {
 
   /// A last-dose split to brew.
   final LastDoseStart? lastDose;
+
+  /// Opens on this bag and its last method (links, quick actions).
+  final String? bagId;
 
   /// Clock for tests.
   final DateTime Function()? clock;
@@ -132,7 +138,10 @@ class _LogCupSheetState extends State<LogCupSheet> {
             doseG: doseG,
             outG: outG,
           ),
-        null => c.load(),
+        null => switch (widget.bagId) {
+          final String id => c.startForBag(id),
+          null => c.load(),
+        },
       },
     });
   }

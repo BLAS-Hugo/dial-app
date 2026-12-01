@@ -260,6 +260,25 @@ class LogCupController {
     loading.value = false;
   }
 
+  /// Opens the sheet on [bagId] (from a link or a quick action) and, when
+  /// the bag has cups, straight on its last method: logging the usual cup
+  /// is one tap away. An unknown or finished bag opens the sheet as usual.
+  Future<void> startForBag(String bagId) async {
+    await load(done: false);
+    if (bags.value.any((b) => b.bag.id == bagId)) {
+      this.bagId.value = bagId;
+      final last = [
+        for (final c in await getIt<CupsRepository>().byBag(bagId))
+          if (c.kind == CupKind.home && c.methodId != null) c,
+      ].firstOrNull;
+      final m = last == null
+          ? null
+          : methods.value.where((m) => m.id == last.methodId).firstOrNull;
+      if (m != null) await pickMethod(m);
+    }
+    loading.value = false;
+  }
+
   /// Opens the brew step on [bagId] and [methodId] with a last-dose split:
   /// the start's values with [doseG] and [outG] in place.
   Future<void> startLastDose({

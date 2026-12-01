@@ -1909,6 +1909,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Built-in fields only} =1{1 field of yours} other{{count} fields of yours}}'**
   String yourFieldCount(int count);
+
+  /// App icon quick action: log a cup of this bag.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {bean}'**
+  String quickLogBag(String bean);
 }
 
 class _AppLocalizationsDelegate

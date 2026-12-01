@@ -791,5 +791,14 @@
         "type": "int"
       }
     }
+  },
+  "quickLogBag": "Log {bean}",
+  "@quickLogBag": {
+    "description": "App icon quick action: log a cup of this bag.",
+    "placeholders": {
+      "bean": {
+        "type": "String"
+      }
+    }
   }
 }
