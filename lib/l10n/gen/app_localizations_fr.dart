@@ -160,4 +160,88 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get emptyValue => 'Non renseigné';
+
+  @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get addGear => 'Ajouter du matériel';
+
+  @override
+  String get editGear => 'Modifier le matériel';
+
+  @override
+  String get noGearTitle => 'Pas encore de matériel';
+
+  @override
+  String get noGearBody =>
+      'Ajoutez votre moulin, vos méthodes et votre bouilloire. Les modèles remplissent les détails.';
+
+  @override
+  String get presets => 'Modèles';
+
+  @override
+  String get blankGear => 'Partir de zéro';
+
+  @override
+  String get gearName => 'Nom';
+
+  @override
+  String get gearType => 'Type';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get delete => 'Supprimer';
+
+  @override
+  String get temperatureControl => 'Réglage de la température';
+
+  @override
+  String get grinderAdjustment => 'Réglage';
+
+  @override
+  String get clicksPerRotation => 'Clics par tour';
+
+  @override
+  String grindPreview(int clicks, String notation) {
+    return '$clicks clics s\'affichent $notation';
+  }
+
+  @override
+  String builtInGrinder(int min, int max) {
+    return 'Moulin intégré, réglages de $min à $max';
+  }
+
+  @override
+  String get frother => 'Mousseur à lait';
+
+  @override
+  String get preinfusionControl => 'Préinfusion réglable';
+
+  @override
+  String get pressureControl => 'Pression réglable';
+
+  @override
+  String get autoTimer => 'Minuteur automatique';
+
+  @override
+  String get nameRequired => 'Donnez-lui un nom';
+
+  @override
+  String get clicksRequired => 'Combien de clics pour un tour complet ?';
+
+  @override
+  String gearRemoved(String name) {
+    return '$name supprimé';
+  }
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String clicksPerRotationValue(int count) {
+    return '$count clics par tour';
+  }
 }

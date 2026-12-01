@@ -355,6 +355,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not set'**
   String get emptyValue;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @addGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Add gear'**
+  String get addGear;
+
+  /// No description provided for @editGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit gear'**
+  String get editGear;
+
+  /// No description provided for @noGearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No gear yet'**
+  String get noGearTitle;
+
+  /// No description provided for @noGearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your grinder, brewers and kettle. Presets fill in the details.'**
+  String get noGearBody;
+
+  /// No description provided for @presets.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets'**
+  String get presets;
+
+  /// No description provided for @blankGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from scratch'**
+  String get blankGear;
+
+  /// No description provided for @gearName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get gearName;
+
+  /// No description provided for @gearType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get gearType;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @temperatureControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature control'**
+  String get temperatureControl;
+
+  /// No description provided for @grinderAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment'**
+  String get grinderAdjustment;
+
+  /// No description provided for @clicksPerRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Clicks per rotation'**
+  String get clicksPerRotation;
+
+  /// No description provided for @grindPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{clicks} clicks reads as {notation}'**
+  String grindPreview(int clicks, String notation);
+
+  /// No description provided for @builtInGrinder.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in grinder, settings {min} to {max}'**
+  String builtInGrinder(int min, int max);
+
+  /// No description provided for @frother.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk frother'**
+  String get frother;
+
+  /// No description provided for @preinfusionControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustable preinfusion'**
+  String get preinfusionControl;
+
+  /// No description provided for @pressureControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustable pressure'**
+  String get pressureControl;
+
+  /// No description provided for @autoTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-timer'**
+  String get autoTimer;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name'**
+  String get nameRequired;
+
+  /// No description provided for @clicksRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'How many clicks make one full turn?'**
+  String get clicksRequired;
+
+  /// No description provided for @gearRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String gearRemoved(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @clicksPerRotationValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} clicks per rotation'**
+  String clicksPerRotationValue(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -4,7 +4,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../theme/adaptive.dart';
 import '../../theme/dial_tokens.dart';
 import '../screens/beans_screen.dart';
-import '../screens/gear_screen.dart';
+import '../screens/gear/gear_screen.dart';
 import '../screens/insights_screen.dart';
 import '../screens/journal_screen.dart';
 import 'dial_bottom_bar.dart';

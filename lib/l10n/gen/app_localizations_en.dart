@@ -154,4 +154,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyValue => 'Not set';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get addGear => 'Add gear';
+
+  @override
+  String get editGear => 'Edit gear';
+
+  @override
+  String get noGearTitle => 'No gear yet';
+
+  @override
+  String get noGearBody =>
+      'Add your grinder, brewers and kettle. Presets fill in the details.';
+
+  @override
+  String get presets => 'Presets';
+
+  @override
+  String get blankGear => 'Start from scratch';
+
+  @override
+  String get gearName => 'Name';
+
+  @override
+  String get gearType => 'Type';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get temperatureControl => 'Temperature control';
+
+  @override
+  String get grinderAdjustment => 'Adjustment';
+
+  @override
+  String get clicksPerRotation => 'Clicks per rotation';
+
+  @override
+  String grindPreview(int clicks, String notation) {
+    return '$clicks clicks reads as $notation';
+  }
+
+  @override
+  String builtInGrinder(int min, int max) {
+    return 'Built-in grinder, settings $min to $max';
+  }
+
+  @override
+  String get frother => 'Milk frother';
+
+  @override
+  String get preinfusionControl => 'Adjustable preinfusion';
+
+  @override
+  String get pressureControl => 'Adjustable pressure';
+
+  @override
+  String get autoTimer => 'Auto-timer';
+
+  @override
+  String get nameRequired => 'Give it a name';
+
+  @override
+  String get clicksRequired => 'How many clicks make one full turn?';
+
+  @override
+  String gearRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String clicksPerRotationValue(int count) {
+    return '$count clicks per rotation';
+  }
 }

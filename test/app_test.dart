@@ -5,24 +5,25 @@ import 'package:dial/core/settings/settings_store.dart';
 import 'package:dial/data/repositories/bags_repository.dart';
 import 'package:dial/data/repositories/roasters_repository.dart';
 import 'package:dial/data/repositories/settings_repository.dart';
-import 'package:drift/drift.dart' show driftRuntimeOptions;
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers.dart';
+
 void main() {
-  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-  setUp(() => setupLocator(database: AppDatabase(NativeDatabase.memory())));
+  setUp(setupTestLocator);
   tearDown(() => getIt.reset());
 
-  testWidgets('boots on the journal empty state', (tester) async {
+  testDialWidgets('boots on the journal empty state', (tester) async {
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();
     expect(find.text('Your first cup starts with a bag'), findsOneWidget);
     expect(find.text('Journal'), findsOneWidget);
   });
 
-  testWidgets('boots on schema v2 with every repository wired', (tester) async {
+  testDialWidgets('boots on schema v2 with every repository wired', (
+    tester,
+  ) async {
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();
     final version = await tester.runAsync(
@@ -41,7 +42,7 @@ void main() {
     expect(find.text('Your first cup starts with a bag'), findsOneWidget);
   });
 
-  testWidgets('theme and language switches apply app-wide', (tester) async {
+  testDialWidgets('theme and language switches apply app-wide', (tester) async {
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();
 
@@ -58,7 +59,7 @@ void main() {
     expect(find.text('Matériel'), findsWidgets);
   });
 
-  testWidgets('log button opens the sheet', (tester) async {
+  testDialWidgets('log button opens the sheet', (tester) async {
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Log a cup'));

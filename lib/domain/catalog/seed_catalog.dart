@@ -232,6 +232,8 @@ class SeedCatalog {
     required this.quickFlags,
     required this.gearTypes,
     required this.gearPresets,
+    required this.tempControls,
+    required this.grinderAdjustments,
     required this.drinkTypes,
     required this.milkTypes,
     required this.frotherSettings,
@@ -254,6 +256,8 @@ class SeedCatalog {
       attributes,
       quickFlags,
       gearTypes,
+      tempControls,
+      grinderAdjustments,
       drinkTypes,
       milkTypes,
       frotherSettings,
@@ -355,6 +359,20 @@ class SeedCatalog {
         'gear',
         (_) => [for (final j in items(gear['presets'])) GearPreset.fromJson(j)],
       ),
+      tempControls: parse(
+        'gear',
+        (_) => plain(
+          ((gear['capabilities'] as Map<String, dynamic>)['tempControl']
+              as Map<String, dynamic>)['values'],
+        ),
+      ),
+      grinderAdjustments: parse(
+        'gear',
+        (_) => plain(
+          ((gear['capabilities'] as Map<String, dynamic>)['grinderAdjustment']
+              as Map<String, dynamic>)['values'],
+        ),
+      ),
       drinkTypes: parse(
         'drinks',
         (_) => [
@@ -442,6 +460,12 @@ class SeedCatalog {
   final List<QuickFlagDef> quickFlags;
   final List<CatalogItem> gearTypes;
   final List<GearPreset> gearPresets;
+
+  /// `none`, `levels`, `precise`, with labels.
+  final List<CatalogItem> tempControls;
+
+  /// `stepped`, `stepless`, `numbered`, with labels.
+  final List<CatalogItem> grinderAdjustments;
   final List<DrinkType> drinkTypes;
   final List<CatalogItem> milkTypes;
   final List<CatalogItem> frotherSettings;
@@ -454,6 +478,14 @@ class SeedCatalog {
   /// within a list; across lists the first one loaded wins, so prefer the
   /// typed lists when a code could be ambiguous.
   LocalizedText? labelOf(String code) => _labels[code];
+
+  /// Label of [code] within one list, avoiding cross-list collisions.
+  static LocalizedText? labelIn(List<CatalogItem> items, String code) {
+    for (final i in items) {
+      if (i.code == code) return i.label;
+    }
+    return null;
+  }
 
   /// Roast step whose Agtron range contains [agtron].
   RoastStep? roastStepForAgtron(int agtron) {

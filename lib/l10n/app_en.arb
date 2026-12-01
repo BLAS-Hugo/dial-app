@@ -97,5 +97,64 @@
   },
   "ratingInputHint": "Drag or tap the beans",
   "pickDate": "Pick a date",
-  "emptyValue": "Not set"
+  "emptyValue": "Not set",
+  "settingsTitle": "Settings",
+  "addGear": "Add gear",
+  "editGear": "Edit gear",
+  "noGearTitle": "No gear yet",
+  "noGearBody": "Add your grinder, brewers and kettle. Presets fill in the details.",
+  "presets": "Presets",
+  "blankGear": "Start from scratch",
+  "gearName": "Name",
+  "gearType": "Type",
+  "save": "Save",
+  "delete": "Delete",
+  "temperatureControl": "Temperature control",
+  "grinderAdjustment": "Adjustment",
+  "clicksPerRotation": "Clicks per rotation",
+  "grindPreview": "{clicks} clicks reads as {notation}",
+  "@grindPreview": {
+    "placeholders": {
+      "clicks": {
+        "type": "int"
+      },
+      "notation": {
+        "type": "String"
+      }
+    }
+  },
+  "builtInGrinder": "Built-in grinder, settings {min} to {max}",
+  "@builtInGrinder": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "frother": "Milk frother",
+  "preinfusionControl": "Adjustable preinfusion",
+  "pressureControl": "Adjustable pressure",
+  "autoTimer": "Auto-timer",
+  "nameRequired": "Give it a name",
+  "clicksRequired": "How many clicks make one full turn?",
+  "gearRemoved": "{name} removed",
+  "@gearRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "clicksPerRotationValue": "{count} clicks per rotation",
+  "@clicksPerRotationValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
