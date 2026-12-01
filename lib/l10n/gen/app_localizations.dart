@@ -265,6 +265,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Score all 8 attributes after each cup'**
   String get guidedTastingHint;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @less.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get less;
+
+  /// No description provided for @moreCount.
+  ///
+  /// In en, this message translates to:
+  /// **'More ({count} set)'**
+  String moreCount(int count);
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String stepOf(int current, int total);
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @notRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rated'**
+  String get notRated;
+
+  /// No description provided for @typeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a value'**
+  String get typeValue;
+
+  /// No description provided for @useSteppers.
+  ///
+  /// In en, this message translates to:
+  /// **'Use steppers'**
+  String get useSteppers;
+
+  /// No description provided for @decrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease by {step}'**
+  String decrease(String step);
+
+  /// No description provided for @increase.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase by {step}'**
+  String increase(String step);
+
+  /// No description provided for @outOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {min} and {max}'**
+  String outOfRange(String min, String max);
+
+  /// No description provided for @ratingInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag or tap the beans'**
+  String get ratingInputHint;
+
+  /// No description provided for @pickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get pickDate;
+
+  /// No description provided for @emptyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get emptyValue;
 }
 
 class _AppLocalizationsDelegate

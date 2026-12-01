@@ -99,4 +99,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guidedTastingHint => 'Noter les 8 attributs après chaque tasse';
+
+  @override
+  String get more => 'Plus';
+
+  @override
+  String get less => 'Moins';
+
+  @override
+  String moreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Plus ($count renseignés)',
+      one: 'Plus (1 renseigné)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Étape $current sur $total';
+  }
+
+  @override
+  String get done => 'OK';
+
+  @override
+  String get clear => 'Effacer';
+
+  @override
+  String get notRated => 'Non noté';
+
+  @override
+  String get typeValue => 'Saisir une valeur';
+
+  @override
+  String get useSteppers => 'Utiliser les boutons';
+
+  @override
+  String decrease(String step) {
+    return 'Diminuer de $step';
+  }
+
+  @override
+  String increase(String step) {
+    return 'Augmenter de $step';
+  }
+
+  @override
+  String outOfRange(String min, String max) {
+    return 'Entre $min et $max';
+  }
+
+  @override
+  String get ratingInputHint => 'Faites glisser ou touchez les grains';
+
+  @override
+  String get pickDate => 'Choisir une date';
+
+  @override
+  String get emptyValue => 'Non renseigné';
 }

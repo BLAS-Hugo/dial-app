@@ -27,5 +27,20 @@
   "noMatches": "Aucun résultat pour « {query} »",
   "settingsTasting": "Dégustation",
   "guidedTasting": "Dégustation guidée",
-  "guidedTastingHint": "Noter les 8 attributs après chaque tasse"
+  "guidedTastingHint": "Noter les 8 attributs après chaque tasse",
+  "more": "Plus",
+  "less": "Moins",
+  "moreCount": "{count, plural, =1{Plus (1 renseigné)} other{Plus ({count} renseignés)}}",
+  "stepOf": "Étape {current} sur {total}",
+  "done": "OK",
+  "clear": "Effacer",
+  "notRated": "Non noté",
+  "typeValue": "Saisir une valeur",
+  "useSteppers": "Utiliser les boutons",
+  "decrease": "Diminuer de {step}",
+  "increase": "Augmenter de {step}",
+  "outOfRange": "Entre {min} et {max}",
+  "ratingInputHint": "Faites glisser ou touchez les grains",
+  "pickDate": "Choisir une date",
+  "emptyValue": "Non renseigné"
 }
