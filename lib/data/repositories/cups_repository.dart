@@ -109,6 +109,29 @@ class CupsRepository extends SyncableRepository<$CupsTable, Cup> {
             ..limit(1))
           .getSingleOrNull();
 
+  /// Live cups of [bagId] brewed with [methodId], oldest first, up to
+  /// [until] when given.
+  Future<List<Cup>> forBagAndMethod({
+    required String bagId,
+    required String methodId,
+    DateTime? until,
+  }) =>
+      (db.select(db.cups)
+            ..where(
+              (t) =>
+                  t.bagId.equals(bagId) &
+                  t.methodId.equals(methodId) &
+                  t.deletedAt.isNull() &
+                  (until == null
+                      ? const Constant(true)
+                      : t.brewedAt.isSmallerOrEqualValue(until)),
+            )
+            ..orderBy([
+              (t) => OrderingTerm.asc(t.brewedAt),
+              (t) => OrderingTerm.asc(t.createdAt),
+            ]))
+          .get();
+
   /// Most recent live cup brewed with [methodId], any bag.
   Future<Cup?> lastForMethod(String methodId) =>
       (db.select(db.cups)

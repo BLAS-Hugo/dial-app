@@ -23,6 +23,7 @@ import '../../components/inputs/step_header.dart';
 import '../../components/inputs/value_tile.dart';
 import '../../components/method_form/method_form_view.dart';
 import '../../components/tasting/compare_panel.dart';
+import '../../components/suggestion_card.dart';
 import '../../components/tasting/flavour_picker.dart';
 import 'log_cup_controller.dart';
 
@@ -90,7 +91,10 @@ class _LogCupSheetState extends State<LogCupSheet> {
     final cup = await c.save();
     if (cup == null || !mounted) return;
     unawaited(DialHaptics.confirm());
-    Navigator.of(context).pop(cup);
+    // With suggestions, the sheet stays open on them until Done.
+    if (c.step.value != LogCupController.savedStep) {
+      Navigator.of(context).pop(cup);
+    }
   }
 
   @override
@@ -102,7 +106,8 @@ class _LogCupSheetState extends State<LogCupSheet> {
           : switch (c.step.value) {
               1 => _WhatStep(c: c),
               2 => _BrewStep(c: c),
-              _ => _TasteStep(c: c, onSave: _save),
+              3 => _TasteStep(c: c, onSave: _save),
+              _ => _SavedStep(c: c),
             },
     ),
   );
@@ -426,6 +431,97 @@ class _TasteStep extends StatelessWidget {
 
   static CupFlag _flag(String code) =>
       CupFlag.values.firstWhere((f) => f.code == code);
+}
+
+/// After saving: the engine's options for the next cup. Tap one to make
+/// it the next start point, then Done.
+class _SavedStep extends StatelessWidget {
+  const _SavedStep({required this.c});
+
+  final LogCupController c;
+
+  @override
+  Widget build(BuildContext context) =>
+      SignalBuilder(builder: (context) => _build(context));
+
+  Widget _build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final theme = Theme.of(context);
+    final catalog = getIt<SeedCatalog>();
+    final form = c.form.value!;
+    final values = c.values.value;
+    final notation = form.grindNotation(values);
+    final agitation = form.variables.where((v) => v.role == 'agitation');
+    final tempLevel = form.variables
+        .where((v) => v.key == 'temp_level')
+        .firstOrNull;
+    String? label(Iterable<CatalogItem> items, String code) =>
+        items.where((i) => i.code == code).firstOrNull?.label.of(locale);
+    final format = OptionFormat(
+      grind: (v) => notation?.format(v) ?? '$v',
+      level: (code) => tempLevel == null
+          ? code
+          : label(form.optionsFor(tempLevel, values), code) ?? code,
+      agitation: (code) => agitation.isEmpty
+          ? code
+          : label(form.optionsFor(agitation.first, values), code) ?? code,
+      doseG: c.saved.value?.doseG,
+    );
+    final chosen = c.chosen.value;
+    return Column(
+      children: [
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(
+              DialSpace.l,
+              DialSpace.s,
+              DialSpace.l,
+              DialSpace.l,
+            ),
+            children: [
+              Text(l10n.cupLogged, style: theme.textTheme.headlineSmall),
+              const SizedBox(height: DialSpace.xs),
+              Text(
+                chosen == null ? l10n.suggestNext : l10n.suggestChosen,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: DialSpace.l),
+              for (final (i, o) in c.options.value.indexed) ...[
+                SuggestionCard(
+                  key: ValueKey('suggestion-$i'),
+                  title: optionTitle(l10n, o, format),
+                  reason: optionReason(l10n, o, catalog, locale),
+                  confidence: confidenceLabel(l10n, o.confidence),
+                  selected: chosen == i,
+                  onTap: () => unawaited(c.choose(i)),
+                ),
+                const SizedBox(height: DialSpace.m),
+              ],
+            ],
+          ),
+        ),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              DialSpace.l,
+              DialSpace.s,
+              DialSpace.l,
+              DialSpace.l,
+            ),
+            child: FilledButton(
+              key: const ValueKey('log-done'),
+              onPressed: () => Navigator.of(context).pop(c.saved.value),
+              child: Text(l10n.done),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// Where the café cup was had: free text with known venues suggested.

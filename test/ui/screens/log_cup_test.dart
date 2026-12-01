@@ -11,6 +11,7 @@ import 'package:dial/data/repositories/stock_repository.dart';
 import 'package:dial/data/seed/seed_importer.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
 import 'package:dial/domain/gear/gear_capabilities.dart';
+import 'package:dial/ui/components/suggestion_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -233,6 +234,45 @@ void main() {
     expect(cup.grade, 5);
     expect(CupFlag.decode(cup.flags), {CupFlag.sour});
     expect(cup.sweetness, isNull, reason: 'unset, not 3');
+  });
+
+  testDialWidgets('a sour cup ends on the suggestions; pick one, done', (
+    t,
+  ) async {
+    final [bag] = await seed(t);
+    await openApp(t);
+    await toTaste(t);
+    await tap(t, find.byKey(const ValueKey('flag-sour')));
+    await tap(t, find.byKey(const ValueKey('flag-light')));
+    await tap(t, find.byKey(const ValueKey('log-save')));
+
+    // Saved: the sheet stays open on 1 to 3 options.
+    expect(find.text('Try one change next time'), findsOneWidget);
+    expect(find.byType(SuggestionCard), findsNWidgets(2));
+    expect(find.text('Grind finer, to 1.36'), findsOneWidget);
+    expect(find.text('Last cup: Sour + Light'), findsNWidgets(2));
+    expect(find.text('Tentative'), findsNWidgets(2));
+
+    await tap(t, find.byKey(const ValueKey('suggestion-0')));
+    expect(find.text('Your next cup of this bag starts here'), findsOneWidget);
+    final rows = await db(t, () => getIt<SuggestionsRepository>().all());
+    expect(rows.single.bagId, bag.id);
+    expect(rows.single.payloadJson, contains('"to":96'));
+
+    await tap(t, find.byKey(const ValueKey('log-done')));
+    expect(find.byType(SuggestionCard), findsNothing);
+    expect(find.text('Cup logged'), findsOneWidget);
+  });
+
+  testDialWidgets('a cup with nothing to fix closes the sheet on save', (
+    t,
+  ) async {
+    await seed(t);
+    await openApp(t);
+    await toTaste(t);
+    await tap(t, find.byKey(const ValueKey('log-save')));
+    expect(find.byKey(const ValueKey('log-done')), findsNothing);
+    expect(find.text('Cup logged'), findsOneWidget);
   });
 
   testDialWidgets('guided tasting opens inline when the setting is on', (

@@ -1,3 +1,4 @@
+import 'package:coffee_engine/coffee_engine.dart';
 import 'package:signals/signals.dart';
 
 import '../../../core/db/app_database.dart';
@@ -9,6 +10,7 @@ import '../../../data/repositories/catalog_repositories.dart';
 import '../../../data/repositories/roasters_repository.dart';
 import '../../../data/repositories/cups_repository.dart';
 import '../../../data/services/cup_log_service.dart';
+import '../../../data/services/suggestion_service.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../domain/cups/cup_values.dart';
 import '../../../domain/cups/prefill.dart';
@@ -49,7 +51,14 @@ class LogCupController {
   final roasterNotes = signal<Set<String>>(const {});
   final recentFlavours = signal<List<String>>(const []);
 
+  /// After saving: the saved cup, the engine's options for the next one
+  /// and the option you picked (step 4, shown only when there are options).
+  final saved = signal<Cup?>(null);
+  final options = signal<List<EngineOption>>(const []);
+  final chosen = signal<int?>(null);
+
   static const totalSteps = 3;
+  static const savedStep = 4;
 
   late final isCafe = computed(() => method.value?.kind == MethodKind.cafe);
 
@@ -268,14 +277,35 @@ class LogCupController {
       final settings = getIt<SettingsStore>();
       if (cup.paperId != null) settings.lastPaperId.value = cup.paperId;
       if (cup.waterId != null) settings.lastWaterId.value = cup.waterId;
+      if (original == null) {
+        final next = await getIt<SuggestionService>().forCup(cup);
+        if (next.isNotEmpty) {
+          batch(() {
+            saved.value = cup;
+            options.value = next;
+            step.value = savedStep;
+          });
+        }
+      }
       return cup;
     } finally {
       saving.value = false;
     }
   }
 
+  /// Makes option [index] the start of the next cup of this bag.
+  Future<void> choose(int index) async {
+    final cup = saved.value;
+    if (cup == null || index >= options.value.length) return;
+    await getIt<SuggestionService>().choose(cup, options.value[index]);
+    chosen.value = index;
+  }
+
   void dispose() {
     for (final s in [
+      saved,
+      options,
+      chosen,
       loading,
       step,
       bags,

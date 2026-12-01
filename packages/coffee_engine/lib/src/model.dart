@@ -1,0 +1,283 @@
+/// Quick tasting flags, by the same codes as the app's `CupFlag`.
+enum TasteFlag {
+  sour('sour'),
+  bitter('bitter'),
+  light('light'),
+  heavy('heavy'),
+  astringent('astringent'),
+  flat('flat');
+
+  const TasteFlag(this.code);
+  final String code;
+
+  static TasteFlag? parse(String code) {
+    for (final f in values) {
+      if (f.code == code) return f;
+    }
+    return null;
+  }
+}
+
+/// Filter (V60, Switch) or espresso: the rule table has one column each.
+enum BrewFamily { filter, espresso }
+
+/// What an option changes.
+enum Variable {
+  /// Grind setting, in the grinder's own units (clicks or settings).
+  grind,
+
+  /// Water / dose for filter; the dose stays, the water moves.
+  ratio,
+
+  /// Dose in grams; the water stays.
+  dose,
+
+  /// Espresso beverage weight in grams.
+  yieldG,
+
+  /// Temperature: one level, or a few °C on a precise kettle.
+  temperature,
+
+  /// Less agitation: stir → swirl → none.
+  agitation,
+
+  /// Wait a few days before the next cup of this bag.
+  rest,
+
+  /// Brew the best cup's recipe again.
+  backToBest,
+
+  /// Nothing to change.
+  keep,
+}
+
+/// How the engine reads the tasting of a cup.
+enum Taste { sour, bitter, astringent, flat, balanced }
+
+enum Strength { light, heavy }
+
+/// What a cup says, as a rule key: `sour+light`, `bitter`, `balanced+heavy`.
+class Diagnosis {
+  const Diagnosis(this.taste, [this.strength]);
+
+  final Taste taste;
+  final Strength? strength;
+
+  String get ruleId =>
+      strength == null ? taste.name : '${taste.name}+${strength!.name}';
+
+  @override
+  bool operator ==(Object other) =>
+      other is Diagnosis && other.taste == taste && other.strength == strength;
+
+  @override
+  int get hashCode => Object.hash(taste, strength);
+
+  @override
+  String toString() => ruleId;
+}
+
+/// A brewed recipe, as the engine sees it. Null means not recorded.
+class Brew {
+  const Brew({
+    this.grindSetting,
+    this.doseG,
+    this.outG,
+    this.tempC,
+    this.tempLevel,
+    this.agitation,
+    this.timeS,
+  });
+
+  final int? grindSetting;
+  final double? doseG;
+
+  /// Water for filter, beverage yield for espresso.
+  final double? outG;
+  final double? tempC;
+
+  /// Level code (`low`, `medium`, `high`) on level-based machines.
+  final String? tempLevel;
+
+  /// `none`, `swirl`, `stir`, `swirl_and_stir`.
+  final String? agitation;
+  final int? timeS;
+
+  double? get ratio =>
+      doseG == null || outG == null || doseG == 0 ? null : outG! / doseG!;
+
+  Object? valueOf(Variable v) => switch (v) {
+    Variable.grind => grindSetting,
+    Variable.ratio => ratio,
+    Variable.dose => doseG,
+    Variable.yieldG => outG,
+    Variable.temperature => tempLevel ?? tempC,
+    Variable.agitation => agitation,
+    _ => null,
+  };
+}
+
+/// One logged cup of the bag and method being dialled in.
+class EngineCup {
+  const EngineCup({
+    required this.id,
+    required this.brewedAt,
+    this.brew = const Brew(),
+    this.grade,
+    this.flags = const {},
+    this.attributes = const {},
+    this.milk = false,
+    this.excluded = false,
+  });
+
+  final String id;
+  final DateTime brewedAt;
+  final Brew brew;
+
+  /// Overall grade, 0 to 5. Null when not rated.
+  final double? grade;
+  final Set<TasteFlag> flags;
+
+  /// Guided attributes by name (`acidity`, `bitterness`, `body`...), 1–5.
+  final Map<String, double> attributes;
+
+  /// A milk drink: extraction advice ignores it unless it carries a flag.
+  final bool milk;
+
+  /// Left out of suggestions by the user.
+  final bool excluded;
+}
+
+/// How temperature can be changed for this brew.
+enum TempControl { none, levels, precise }
+
+/// What the gear lets the engine change.
+class EngineGear {
+  const EngineGear({
+    this.grindStep,
+    this.grindMin,
+    this.grindMax,
+    this.finerIsLower = true,
+    this.tempControl = TempControl.none,
+    this.tempLevels = const [],
+  });
+
+  /// Settings per suggestion (K6: 4 clicks for filter, 2 for espresso;
+  /// Ninja: 1). Null when the grind can't be changed.
+  final int? grindStep;
+  final int? grindMin;
+  final int? grindMax;
+
+  /// True for click counters and numbered dials where 1 is the finest.
+  final bool finerIsLower;
+  final TempControl tempControl;
+
+  /// Level codes, coolest first.
+  final List<String> tempLevels;
+}
+
+/// Everything the engine needs for one bag on one method.
+class EngineInput {
+  const EngineInput({
+    required this.family,
+    required this.cups,
+    this.gear = const EngineGear(),
+    this.effectiveAgeDays,
+    this.includeMilk = false,
+    this.changedVariables = 0,
+  });
+
+  final BrewFamily family;
+
+  /// Oldest first.
+  final List<EngineCup> cups;
+  final EngineGear gear;
+
+  /// Days off roast minus days frozen.
+  final int? effectiveAgeDays;
+
+  /// Read milk drinks without flags too.
+  final bool includeMilk;
+
+  /// How many variables the latest cup changed from its start point. More
+  /// than one lowers the confidence: the effect can't be attributed.
+  final int changedVariables;
+}
+
+enum Confidence { tentative, likely, consistent }
+
+/// Why an option is offered.
+class Reason {
+  const Reason({
+    required this.ruleId,
+    this.cups = 1,
+    this.ageDays,
+    this.multiChange = false,
+    this.avoided = const [],
+  });
+
+  /// The diagnosis (`sour+light`), or `keep`, `rest`, `back_to_best`.
+  final String ruleId;
+
+  /// Consecutive recent cups that agree with the diagnosis.
+  final int cups;
+
+  /// Effective age, when it shaped the option.
+  final int? ageDays;
+
+  /// The latest cup changed several variables at once.
+  final bool multiChange;
+
+  /// Directions left out because they made this bag worse before.
+  final List<({Variable variable, int direction})> avoided;
+}
+
+/// One suggested change for the next cup: always a single variable.
+class EngineOption {
+  const EngineOption({
+    required this.variable,
+    required this.reason,
+    required this.confidence,
+    this.direction = 0,
+    this.towards,
+    this.from,
+    this.to,
+    this.cupId,
+  });
+
+  final Variable variable;
+
+  /// +1 or -1 on the variable's own scale (grind setting, ratio, grams,
+  /// level index, agitation strength); 0 for keep, rest and back to best.
+  final int direction;
+
+  /// The rule's word for it: `finer`, `coarser`, `tighter`, `wider`,
+  /// `lower`, `higher`, `longer`, `shorter`, `hotter`, `cooler`, `less`.
+  final String? towards;
+
+  /// Current and suggested value: an int setting, grams, a ratio, a level
+  /// code or an agitation code.
+  final Object? from;
+  final Object? to;
+
+  /// Back to best: the cup to brew again.
+  final String? cupId;
+
+  final Reason reason;
+  final Confidence confidence;
+
+  String get ruleId => reason.ruleId;
+
+  Map<String, Object?> toJson() => {
+    'variable': variable.name,
+    'direction': direction,
+    'towards': ?towards,
+    'from': ?from,
+    'to': ?to,
+    'cupId': ?cupId,
+    'confidence': confidence.name,
+  };
+
+  @override
+  String toString() => 'EngineOption(${variable.name} $from → $to, $ruleId)';
+}

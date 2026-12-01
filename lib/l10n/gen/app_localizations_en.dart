@@ -613,4 +613,124 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get restoreTooNew =>
       'That backup comes from a newer Dial. Update the app first.';
+
+  @override
+  String get suggestNext => 'Try one change next time';
+
+  @override
+  String get suggestChosen => 'Your next cup of this bag starts here';
+
+  @override
+  String suggestGrindFiner(String value) {
+    return 'Grind finer, to $value';
+  }
+
+  @override
+  String suggestGrindCoarser(String value) {
+    return 'Grind coarser, to $value';
+  }
+
+  @override
+  String suggestRatioTighter(String ratio, String water) {
+    return 'Tighter ratio, 1:$ratio ($water g)';
+  }
+
+  @override
+  String suggestRatioWider(String ratio, String water) {
+    return 'Wider ratio, 1:$ratio ($water g)';
+  }
+
+  @override
+  String suggestDoseLower(String grams) {
+    return 'Lower dose, $grams g';
+  }
+
+  @override
+  String suggestDoseHigher(String grams) {
+    return 'Higher dose, $grams g';
+  }
+
+  @override
+  String suggestYieldLonger(String grams) {
+    return 'Longer shot, $grams g';
+  }
+
+  @override
+  String suggestYieldShorter(String grams) {
+    return 'Shorter shot, $grams g';
+  }
+
+  @override
+  String suggestTempHotter(String value) {
+    return 'Hotter, $value';
+  }
+
+  @override
+  String suggestTempCooler(String value) {
+    return 'Cooler, $value';
+  }
+
+  @override
+  String suggestAgitationLess(String value) {
+    return 'Less agitation: $value';
+  }
+
+  @override
+  String get suggestRest => 'Let the bag rest a few days';
+
+  @override
+  String get suggestBackToBest => 'Back to your best cup of this bag';
+
+  @override
+  String get suggestKeep => 'Keep this recipe';
+
+  @override
+  String reasonCups(int count, String signal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Last $count cups',
+      one: 'Last cup',
+    );
+    return '$_temp0: $signal';
+  }
+
+  @override
+  String reasonKeep(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count good cups in a row',
+      one: 'No flags and a good grade',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reasonRest(int days) {
+    return '$days days off roast: very fresh coffee can taste sour or flat';
+  }
+
+  @override
+  String reasonStale(int days) {
+    return '$days days off roast: older coffee needs a finer grind';
+  }
+
+  @override
+  String get reasonBackToBest => 'Going that way made this bag worse before';
+
+  @override
+  String get reasonMultiChange => 'The last cup changed several things at once';
+
+  @override
+  String get tasteBalanced => 'Balanced';
+
+  @override
+  String get confidenceTentative => 'Tentative';
+
+  @override
+  String get confidenceLikely => 'Likely';
+
+  @override
+  String get confidenceConsistent => 'Consistent pattern';
 }

@@ -21,6 +21,9 @@ version: 1.0.0+1
 environment:
   sdk: ^3.14.0
 
+workspace:
+  - packages/coffee_engine
+
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
 # consider running `flutter pub upgrade --major-versions`. Alternatively,
@@ -47,6 +50,7 @@ dependencies:
   uuid: ^4.6.0
   share_plus: ^13.3.1
   file_picker: ^13.4.1
+  coffee_engine: any
 
 dev_dependencies:
   flutter_test:

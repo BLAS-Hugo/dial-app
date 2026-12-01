@@ -1,0 +1,12 @@
+name: coffee_engine
+description: Dial's dial-in rules. Pure Dart, no Flutter or drift.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.32.0
