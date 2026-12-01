@@ -15,10 +15,12 @@ import 'settings/settings_store.dart';
 
 final getIt = GetIt.instance;
 
-/// Full startup: registers services, loads the seed catalog and imports
-/// built-in methods and recipes on first run or after a seed bump.
+/// Full startup: registers services, restores settings, loads the seed
+/// catalog and imports built-in methods and recipes on first run or after
+/// a seed bump.
 Future<void> bootstrap({AppDatabase? database, AssetBundle? bundle}) async {
   setupLocator(database: database);
+  await getIt<SettingsStore>().load();
   final catalog = await SeedCatalog.load(bundle ?? rootBundle);
   getIt.registerSingleton<SeedCatalog>(catalog);
   await getIt<SeedImporter>().run(catalog);
@@ -31,10 +33,6 @@ void setupLocator({AppDatabase? database}) {
       () => database ?? AppDatabase(),
       dispose: (db) => db.close(),
     )
-    ..registerSingleton<SettingsStore>(
-      SettingsStore(),
-      dispose: (s) => s.dispose(),
-    )
     ..registerLazySingleton(() => RoastersRepository(getIt()))
     ..registerLazySingleton(() => BeansRepository(getIt()))
     ..registerLazySingleton(() => StockRepository(getIt()))
@@ -46,5 +44,9 @@ void setupLocator({AppDatabase? database}) {
     ..registerLazySingleton(() => CupsRepository(getIt()))
     ..registerLazySingleton(() => SuggestionsRepository(getIt()))
     ..registerLazySingleton(() => SettingsRepository(getIt()))
-    ..registerLazySingleton(() => SeedImporter(getIt(), getIt()));
+    ..registerLazySingleton(() => SeedImporter(getIt(), getIt()))
+    ..registerSingleton<SettingsStore>(
+      SettingsStore(getIt()),
+      dispose: (s) => s.dispose(),
+    );
 }

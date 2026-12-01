@@ -1,11 +1,34 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals.dart';
 
-/// App-wide preferences. In memory for now; persisted to drift once the
-/// settings table lands.
+import '../../data/repositories/settings_repository.dart';
+
+/// App-wide preferences as signals, persisted to the `settings` table.
+///
+/// [load] reads the stored values once at startup; after that every change
+/// to a signal is written back. Writes are fire-and-forget: the signal is
+/// the source of truth while the app runs.
 class SettingsStore {
+  SettingsStore(this._repo);
+
+  final SettingsRepository _repo;
+
+  static const themeKey = 'theme_mode';
+  static const localeKey = 'locale';
+  static const guidedTastingKey = 'guided_tasting';
+  static const lastPaperKey = 'last_paper_id';
+  static const lastWaterKey = 'last_water_id';
+
+  static const _themeCodes = {
+    ThemeMode.system: 'system',
+    ThemeMode.light: 'light',
+    ThemeMode.dark: 'dark',
+  };
+
   /// Follows the system by default, user can force light or dark.
-  final themeMode = signal(
+  final themeMode = signal<ThemeMode>(
     ThemeMode.system,
     options: const SignalOptions(name: 'themeMode'),
   );
@@ -17,14 +40,82 @@ class SettingsStore {
   );
 
   /// Full 8-attribute tasting instead of the quick rating + flags.
-  final guidedTasting = signal(
+  final guidedTasting = signal<bool>(
     false,
     options: const SignalOptions(name: 'guidedTasting'),
   );
 
+  /// Gear ids preselected in the next cup ("remember last").
+  final lastPaperId = signal<String?>(
+    null,
+    options: const SignalOptions(name: 'lastPaperId'),
+  );
+  final lastWaterId = signal<String?>(
+    null,
+    options: const SignalOptions(name: 'lastWaterId'),
+  );
+
+  final _disposers = <void Function()>[];
+  Future<void> _pending = Future.value();
+
+  /// Completes when every write issued so far has reached the database.
+  Future<void> get flushed => _pending;
+
+  /// Reads stored values, then starts persisting changes. Call once.
+  Future<void> load() async {
+    final theme = await _repo.get(themeKey);
+    themeMode.value = _themeCodes.entries
+        .firstWhere(
+          (e) => e.value == theme,
+          orElse: () => const MapEntry(ThemeMode.system, 'system'),
+        )
+        .key;
+    final lang = await _repo.get(localeKey);
+    locale.value = lang == null || lang.isEmpty ? null : Locale(lang);
+    guidedTasting.value = await _repo.get(guidedTastingKey) == 'true';
+    lastPaperId.value = await _repo.get(lastPaperKey);
+    lastWaterId.value = await _repo.get(lastWaterKey);
+    _persistChanges();
+  }
+
+  void _persistChanges() {
+    void bind<T>(Signal<T> s, String key, String? Function(T) encode) {
+      var first = true;
+      _disposers.add(
+        effect(() {
+          final encoded = encode(s.value);
+          // The first run only subscribes: the value was just loaded.
+          if (first) {
+            first = false;
+            return;
+          }
+          _write(key, encoded);
+        }),
+      );
+    }
+
+    bind<ThemeMode>(themeMode, themeKey, (m) => _themeCodes[m]);
+    bind<Locale?>(locale, localeKey, (l) => l?.languageCode);
+    bind<bool>(guidedTasting, guidedTastingKey, (b) => '$b');
+    bind<String?>(lastPaperId, lastPaperKey, (id) => id);
+    bind<String?>(lastWaterId, lastWaterKey, (id) => id);
+  }
+
+  void _write(String key, String? value) {
+    _pending = _pending.then(
+      (_) => value == null ? _repo.remove(key) : _repo.set(key, value),
+    );
+    unawaited(_pending);
+  }
+
   void dispose() {
+    for (final d in _disposers) {
+      d();
+    }
     themeMode.dispose();
     locale.dispose();
     guidedTasting.dispose();
+    lastPaperId.dispose();
+    lastWaterId.dispose();
   }
 }

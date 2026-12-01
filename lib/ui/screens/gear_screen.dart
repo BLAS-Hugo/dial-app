@@ -6,7 +6,7 @@ import '../../core/settings/settings_store.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/dial_tokens.dart';
 
-/// Gear and settings. Only appearance and language for now.
+/// Gear and settings. Only preferences for now; gear arrives in A5.
 class GearScreen extends StatelessWidget {
   const GearScreen({super.key});
 
@@ -56,6 +56,17 @@ class GearScreen extends StatelessWidget {
             onSelectionChanged: (s) => settings.locale.value = s.first.isEmpty
                 ? null
                 : Locale(s.first),
+          ),
+        ),
+        const SizedBox(height: DialSpace.xl),
+        Text(l10n.settingsTasting, style: text.labelMedium),
+        SignalBuilder(
+          builder: (context) => SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.guidedTasting),
+            subtitle: Text(l10n.guidedTastingHint),
+            value: settings.guidedTasting.value,
+            onChanged: (v) => settings.guidedTasting.value = v,
           ),
         ),
       ],

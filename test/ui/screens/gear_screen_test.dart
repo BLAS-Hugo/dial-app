@@ -1,0 +1,65 @@
+import 'package:dial/app.dart';
+import 'package:dial/core/di.dart';
+import 'package:dial/core/settings/settings_store.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../data/repositories/test_db.dart';
+
+void main() {
+  setUp(() => setupLocator(database: testDb()));
+  tearDown(() => getIt.reset());
+
+  Future<void> openGear(WidgetTester tester) async {
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Gear'));
+    await tester.pumpAndSettle();
+  }
+
+  bool switchValue(WidgetTester tester) =>
+      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value;
+
+  // Persistence itself is covered by settings_store_test (unit) and the
+  // restart test in integration_test/, outside the fake-async zone.
+  testWidgets('guided tasting switch survives a rebuild', (tester) async {
+    final store = getIt<SettingsStore>()..locale.value = const Locale('en');
+    await openGear(tester);
+    expect(switchValue(tester), isFalse);
+
+    await tester.tap(find.text('Guided tasting'));
+    await tester.pumpAndSettle();
+    expect(switchValue(tester), isTrue);
+
+    // Tear the whole tree down and build it again.
+    await tester.pumpWidget(const SizedBox());
+    await openGear(tester);
+    expect(switchValue(tester), isTrue);
+    expect(store.guidedTasting.value, isTrue);
+  });
+
+  testWidgets('labels in French', (tester) async {
+    getIt<SettingsStore>().locale.value = const Locale('fr');
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Matériel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dégustation guidée'), findsOneWidget);
+    expect(
+      find.text('Noter les 8 attributs après chaque tasse'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('dark theme renders the switch', (tester) async {
+    getIt<SettingsStore>()
+      ..locale.value = const Locale('en')
+      ..themeMode.value = ThemeMode.dark;
+    await openGear(tester);
+    expect(find.byType(SwitchListTile), findsOneWidget);
+    expect(
+      Theme.of(tester.element(find.byType(SwitchListTile))).brightness,
+      Brightness.dark,
+    );
+  });
+}

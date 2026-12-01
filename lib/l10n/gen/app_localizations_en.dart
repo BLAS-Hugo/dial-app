@@ -90,4 +90,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String noMatches(String query) {
     return 'Nothing matches “$query”';
   }
+
+  @override
+  String get settingsTasting => 'Tasting';
+
+  @override
+  String get guidedTasting => 'Guided tasting';
+
+  @override
+  String get guidedTastingHint => 'Score all 8 attributes after each cup';
 }
