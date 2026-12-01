@@ -24,6 +24,7 @@ lib/
   l10n/        app_en.arb, app_fr.arb (+ generated code in gen/)
 docs/design/   design foundations and the approved UI mock
 assets/fonts/  Fraunces and Inter (SIL OFL 1.1, licences alongside)
+assets/seed/   reference lists: origins, varieties, flavours, gear, methods, recipes (docs/seed-data.md)
 ```
 
 Design rules: [docs/design/DESIGN.md](docs/design/DESIGN.md).

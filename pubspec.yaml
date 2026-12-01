@@ -66,6 +66,9 @@ flutter:
   uses-material-design: true
   generate: true
 
+  assets:
+    - assets/seed/
+
   fonts:
     - family: Fraunces
       fonts:

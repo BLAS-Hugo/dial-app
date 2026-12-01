@@ -1,0 +1,350 @@
+{
+  "schema": "gear",
+  "version": 1,
+  "notes": "Gear types, the capability flags the app reads, and presets offered when adding gear. A preset only pre-fills a new gear item; the user can edit everything.",
+  "gearTypes": [
+    {
+      "code": "grinder",
+      "label": {
+        "en": "Grinder",
+        "fr": "Moulin"
+      }
+    },
+    {
+      "code": "brewer",
+      "label": {
+        "en": "Brewer",
+        "fr": "Méthode douce"
+      }
+    },
+    {
+      "code": "espresso_machine",
+      "label": {
+        "en": "Espresso machine",
+        "fr": "Machine espresso"
+      }
+    },
+    {
+      "code": "kettle",
+      "label": {
+        "en": "Kettle",
+        "fr": "Bouilloire"
+      }
+    },
+    {
+      "code": "scale",
+      "label": {
+        "en": "Scale",
+        "fr": "Balance"
+      }
+    },
+    {
+      "code": "filter_paper",
+      "label": {
+        "en": "Filter paper",
+        "fr": "Filtre papier"
+      }
+    },
+    {
+      "code": "water",
+      "label": {
+        "en": "Water",
+        "fr": "Eau"
+      }
+    }
+  ],
+  "capabilities": {
+    "tempControl": {
+      "appliesTo": [
+        "kettle",
+        "espresso_machine"
+      ],
+      "values": [
+        {
+          "code": "none",
+          "label": {
+            "en": "No control",
+            "fr": "Aucun réglage"
+          },
+          "effect": "No temperature field, no temperature suggestions"
+        },
+        {
+          "code": "levels",
+          "label": {
+            "en": "Preset levels",
+            "fr": "Niveaux prédéfinis"
+          },
+          "effect": "Temperature is a choice among the gear's levels; suggestions move one level"
+        },
+        {
+          "code": "precise",
+          "label": {
+            "en": "Precise (°C)",
+            "fr": "Précis (°C)"
+          },
+          "effect": "Temperature in °C, step 1; suggestions move 1–2 °C"
+        }
+      ]
+    },
+    "grinderAdjustment": {
+      "appliesTo": [
+        "grinder",
+        "espresso_machine"
+      ],
+      "values": [
+        {
+          "code": "stepped",
+          "label": {
+            "en": "Stepped (clicks)",
+            "fr": "Crantée (clics)"
+          }
+        },
+        {
+          "code": "stepless",
+          "label": {
+            "en": "Stepless",
+            "fr": "Sans crans"
+          }
+        },
+        {
+          "code": "numbered",
+          "label": {
+            "en": "Numbered settings",
+            "fr": "Réglages numérotés"
+          }
+        }
+      ]
+    },
+    "flags": [
+      {
+        "code": "preinfusionControl",
+        "appliesTo": [
+          "espresso_machine"
+        ],
+        "effect": "Shows the preinfusion field"
+      },
+      {
+        "code": "pressureControl",
+        "appliesTo": [
+          "espresso_machine"
+        ],
+        "effect": "Shows the pressure profile field"
+      },
+      {
+        "code": "frother",
+        "appliesTo": [
+          "espresso_machine"
+        ],
+        "effect": "Shows the frother setting on milk drinks"
+      },
+      {
+        "code": "autoTimer",
+        "appliesTo": [
+          "scale"
+        ],
+        "effect": "Hint only: total time is read from the scale"
+      }
+    ]
+  },
+  "presets": [
+    {
+      "code": "kingrinder_k6",
+      "type": "grinder",
+      "name": "KINGrinder K6",
+      "grinderAdjustment": "stepped",
+      "clicksPerRotation": 60,
+      "display": "rotation.click",
+      "manufacturerBase": {
+        "espresso": 40,
+        "filter": 80
+      },
+      "defaults": {
+        "espresso": 30,
+        "filter": 100
+      },
+      "typicalRange": {
+        "espresso": [
+          25,
+          45
+        ],
+        "filter": [
+          80,
+          120
+        ]
+      },
+      "suggestionStep": {
+        "espresso": 2,
+        "filter": 4
+      }
+    },
+    {
+      "code": "ninja_luxe_cafe",
+      "type": "espresso_machine",
+      "name": "Ninja Luxe Café",
+      "tempControl": "levels",
+      "tempLevels": [
+        {
+          "code": "low",
+          "label": {
+            "en": "Low",
+            "fr": "Basse"
+          }
+        },
+        {
+          "code": "medium",
+          "label": {
+            "en": "Medium",
+            "fr": "Moyenne"
+          }
+        },
+        {
+          "code": "high",
+          "label": {
+            "en": "High",
+            "fr": "Haute"
+          }
+        }
+      ],
+      "builtInGrinder": {
+        "grinderAdjustment": "numbered",
+        "min": 1,
+        "max": 25,
+        "suggestionStep": 1
+      },
+      "baskets": [
+        "double",
+        "luxe"
+      ],
+      "frother": true,
+      "frotherSettings": [
+        "steamed_milk",
+        "thin_froth",
+        "thick_froth",
+        "cold_foam"
+      ],
+      "preinfusionControl": false,
+      "pressureControl": false,
+      "verify": "Which direction is finer on the built-in grinder dial, and whether preinfusion or pressure can be changed at all"
+    },
+    {
+      "code": "hario_v60_02",
+      "type": "brewer",
+      "name": "Hario V60 02",
+      "method": "v60"
+    },
+    {
+      "code": "hario_v60_01",
+      "type": "brewer",
+      "name": "Hario V60 01",
+      "method": "v60"
+    },
+    {
+      "code": "hario_switch_02",
+      "type": "brewer",
+      "name": "Hario Switch 02",
+      "method": "switch"
+    },
+    {
+      "code": "hario_switch_03",
+      "type": "brewer",
+      "name": "Hario Switch 03",
+      "method": "switch"
+    },
+    {
+      "code": "basic_kettle",
+      "type": "kettle",
+      "name": {
+        "en": "Basic kettle",
+        "fr": "Bouilloire simple"
+      },
+      "tempControl": "none"
+    },
+    {
+      "code": "gooseneck_precise",
+      "type": "kettle",
+      "name": {
+        "en": "Temperature-controlled gooseneck",
+        "fr": "Bouilloire col de cygne à température réglable"
+      },
+      "tempControl": "precise",
+      "tempRange": [
+        40,
+        100
+      ]
+    },
+    {
+      "code": "scale_auto_timer",
+      "type": "scale",
+      "name": {
+        "en": "Scale with auto-timer (0.1 g)",
+        "fr": "Balance avec minuteur auto (0,1 g)"
+      },
+      "resolutionG": 0.1,
+      "autoTimer": true
+    },
+    {
+      "code": "hario_v60_paper",
+      "type": "filter_paper",
+      "name": "Hario V60 paper"
+    },
+    {
+      "code": "cafec_abaca",
+      "type": "filter_paper",
+      "name": "Cafec Abaca"
+    },
+    {
+      "code": "cafec_light_roast",
+      "type": "filter_paper",
+      "name": "Cafec Light Roast"
+    },
+    {
+      "code": "sibarist_fast",
+      "type": "filter_paper",
+      "name": "Sibarist Fast"
+    },
+    {
+      "code": "tap_water",
+      "type": "water",
+      "name": {
+        "en": "Tap water",
+        "fr": "Eau du robinet"
+      },
+      "waterKind": "tap"
+    },
+    {
+      "code": "filtered_water",
+      "type": "water",
+      "name": {
+        "en": "Filtered tap water",
+        "fr": "Eau du robinet filtrée"
+      },
+      "waterKind": "filtered"
+    },
+    {
+      "code": "bottled_water",
+      "type": "water",
+      "name": {
+        "en": "Bottled water",
+        "fr": "Eau en bouteille"
+      },
+      "waterKind": "bottled",
+      "fields": [
+        "brand"
+      ]
+    },
+    {
+      "code": "recipe_water",
+      "type": "water",
+      "name": {
+        "en": "Mineral recipe",
+        "fr": "Recette minérale"
+      },
+      "waterKind": "recipe",
+      "fields": [
+        "name",
+        "ghPpm",
+        "khPpm"
+      ]
+    }
+  ]
+}

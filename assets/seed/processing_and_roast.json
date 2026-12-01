@@ -1,0 +1,397 @@
+{
+  "schema": "processing_and_roast",
+  "version": 1,
+  "processFamilies": [
+    {
+      "code": "washed",
+      "label": {
+        "en": "Washed",
+        "fr": "Lavé"
+      }
+    },
+    {
+      "code": "natural",
+      "label": {
+        "en": "Natural",
+        "fr": "Nature"
+      }
+    },
+    {
+      "code": "honey",
+      "label": {
+        "en": "Honey and pulped natural",
+        "fr": "Honey et pulped natural"
+      }
+    },
+    {
+      "code": "fermentation",
+      "label": {
+        "en": "Controlled fermentation",
+        "fr": "Fermentation contrôlée"
+      }
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other",
+        "fr": "Autre"
+      }
+    }
+  ],
+  "processes": [
+    {
+      "code": "washed",
+      "family": "washed",
+      "popular": true,
+      "label": {
+        "en": "Washed",
+        "fr": "Lavé"
+      },
+      "aliases": [
+        "fully washed",
+        "wet process"
+      ]
+    },
+    {
+      "code": "double_washed",
+      "family": "washed",
+      "label": {
+        "en": "Double washed (Kenyan style)",
+        "fr": "Double lavage (style kényan)"
+      }
+    },
+    {
+      "code": "natural",
+      "family": "natural",
+      "popular": true,
+      "label": {
+        "en": "Natural",
+        "fr": "Nature"
+      },
+      "aliases": [
+        "dry process",
+        "sun-dried"
+      ]
+    },
+    {
+      "code": "honey_white",
+      "family": "honey",
+      "label": {
+        "en": "White honey",
+        "fr": "White honey"
+      }
+    },
+    {
+      "code": "honey_yellow",
+      "family": "honey",
+      "label": {
+        "en": "Yellow honey",
+        "fr": "Yellow honey"
+      }
+    },
+    {
+      "code": "honey_red",
+      "family": "honey",
+      "label": {
+        "en": "Red honey",
+        "fr": "Red honey"
+      }
+    },
+    {
+      "code": "honey_black",
+      "family": "honey",
+      "label": {
+        "en": "Black honey",
+        "fr": "Black honey"
+      }
+    },
+    {
+      "code": "honey",
+      "family": "honey",
+      "popular": true,
+      "label": {
+        "en": "Honey (unspecified)",
+        "fr": "Honey (non précisé)"
+      }
+    },
+    {
+      "code": "pulped_natural",
+      "family": "honey",
+      "label": {
+        "en": "Pulped natural",
+        "fr": "Pulped natural"
+      },
+      "aliases": [
+        "semi-washed (Brazil)"
+      ]
+    },
+    {
+      "code": "wet_hulled",
+      "family": "other",
+      "label": {
+        "en": "Wet-hulled (Giling Basah)",
+        "fr": "Décortiqué humide (Giling Basah)"
+      }
+    },
+    {
+      "code": "anaerobic_washed",
+      "family": "fermentation",
+      "popular": true,
+      "label": {
+        "en": "Anaerobic washed",
+        "fr": "Lavé anaérobie"
+      }
+    },
+    {
+      "code": "anaerobic_natural",
+      "family": "fermentation",
+      "popular": true,
+      "label": {
+        "en": "Anaerobic natural",
+        "fr": "Nature anaérobie"
+      }
+    },
+    {
+      "code": "anaerobic_honey",
+      "family": "fermentation",
+      "label": {
+        "en": "Anaerobic honey",
+        "fr": "Honey anaérobie"
+      }
+    },
+    {
+      "code": "carbonic_maceration",
+      "family": "fermentation",
+      "label": {
+        "en": "Carbonic maceration",
+        "fr": "Macération carbonique"
+      }
+    },
+    {
+      "code": "extended_fermentation",
+      "family": "fermentation",
+      "label": {
+        "en": "Extended fermentation",
+        "fr": "Fermentation prolongée"
+      }
+    },
+    {
+      "code": "lactic",
+      "family": "fermentation",
+      "label": {
+        "en": "Lactic fermentation",
+        "fr": "Fermentation lactique"
+      }
+    },
+    {
+      "code": "yeast_inoculated",
+      "family": "fermentation",
+      "label": {
+        "en": "Yeast inoculated",
+        "fr": "Inoculation de levures"
+      }
+    },
+    {
+      "code": "thermal_shock",
+      "family": "fermentation",
+      "label": {
+        "en": "Thermal shock",
+        "fr": "Choc thermique"
+      }
+    },
+    {
+      "code": "double_fermentation",
+      "family": "fermentation",
+      "label": {
+        "en": "Double fermentation",
+        "fr": "Double fermentation"
+      }
+    },
+    {
+      "code": "co_fermented",
+      "family": "fermentation",
+      "addedFlavour": true,
+      "label": {
+        "en": "Co-fermented (fruit, spices…)",
+        "fr": "Co-fermenté (fruits, épices…)"
+      }
+    },
+    {
+      "code": "infused",
+      "family": "other",
+      "addedFlavour": true,
+      "label": {
+        "en": "Infused or flavoured",
+        "fr": "Infusé ou aromatisé"
+      }
+    },
+    {
+      "code": "monsooned",
+      "family": "other",
+      "label": {
+        "en": "Monsooned",
+        "fr": "Moussonné"
+      }
+    },
+    {
+      "code": "experimental",
+      "family": "other",
+      "label": {
+        "en": "Experimental / other",
+        "fr": "Expérimental / autre"
+      }
+    },
+    {
+      "code": "unknown",
+      "family": "other",
+      "label": {
+        "en": "Unknown",
+        "fr": "Inconnu"
+      }
+    }
+  ],
+  "decafMethods": [
+    {
+      "code": "swiss_water",
+      "label": {
+        "en": "Swiss Water",
+        "fr": "Swiss Water"
+      }
+    },
+    {
+      "code": "mountain_water",
+      "label": {
+        "en": "Mountain Water",
+        "fr": "Mountain Water"
+      }
+    },
+    {
+      "code": "sugarcane_ea",
+      "label": {
+        "en": "Sugarcane (ethyl acetate)",
+        "fr": "Canne à sucre (acétate d'éthyle)"
+      },
+      "aliases": [
+        "EA",
+        "natural decaf"
+      ]
+    },
+    {
+      "code": "co2",
+      "label": {
+        "en": "CO2 (supercritical)",
+        "fr": "CO2 (supercritique)"
+      }
+    },
+    {
+      "code": "methylene_chloride",
+      "label": {
+        "en": "Methylene chloride (MC)",
+        "fr": "Chlorure de méthylène (MC)"
+      }
+    },
+    {
+      "code": "unknown",
+      "label": {
+        "en": "Unknown",
+        "fr": "Inconnue"
+      }
+    }
+  ],
+  "roastIntents": [
+    {
+      "code": "filter",
+      "label": {
+        "en": "Filter",
+        "fr": "Filtre"
+      }
+    },
+    {
+      "code": "omni",
+      "label": {
+        "en": "Omni",
+        "fr": "Omni"
+      }
+    },
+    {
+      "code": "espresso",
+      "label": {
+        "en": "Espresso",
+        "fr": "Espresso"
+      }
+    }
+  ],
+  "roastSteps": {
+    "notes": "Agtron ranges are approximate (ground, gourmet scale) and only used to auto-select a step. Colours come from the theme (roast ramp), not from seed data.",
+    "items": [
+      {
+        "value": 1,
+        "code": "very_light",
+        "label": {
+          "en": "Very light",
+          "fr": "Très clair"
+        },
+        "hint": {
+          "en": "Nordic style, tea-like",
+          "fr": "Style nordique, proche du thé"
+        },
+        "agtronMin": 80,
+        "agtronMax": null
+      },
+      {
+        "value": 2,
+        "code": "light",
+        "label": {
+          "en": "Light",
+          "fr": "Clair"
+        },
+        "agtronMin": 70,
+        "agtronMax": 80
+      },
+      {
+        "value": 3,
+        "code": "medium_light",
+        "label": {
+          "en": "Medium-light",
+          "fr": "Médium clair"
+        },
+        "agtronMin": 60,
+        "agtronMax": 70
+      },
+      {
+        "value": 4,
+        "code": "medium",
+        "label": {
+          "en": "Medium",
+          "fr": "Médium"
+        },
+        "agtronMin": 50,
+        "agtronMax": 60
+      },
+      {
+        "value": 5,
+        "code": "medium_dark",
+        "label": {
+          "en": "Medium-dark",
+          "fr": "Médium foncé"
+        },
+        "agtronMin": 40,
+        "agtronMax": 50
+      },
+      {
+        "value": 6,
+        "code": "dark",
+        "label": {
+          "en": "Dark",
+          "fr": "Foncé"
+        },
+        "hint": {
+          "en": "Oily surface, roast-driven flavours",
+          "fr": "Surface huileuse, goûts de torréfaction"
+        },
+        "agtronMin": null,
+        "agtronMax": 40
+      }
+    ]
+  }
+}

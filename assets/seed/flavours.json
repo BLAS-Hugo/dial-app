@@ -1,0 +1,1146 @@
+{
+  "schema": "flavours",
+  "version": 1,
+  "notes": "Own taxonomy (not the SCA/WCR wheel). Three levels: family > group > note. Family codes match FlavourFamily ids in lib/domain/flavour_family.dart; colours live in the theme (DialTokens.flavour), never here. Note codes are dotted paths, e.g. fruity.berry.blueberry. A cup can be tagged with a family or a group alone when a note isn't clear.",
+  "families": [
+    {
+      "code": "fruity",
+      "label": {
+        "en": "Fruity",
+        "fr": "Fruité"
+      },
+      "groups": [
+        {
+          "code": "berry",
+          "label": {
+            "en": "Berry",
+            "fr": "Fruits rouges"
+          },
+          "notes": [
+            {
+              "code": "blueberry",
+              "label": {
+                "en": "Blueberry",
+                "fr": "Myrtille"
+              }
+            },
+            {
+              "code": "raspberry",
+              "label": {
+                "en": "Raspberry",
+                "fr": "Framboise"
+              }
+            },
+            {
+              "code": "strawberry",
+              "label": {
+                "en": "Strawberry",
+                "fr": "Fraise"
+              }
+            },
+            {
+              "code": "blackberry",
+              "label": {
+                "en": "Blackberry",
+                "fr": "Mûre"
+              }
+            },
+            {
+              "code": "blackcurrant",
+              "label": {
+                "en": "Blackcurrant",
+                "fr": "Cassis"
+              }
+            },
+            {
+              "code": "redcurrant",
+              "label": {
+                "en": "Redcurrant",
+                "fr": "Groseille"
+              }
+            },
+            {
+              "code": "cranberry",
+              "label": {
+                "en": "Cranberry",
+                "fr": "Canneberge"
+              }
+            }
+          ]
+        },
+        {
+          "code": "stone_fruit",
+          "label": {
+            "en": "Stone fruit",
+            "fr": "Fruits à noyau"
+          },
+          "notes": [
+            {
+              "code": "peach",
+              "label": {
+                "en": "Peach",
+                "fr": "Pêche"
+              }
+            },
+            {
+              "code": "apricot",
+              "label": {
+                "en": "Apricot",
+                "fr": "Abricot"
+              }
+            },
+            {
+              "code": "nectarine",
+              "label": {
+                "en": "Nectarine",
+                "fr": "Nectarine"
+              }
+            },
+            {
+              "code": "plum",
+              "label": {
+                "en": "Plum",
+                "fr": "Prune"
+              }
+            },
+            {
+              "code": "cherry",
+              "label": {
+                "en": "Cherry",
+                "fr": "Cerise"
+              }
+            }
+          ]
+        },
+        {
+          "code": "tropical",
+          "label": {
+            "en": "Tropical fruit",
+            "fr": "Fruits tropicaux"
+          },
+          "notes": [
+            {
+              "code": "mango",
+              "label": {
+                "en": "Mango",
+                "fr": "Mangue"
+              }
+            },
+            {
+              "code": "pineapple",
+              "label": {
+                "en": "Pineapple",
+                "fr": "Ananas"
+              }
+            },
+            {
+              "code": "passion_fruit",
+              "label": {
+                "en": "Passion fruit",
+                "fr": "Fruit de la passion"
+              }
+            },
+            {
+              "code": "papaya",
+              "label": {
+                "en": "Papaya",
+                "fr": "Papaye"
+              }
+            },
+            {
+              "code": "lychee",
+              "label": {
+                "en": "Lychee",
+                "fr": "Litchi"
+              }
+            },
+            {
+              "code": "guava",
+              "label": {
+                "en": "Guava",
+                "fr": "Goyave"
+              }
+            },
+            {
+              "code": "banana",
+              "label": {
+                "en": "Banana",
+                "fr": "Banane"
+              }
+            },
+            {
+              "code": "coconut",
+              "label": {
+                "en": "Coconut",
+                "fr": "Noix de coco"
+              }
+            }
+          ]
+        },
+        {
+          "code": "orchard",
+          "label": {
+            "en": "Apple, pear, grape",
+            "fr": "Pomme, poire, raisin"
+          },
+          "notes": [
+            {
+              "code": "green_apple",
+              "label": {
+                "en": "Green apple",
+                "fr": "Pomme verte"
+              }
+            },
+            {
+              "code": "red_apple",
+              "label": {
+                "en": "Red apple",
+                "fr": "Pomme rouge"
+              }
+            },
+            {
+              "code": "pear",
+              "label": {
+                "en": "Pear",
+                "fr": "Poire"
+              }
+            },
+            {
+              "code": "white_grape",
+              "label": {
+                "en": "White grape",
+                "fr": "Raisin blanc"
+              }
+            },
+            {
+              "code": "red_grape",
+              "label": {
+                "en": "Red grape",
+                "fr": "Raisin noir"
+              }
+            },
+            {
+              "code": "melon",
+              "label": {
+                "en": "Melon",
+                "fr": "Melon"
+              }
+            },
+            {
+              "code": "watermelon",
+              "label": {
+                "en": "Watermelon",
+                "fr": "Pastèque"
+              }
+            }
+          ]
+        },
+        {
+          "code": "dried_fruit",
+          "label": {
+            "en": "Dried fruit",
+            "fr": "Fruits secs"
+          },
+          "notes": [
+            {
+              "code": "raisin",
+              "label": {
+                "en": "Raisin",
+                "fr": "Raisin sec"
+              }
+            },
+            {
+              "code": "prune",
+              "label": {
+                "en": "Prune",
+                "fr": "Pruneau"
+              }
+            },
+            {
+              "code": "date",
+              "label": {
+                "en": "Date",
+                "fr": "Datte"
+              }
+            },
+            {
+              "code": "fig",
+              "label": {
+                "en": "Fig",
+                "fr": "Figue"
+              }
+            },
+            {
+              "code": "dried_apricot",
+              "label": {
+                "en": "Dried apricot",
+                "fr": "Abricot sec"
+              }
+            }
+          ]
+        },
+        {
+          "code": "citrus",
+          "label": {
+            "en": "Citrus",
+            "fr": "Agrumes"
+          },
+          "notes": [
+            {
+              "code": "lemon",
+              "label": {
+                "en": "Lemon",
+                "fr": "Citron"
+              }
+            },
+            {
+              "code": "lime",
+              "label": {
+                "en": "Lime",
+                "fr": "Citron vert"
+              }
+            },
+            {
+              "code": "orange",
+              "label": {
+                "en": "Orange",
+                "fr": "Orange"
+              }
+            },
+            {
+              "code": "blood_orange",
+              "label": {
+                "en": "Blood orange",
+                "fr": "Orange sanguine"
+              }
+            },
+            {
+              "code": "mandarin",
+              "label": {
+                "en": "Mandarin",
+                "fr": "Mandarine"
+              }
+            },
+            {
+              "code": "grapefruit",
+              "label": {
+                "en": "Grapefruit",
+                "fr": "Pamplemousse"
+              }
+            },
+            {
+              "code": "bergamot",
+              "label": {
+                "en": "Bergamot",
+                "fr": "Bergamote"
+              }
+            },
+            {
+              "code": "yuzu",
+              "label": {
+                "en": "Yuzu",
+                "fr": "Yuzu"
+              }
+            },
+            {
+              "code": "citrus_zest",
+              "label": {
+                "en": "Citrus zest",
+                "fr": "Zeste d'agrume"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "floral",
+      "label": {
+        "en": "Floral",
+        "fr": "Floral"
+      },
+      "groups": [
+        {
+          "code": "flowers",
+          "label": {
+            "en": "Flowers",
+            "fr": "Fleurs"
+          },
+          "notes": [
+            {
+              "code": "jasmine",
+              "label": {
+                "en": "Jasmine",
+                "fr": "Jasmin"
+              }
+            },
+            {
+              "code": "rose",
+              "label": {
+                "en": "Rose",
+                "fr": "Rose"
+              }
+            },
+            {
+              "code": "orange_blossom",
+              "label": {
+                "en": "Orange blossom",
+                "fr": "Fleur d'oranger"
+              }
+            },
+            {
+              "code": "lavender",
+              "label": {
+                "en": "Lavender",
+                "fr": "Lavande"
+              }
+            },
+            {
+              "code": "hibiscus",
+              "label": {
+                "en": "Hibiscus",
+                "fr": "Hibiscus"
+              }
+            },
+            {
+              "code": "elderflower",
+              "label": {
+                "en": "Elderflower",
+                "fr": "Fleur de sureau"
+              }
+            },
+            {
+              "code": "chamomile",
+              "label": {
+                "en": "Chamomile",
+                "fr": "Camomille"
+              }
+            },
+            {
+              "code": "honeysuckle",
+              "label": {
+                "en": "Honeysuckle",
+                "fr": "Chèvrefeuille"
+              }
+            },
+            {
+              "code": "violet",
+              "label": {
+                "en": "Violet",
+                "fr": "Violette"
+              }
+            }
+          ]
+        },
+        {
+          "code": "tea",
+          "label": {
+            "en": "Tea-like",
+            "fr": "Thé"
+          },
+          "notes": [
+            {
+              "code": "black_tea",
+              "label": {
+                "en": "Black tea",
+                "fr": "Thé noir"
+              }
+            },
+            {
+              "code": "earl_grey",
+              "label": {
+                "en": "Earl Grey",
+                "fr": "Earl Grey"
+              }
+            },
+            {
+              "code": "oolong",
+              "label": {
+                "en": "Oolong",
+                "fr": "Oolong"
+              }
+            },
+            {
+              "code": "green_tea",
+              "label": {
+                "en": "Green tea",
+                "fr": "Thé vert"
+              }
+            },
+            {
+              "code": "rooibos",
+              "label": {
+                "en": "Rooibos",
+                "fr": "Rooibos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "sweet",
+      "label": {
+        "en": "Sweet and caramel",
+        "fr": "Sucré et caramel"
+      },
+      "groups": [
+        {
+          "code": "sugars",
+          "label": {
+            "en": "Sugars",
+            "fr": "Sucres"
+          },
+          "notes": [
+            {
+              "code": "brown_sugar",
+              "label": {
+                "en": "Brown sugar",
+                "fr": "Cassonade"
+              }
+            },
+            {
+              "code": "cane_sugar",
+              "label": {
+                "en": "Cane sugar",
+                "fr": "Sucre de canne"
+              }
+            },
+            {
+              "code": "panela",
+              "label": {
+                "en": "Panela",
+                "fr": "Panela"
+              }
+            },
+            {
+              "code": "honey",
+              "label": {
+                "en": "Honey",
+                "fr": "Miel"
+              }
+            },
+            {
+              "code": "maple_syrup",
+              "label": {
+                "en": "Maple syrup",
+                "fr": "Sirop d'érable"
+              }
+            },
+            {
+              "code": "molasses",
+              "label": {
+                "en": "Molasses",
+                "fr": "Mélasse"
+              }
+            }
+          ]
+        },
+        {
+          "code": "caramelised",
+          "label": {
+            "en": "Caramelised",
+            "fr": "Caramélisé"
+          },
+          "notes": [
+            {
+              "code": "caramel",
+              "label": {
+                "en": "Caramel",
+                "fr": "Caramel"
+              }
+            },
+            {
+              "code": "toffee",
+              "label": {
+                "en": "Toffee",
+                "fr": "Caramel au beurre"
+              }
+            },
+            {
+              "code": "butterscotch",
+              "label": {
+                "en": "Butterscotch",
+                "fr": "Butterscotch"
+              }
+            },
+            {
+              "code": "dulce_de_leche",
+              "label": {
+                "en": "Dulce de leche",
+                "fr": "Confiture de lait"
+              }
+            }
+          ]
+        },
+        {
+          "code": "confection",
+          "label": {
+            "en": "Confectionery",
+            "fr": "Confiserie"
+          },
+          "notes": [
+            {
+              "code": "vanilla",
+              "label": {
+                "en": "Vanilla",
+                "fr": "Vanille"
+              }
+            },
+            {
+              "code": "marshmallow",
+              "label": {
+                "en": "Marshmallow",
+                "fr": "Guimauve"
+              }
+            },
+            {
+              "code": "candy",
+              "label": {
+                "en": "Candy",
+                "fr": "Bonbon"
+              }
+            },
+            {
+              "code": "jam",
+              "label": {
+                "en": "Jam",
+                "fr": "Confiture"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "nutty_cocoa",
+      "label": {
+        "en": "Nutty and cocoa",
+        "fr": "Fruits à coque et cacao"
+      },
+      "groups": [
+        {
+          "code": "nuts",
+          "label": {
+            "en": "Nuts",
+            "fr": "Noix"
+          },
+          "notes": [
+            {
+              "code": "almond",
+              "label": {
+                "en": "Almond",
+                "fr": "Amande"
+              }
+            },
+            {
+              "code": "hazelnut",
+              "label": {
+                "en": "Hazelnut",
+                "fr": "Noisette"
+              }
+            },
+            {
+              "code": "walnut",
+              "label": {
+                "en": "Walnut",
+                "fr": "Noix"
+              }
+            },
+            {
+              "code": "pecan",
+              "label": {
+                "en": "Pecan",
+                "fr": "Noix de pécan"
+              }
+            },
+            {
+              "code": "peanut",
+              "label": {
+                "en": "Peanut",
+                "fr": "Cacahuète"
+              }
+            },
+            {
+              "code": "macadamia",
+              "label": {
+                "en": "Macadamia",
+                "fr": "Macadamia"
+              }
+            },
+            {
+              "code": "marzipan",
+              "label": {
+                "en": "Marzipan",
+                "fr": "Pâte d'amande"
+              }
+            }
+          ]
+        },
+        {
+          "code": "chocolate",
+          "label": {
+            "en": "Chocolate",
+            "fr": "Chocolat"
+          },
+          "notes": [
+            {
+              "code": "milk_chocolate",
+              "label": {
+                "en": "Milk chocolate",
+                "fr": "Chocolat au lait"
+              }
+            },
+            {
+              "code": "dark_chocolate",
+              "label": {
+                "en": "Dark chocolate",
+                "fr": "Chocolat noir"
+              }
+            },
+            {
+              "code": "cocoa",
+              "label": {
+                "en": "Cocoa",
+                "fr": "Cacao"
+              }
+            },
+            {
+              "code": "cacao_nibs",
+              "label": {
+                "en": "Cacao nibs",
+                "fr": "Éclats de fèves de cacao"
+              }
+            },
+            {
+              "code": "white_chocolate",
+              "label": {
+                "en": "White chocolate",
+                "fr": "Chocolat blanc"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "spice",
+      "label": {
+        "en": "Spice",
+        "fr": "Épices"
+      },
+      "groups": [
+        {
+          "code": "spices",
+          "label": {
+            "en": "Spices",
+            "fr": "Épices"
+          },
+          "notes": [
+            {
+              "code": "cinnamon",
+              "label": {
+                "en": "Cinnamon",
+                "fr": "Cannelle"
+              }
+            },
+            {
+              "code": "clove",
+              "label": {
+                "en": "Clove",
+                "fr": "Clou de girofle"
+              }
+            },
+            {
+              "code": "cardamom",
+              "label": {
+                "en": "Cardamom",
+                "fr": "Cardamome"
+              }
+            },
+            {
+              "code": "nutmeg",
+              "label": {
+                "en": "Nutmeg",
+                "fr": "Muscade"
+              }
+            },
+            {
+              "code": "black_pepper",
+              "label": {
+                "en": "Black pepper",
+                "fr": "Poivre noir"
+              }
+            },
+            {
+              "code": "ginger",
+              "label": {
+                "en": "Ginger",
+                "fr": "Gingembre"
+              }
+            },
+            {
+              "code": "anise",
+              "label": {
+                "en": "Anise",
+                "fr": "Anis"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "roasted",
+      "label": {
+        "en": "Roasted and cereal",
+        "fr": "Torréfié et céréales"
+      },
+      "groups": [
+        {
+          "code": "cereal",
+          "label": {
+            "en": "Cereal",
+            "fr": "Céréales"
+          },
+          "notes": [
+            {
+              "code": "malt",
+              "label": {
+                "en": "Malt",
+                "fr": "Malt"
+              }
+            },
+            {
+              "code": "toast",
+              "label": {
+                "en": "Toast",
+                "fr": "Pain grillé"
+              }
+            },
+            {
+              "code": "biscuit",
+              "label": {
+                "en": "Biscuit",
+                "fr": "Biscuit"
+              }
+            },
+            {
+              "code": "graham",
+              "label": {
+                "en": "Graham cracker",
+                "fr": "Biscuit complet"
+              }
+            }
+          ]
+        },
+        {
+          "code": "roast",
+          "label": {
+            "en": "Roast",
+            "fr": "Torréfaction"
+          },
+          "notes": [
+            {
+              "code": "tobacco",
+              "label": {
+                "en": "Tobacco",
+                "fr": "Tabac"
+              }
+            },
+            {
+              "code": "smoky",
+              "label": {
+                "en": "Smoky",
+                "fr": "Fumé"
+              }
+            },
+            {
+              "code": "cedar",
+              "label": {
+                "en": "Cedar",
+                "fr": "Cèdre"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "green_vegetal",
+      "label": {
+        "en": "Green and vegetal",
+        "fr": "Vert et végétal"
+      },
+      "groups": [
+        {
+          "code": "herbs",
+          "label": {
+            "en": "Herbs",
+            "fr": "Herbes"
+          },
+          "notes": [
+            {
+              "code": "mint",
+              "label": {
+                "en": "Mint",
+                "fr": "Menthe"
+              }
+            },
+            {
+              "code": "basil",
+              "label": {
+                "en": "Basil",
+                "fr": "Basilic"
+              }
+            },
+            {
+              "code": "lemongrass",
+              "label": {
+                "en": "Lemongrass",
+                "fr": "Citronnelle"
+              }
+            },
+            {
+              "code": "sage",
+              "label": {
+                "en": "Sage",
+                "fr": "Sauge"
+              }
+            }
+          ]
+        },
+        {
+          "code": "vegetal",
+          "label": {
+            "en": "Vegetal",
+            "fr": "Végétal"
+          },
+          "notes": [
+            {
+              "code": "tomato",
+              "label": {
+                "en": "Tomato",
+                "fr": "Tomate"
+              }
+            },
+            {
+              "code": "green_pepper",
+              "label": {
+                "en": "Green pepper",
+                "fr": "Poivron vert"
+              }
+            },
+            {
+              "code": "cucumber",
+              "label": {
+                "en": "Cucumber",
+                "fr": "Concombre"
+              }
+            },
+            {
+              "code": "fresh_grass",
+              "label": {
+                "en": "Fresh grass",
+                "fr": "Herbe fraîche"
+              }
+            },
+            {
+              "code": "hay",
+              "label": {
+                "en": "Hay",
+                "fr": "Foin"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "sour_fermented",
+      "label": {
+        "en": "Sour and fermented",
+        "fr": "Acidulé et fermenté"
+      },
+      "groups": [
+        {
+          "code": "wine",
+          "label": {
+            "en": "Wine and spirits",
+            "fr": "Vins et spiritueux"
+          },
+          "notes": [
+            {
+              "code": "red_wine",
+              "label": {
+                "en": "Red wine",
+                "fr": "Vin rouge"
+              }
+            },
+            {
+              "code": "white_wine",
+              "label": {
+                "en": "White wine",
+                "fr": "Vin blanc"
+              }
+            },
+            {
+              "code": "rum",
+              "label": {
+                "en": "Rum",
+                "fr": "Rhum"
+              }
+            },
+            {
+              "code": "whisky",
+              "label": {
+                "en": "Whisky",
+                "fr": "Whisky"
+              }
+            },
+            {
+              "code": "brandy",
+              "label": {
+                "en": "Brandy",
+                "fr": "Cognac"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ferment",
+          "label": {
+            "en": "Ferment",
+            "fr": "Fermentation"
+          },
+          "notes": [
+            {
+              "code": "yogurt",
+              "label": {
+                "en": "Yogurt",
+                "fr": "Yaourt"
+              }
+            },
+            {
+              "code": "kombucha",
+              "label": {
+                "en": "Kombucha",
+                "fr": "Kombucha"
+              }
+            },
+            {
+              "code": "cider",
+              "label": {
+                "en": "Cider",
+                "fr": "Cidre"
+              }
+            },
+            {
+              "code": "overripe_fruit",
+              "label": {
+                "en": "Overripe fruit",
+                "fr": "Fruit trop mûr"
+              }
+            },
+            {
+              "code": "funky",
+              "label": {
+                "en": "Funky",
+                "fr": "Funky"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other and off notes",
+        "fr": "Autres et défauts"
+      },
+      "defect": true,
+      "groups": [
+        {
+          "code": "off",
+          "label": {
+            "en": "Off notes",
+            "fr": "Défauts"
+          },
+          "notes": [
+            {
+              "code": "papery",
+              "label": {
+                "en": "Papery",
+                "fr": "Carton"
+              }
+            },
+            {
+              "code": "stale",
+              "label": {
+                "en": "Stale",
+                "fr": "Éventé"
+              }
+            },
+            {
+              "code": "earthy",
+              "label": {
+                "en": "Earthy",
+                "fr": "Terreux"
+              }
+            },
+            {
+              "code": "musty",
+              "label": {
+                "en": "Musty",
+                "fr": "Moisi"
+              }
+            },
+            {
+              "code": "rubbery",
+              "label": {
+                "en": "Rubbery",
+                "fr": "Caoutchouc"
+              }
+            },
+            {
+              "code": "medicinal",
+              "label": {
+                "en": "Medicinal",
+                "fr": "Médicamenteux"
+              }
+            },
+            {
+              "code": "burnt",
+              "label": {
+                "en": "Burnt",
+                "fr": "Brûlé"
+              }
+            },
+            {
+              "code": "ashy",
+              "label": {
+                "en": "Ashy",
+                "fr": "Cendré"
+              }
+            },
+            {
+              "code": "potato",
+              "label": {
+                "en": "Potato",
+                "fr": "Pomme de terre"
+              }
+            },
+            {
+              "code": "metallic",
+              "label": {
+                "en": "Metallic",
+                "fr": "Métallique"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

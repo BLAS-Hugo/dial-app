@@ -1,0 +1,751 @@
+{
+  "schema": "varieties",
+  "version": 1,
+  "notes": "Variety names are proper nouns and stay the same in FR and EN. 'group' is a simplified genetic family used to browse the picklist, not a precise lineage. 'popular' items show first. 'aliases' feed search.",
+  "groups": [
+    {
+      "code": "ethiopian_landrace",
+      "label": {
+        "en": "Ethiopian landraces and selections",
+        "fr": "Variétés locales et sélections éthiopiennes"
+      },
+      "hint": {
+        "en": "Includes some varieties named after other families that turned out to be Ethiopian genetically",
+        "fr": "Inclut certaines variétés au nom trompeur, génétiquement éthiopiennes"
+      }
+    },
+    {
+      "code": "yemeni",
+      "label": {
+        "en": "Yemeni varieties",
+        "fr": "Variétés yéménites"
+      }
+    },
+    {
+      "code": "typica",
+      "label": {
+        "en": "Typica family",
+        "fr": "Famille Typica"
+      }
+    },
+    {
+      "code": "bourbon",
+      "label": {
+        "en": "Bourbon family",
+        "fr": "Famille Bourbon"
+      }
+    },
+    {
+      "code": "bourbon_typica",
+      "label": {
+        "en": "Bourbon × Typica crosses",
+        "fr": "Croisements Bourbon × Typica"
+      }
+    },
+    {
+      "code": "introgressed",
+      "label": {
+        "en": "Timor hybrid descendants (Catimor, Sarchimor…)",
+        "fr": "Descendants de l'hybride de Timor (Catimor, Sarchimor…)"
+      },
+      "hint": {
+        "en": "Disease-resistant varieties carrying some Robusta genes",
+        "fr": "Variétés résistantes portant des gènes de Robusta"
+      }
+    },
+    {
+      "code": "f1_hybrid",
+      "label": {
+        "en": "F1 hybrids",
+        "fr": "Hybrides F1"
+      }
+    },
+    {
+      "code": "other_species",
+      "label": {
+        "en": "Other coffee species",
+        "fr": "Autres espèces de caféier"
+      }
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other and uncertain lineage",
+        "fr": "Autres, lignée incertaine"
+      }
+    },
+    {
+      "code": "special",
+      "label": {
+        "en": "Unknown or mixed",
+        "fr": "Inconnu ou mélange"
+      }
+    }
+  ],
+  "items": [
+    {
+      "code": "ethiopian_landrace",
+      "name": "Ethiopian landrace (heirloom)",
+      "label": {
+        "en": "Ethiopian landrace (heirloom)",
+        "fr": "Variétés locales éthiopiennes (heirloom)"
+      },
+      "group": "ethiopian_landrace",
+      "popular": true,
+      "aliases": [
+        "heirloom",
+        "landrace",
+        "Ethiopian heirloom"
+      ]
+    },
+    {
+      "code": "74110",
+      "name": "74110",
+      "group": "ethiopian_landrace",
+      "aliases": [
+        "JARC 74110"
+      ]
+    },
+    {
+      "code": "74112",
+      "name": "74112",
+      "group": "ethiopian_landrace",
+      "aliases": [
+        "JARC 74112"
+      ]
+    },
+    {
+      "code": "74158",
+      "name": "74158",
+      "group": "ethiopian_landrace",
+      "aliases": [
+        "JARC 74158"
+      ]
+    },
+    {
+      "code": "74165",
+      "name": "74165",
+      "group": "ethiopian_landrace",
+      "aliases": [
+        "JARC 74165"
+      ]
+    },
+    {
+      "code": "kurume",
+      "name": "Kurume",
+      "group": "ethiopian_landrace"
+    },
+    {
+      "code": "dega",
+      "name": "Dega",
+      "group": "ethiopian_landrace"
+    },
+    {
+      "code": "wolisho",
+      "name": "Wolisho",
+      "group": "ethiopian_landrace",
+      "aliases": [
+        "Welicho"
+      ]
+    },
+    {
+      "code": "setami",
+      "name": "Setami",
+      "group": "ethiopian_landrace"
+    },
+    {
+      "code": "gesha",
+      "name": "Gesha",
+      "group": "ethiopian_landrace",
+      "popular": true,
+      "aliases": [
+        "Geisha",
+        "Gesha 1931"
+      ]
+    },
+    {
+      "code": "sudan_rume",
+      "name": "Sudan Rume",
+      "group": "ethiopian_landrace",
+      "aliases": [
+        "Rume Sudan"
+      ]
+    },
+    {
+      "code": "wush_wush",
+      "name": "Wush Wush",
+      "group": "ethiopian_landrace"
+    },
+    {
+      "code": "java",
+      "name": "Java",
+      "group": "ethiopian_landrace"
+    },
+    {
+      "code": "sidra",
+      "name": "Sidra",
+      "group": "ethiopian_landrace",
+      "popular": true
+    },
+    {
+      "code": "typica_mejorado",
+      "name": "Typica Mejorado",
+      "group": "ethiopian_landrace"
+    },
+    {
+      "code": "pink_bourbon",
+      "name": "Pink Bourbon",
+      "group": "ethiopian_landrace",
+      "popular": true,
+      "aliases": [
+        "Bourbon Rosado"
+      ]
+    },
+    {
+      "code": "chiroso",
+      "name": "Chiroso",
+      "group": "ethiopian_landrace"
+    },
+    {
+      "code": "udaini",
+      "name": "Udaini",
+      "group": "yemeni",
+      "aliases": [
+        "Udaine"
+      ]
+    },
+    {
+      "code": "dawairi",
+      "name": "Dawairi",
+      "group": "yemeni"
+    },
+    {
+      "code": "tufahi",
+      "name": "Tufahi",
+      "group": "yemeni",
+      "aliases": [
+        "Tuffahi"
+      ]
+    },
+    {
+      "code": "jaadi",
+      "name": "Jaadi",
+      "group": "yemeni"
+    },
+    {
+      "code": "yemenia",
+      "name": "Yemenia",
+      "group": "yemeni"
+    },
+    {
+      "code": "typica",
+      "name": "Typica",
+      "group": "typica",
+      "popular": true
+    },
+    {
+      "code": "blue_mountain",
+      "name": "Blue Mountain",
+      "group": "typica"
+    },
+    {
+      "code": "maragogipe",
+      "name": "Maragogipe",
+      "group": "typica",
+      "aliases": [
+        "Maragogype",
+        "Elephant bean"
+      ]
+    },
+    {
+      "code": "pache",
+      "name": "Pache",
+      "group": "typica",
+      "aliases": [
+        "Pache Comum",
+        "Pache Colis"
+      ]
+    },
+    {
+      "code": "kent",
+      "name": "Kent",
+      "group": "typica"
+    },
+    {
+      "code": "criollo",
+      "name": "Criollo",
+      "group": "typica"
+    },
+    {
+      "code": "bergendal",
+      "name": "Bergendal",
+      "group": "typica"
+    },
+    {
+      "code": "sidikalang",
+      "name": "Sidikalang",
+      "group": "typica"
+    },
+    {
+      "code": "arusha",
+      "name": "Arusha",
+      "group": "typica"
+    },
+    {
+      "code": "nyasaland",
+      "name": "Nyasaland",
+      "group": "typica"
+    },
+    {
+      "code": "kona_typica",
+      "name": "Kona Typica",
+      "group": "typica",
+      "aliases": [
+        "Kona",
+        "Guatemalan Typica"
+      ]
+    },
+    {
+      "code": "bourbon",
+      "name": "Bourbon",
+      "group": "bourbon",
+      "popular": true,
+      "aliases": [
+        "Red Bourbon",
+        "Bourbon Rouge"
+      ]
+    },
+    {
+      "code": "yellow_bourbon",
+      "name": "Yellow Bourbon",
+      "group": "bourbon",
+      "popular": true,
+      "aliases": [
+        "Bourbon Amarelo",
+        "Bourbon Jaune"
+      ]
+    },
+    {
+      "code": "orange_bourbon",
+      "name": "Orange Bourbon",
+      "group": "bourbon"
+    },
+    {
+      "code": "caturra",
+      "name": "Caturra",
+      "group": "bourbon",
+      "popular": true,
+      "aliases": [
+        "Red Caturra",
+        "Yellow Caturra"
+      ]
+    },
+    {
+      "code": "villa_sarchi",
+      "name": "Villa Sarchi",
+      "group": "bourbon"
+    },
+    {
+      "code": "pacas",
+      "name": "Pacas",
+      "group": "bourbon"
+    },
+    {
+      "code": "sl28",
+      "name": "SL28",
+      "group": "bourbon",
+      "popular": true
+    },
+    {
+      "code": "sl34",
+      "name": "SL34",
+      "group": "bourbon",
+      "popular": true
+    },
+    {
+      "code": "k7",
+      "name": "K7",
+      "group": "bourbon"
+    },
+    {
+      "code": "french_mission",
+      "name": "French Mission",
+      "group": "bourbon"
+    },
+    {
+      "code": "jackson",
+      "name": "Jackson",
+      "group": "bourbon"
+    },
+    {
+      "code": "mibirizi",
+      "name": "Mibirizi",
+      "group": "bourbon"
+    },
+    {
+      "code": "bourbon_mayaguez",
+      "name": "Bourbon Mayaguez",
+      "group": "bourbon",
+      "aliases": [
+        "BM 139",
+        "BM 71"
+      ]
+    },
+    {
+      "code": "laurina",
+      "name": "Laurina",
+      "group": "bourbon",
+      "aliases": [
+        "Bourbon Pointu"
+      ]
+    },
+    {
+      "code": "tekisic",
+      "name": "Tekisic",
+      "group": "bourbon"
+    },
+    {
+      "code": "mundo_novo",
+      "name": "Mundo Novo",
+      "group": "bourbon_typica",
+      "popular": true
+    },
+    {
+      "code": "catuai",
+      "name": "Catuaí",
+      "group": "bourbon_typica",
+      "popular": true,
+      "aliases": [
+        "Red Catuai",
+        "Catuai Vermelho"
+      ]
+    },
+    {
+      "code": "yellow_catuai",
+      "name": "Yellow Catuaí",
+      "group": "bourbon_typica",
+      "aliases": [
+        "Catuai Amarelo"
+      ]
+    },
+    {
+      "code": "acaia",
+      "name": "Acaiá",
+      "group": "bourbon_typica",
+      "aliases": [
+        "Acaia"
+      ]
+    },
+    {
+      "code": "pacamara",
+      "name": "Pacamara",
+      "group": "bourbon_typica",
+      "popular": true
+    },
+    {
+      "code": "maracaturra",
+      "name": "Maracaturra",
+      "group": "bourbon_typica"
+    },
+    {
+      "code": "garnica",
+      "name": "Garnica",
+      "group": "bourbon_typica"
+    },
+    {
+      "code": "catimor",
+      "name": "Catimor",
+      "group": "introgressed",
+      "popular": true
+    },
+    {
+      "code": "sarchimor",
+      "name": "Sarchimor",
+      "group": "introgressed"
+    },
+    {
+      "code": "castillo",
+      "name": "Castillo",
+      "group": "introgressed",
+      "popular": true
+    },
+    {
+      "code": "colombia",
+      "name": "Colombia",
+      "group": "introgressed",
+      "aliases": [
+        "Variedad Colombia"
+      ]
+    },
+    {
+      "code": "cenicafe_1",
+      "name": "Cenicafé 1",
+      "group": "introgressed"
+    },
+    {
+      "code": "tabi",
+      "name": "Tabi",
+      "group": "introgressed"
+    },
+    {
+      "code": "ihcafe_90",
+      "name": "IHCAFE 90",
+      "group": "introgressed"
+    },
+    {
+      "code": "lempira",
+      "name": "Lempira",
+      "group": "introgressed"
+    },
+    {
+      "code": "parainema",
+      "name": "Parainema",
+      "group": "introgressed"
+    },
+    {
+      "code": "costa_rica_95",
+      "name": "Costa Rica 95",
+      "group": "introgressed",
+      "aliases": [
+        "CR95"
+      ]
+    },
+    {
+      "code": "catisic",
+      "name": "Catisic",
+      "group": "introgressed"
+    },
+    {
+      "code": "obata",
+      "name": "Obatã",
+      "group": "introgressed",
+      "aliases": [
+        "Obata"
+      ]
+    },
+    {
+      "code": "marsellesa",
+      "name": "Marsellesa",
+      "group": "introgressed"
+    },
+    {
+      "code": "ruiru_11",
+      "name": "Ruiru 11",
+      "group": "introgressed"
+    },
+    {
+      "code": "batian",
+      "name": "Batian",
+      "group": "introgressed"
+    },
+    {
+      "code": "tupi",
+      "name": "Tupi",
+      "group": "introgressed"
+    },
+    {
+      "code": "anacafe_14",
+      "name": "Anacafé 14",
+      "group": "introgressed"
+    },
+    {
+      "code": "oro_azteca",
+      "name": "Oro Azteca",
+      "group": "introgressed"
+    },
+    {
+      "code": "iapar_59",
+      "name": "IAPAR 59",
+      "group": "introgressed"
+    },
+    {
+      "code": "catucai",
+      "name": "Catucaí",
+      "group": "introgressed"
+    },
+    {
+      "code": "icatu",
+      "name": "Icatu",
+      "group": "introgressed"
+    },
+    {
+      "code": "arara",
+      "name": "Arara",
+      "group": "introgressed"
+    },
+    {
+      "code": "paraiso",
+      "name": "Paraíso",
+      "group": "introgressed"
+    },
+    {
+      "code": "s795",
+      "name": "S795",
+      "group": "introgressed",
+      "aliases": [
+        "Selection 795"
+      ]
+    },
+    {
+      "code": "chandragiri",
+      "name": "Chandragiri",
+      "group": "introgressed"
+    },
+    {
+      "code": "cauvery",
+      "name": "Cauvery",
+      "group": "introgressed"
+    },
+    {
+      "code": "centroamericano",
+      "name": "Centroamericano",
+      "group": "f1_hybrid",
+      "aliases": [
+        "H1"
+      ]
+    },
+    {
+      "code": "starmaya",
+      "name": "Starmaya",
+      "group": "f1_hybrid"
+    },
+    {
+      "code": "mundo_maya",
+      "name": "Mundo Maya",
+      "group": "f1_hybrid",
+      "aliases": [
+        "H16"
+      ]
+    },
+    {
+      "code": "casiopea",
+      "name": "Casiopea",
+      "group": "f1_hybrid"
+    },
+    {
+      "code": "milenio",
+      "name": "Milenio",
+      "group": "f1_hybrid",
+      "aliases": [
+        "H10"
+      ]
+    },
+    {
+      "code": "esperanza",
+      "name": "Esperanza",
+      "group": "f1_hybrid",
+      "aliases": [
+        "L4A5"
+      ]
+    },
+    {
+      "code": "evaluna",
+      "name": "Evaluna",
+      "group": "f1_hybrid"
+    },
+    {
+      "code": "robusta",
+      "name": "Robusta",
+      "label": {
+        "en": "Robusta (C. canephora)",
+        "fr": "Robusta (C. canephora)"
+      },
+      "group": "other_species",
+      "popular": true,
+      "aliases": [
+        "Canephora",
+        "Conilon"
+      ]
+    },
+    {
+      "code": "liberica",
+      "name": "Liberica",
+      "label": {
+        "en": "Liberica (C. liberica)",
+        "fr": "Liberica (C. liberica)"
+      },
+      "group": "other_species"
+    },
+    {
+      "code": "excelsa",
+      "name": "Excelsa",
+      "label": {
+        "en": "Excelsa (C. liberica var. dewevrei)",
+        "fr": "Excelsa (C. liberica var. dewevrei)"
+      },
+      "group": "other_species"
+    },
+    {
+      "code": "eugenioides",
+      "name": "Eugenioides",
+      "label": {
+        "en": "Eugenioides (C. eugenioides)",
+        "fr": "Eugenioides (C. eugenioides)"
+      },
+      "group": "other_species"
+    },
+    {
+      "code": "stenophylla",
+      "name": "Stenophylla",
+      "label": {
+        "en": "Stenophylla (C. stenophylla)",
+        "fr": "Stenophylla (C. stenophylla)"
+      },
+      "group": "other_species"
+    },
+    {
+      "code": "mokka",
+      "name": "Mokka",
+      "group": "other",
+      "aliases": [
+        "Moka",
+        "Mocha"
+      ]
+    },
+    {
+      "code": "bernardina",
+      "name": "Bernardina",
+      "group": "other"
+    },
+    {
+      "code": "ombligon",
+      "name": "Ombligón",
+      "group": "other",
+      "aliases": [
+        "Ombligon"
+      ]
+    },
+    {
+      "code": "papayo",
+      "name": "Papayo",
+      "group": "other"
+    },
+    {
+      "code": "bourbon_aruzi",
+      "name": "Bourbon Aruzi",
+      "group": "other"
+    },
+    {
+      "code": "unknown",
+      "name": "Unknown",
+      "label": {
+        "en": "Unknown",
+        "fr": "Inconnue"
+      },
+      "group": "special"
+    },
+    {
+      "code": "mixed",
+      "name": "Mixed",
+      "label": {
+        "en": "Mixed varieties",
+        "fr": "Variétés mélangées"
+      },
+      "group": "special",
+      "aliases": [
+        "blend",
+        "field blend"
+      ]
+    }
+  ]
+}
