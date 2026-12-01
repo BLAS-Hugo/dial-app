@@ -66,7 +66,7 @@ void main() {
       expect(find.text('3 × 12.7 g'), findsOneWidget);
       expect(find.text('203 g water · a touch finer'), findsOneWidget);
       expect(find.text('As usual: 2 × 15 g, 8 g left'), findsOneWidget);
-      await t.tap(find.text('3 × 12.7 g'));
+      await t.tap(find.byKey(const ValueKey('last-dose-1')));
       expect(picked, same(filter[1]));
     });
 
@@ -147,8 +147,15 @@ void main() {
       await t.pumpAndSettle();
 
       expect(find.byKey(const ValueKey('last-doses')), findsOneWidget);
-      await t.ensureVisible(find.text('2 × 19 g'));
-      await t.tap(find.text('2 × 19 g'));
+      // Centre it: the log button floats over the bottom of the list.
+      final chip = find.byKey(const ValueKey('last-dose-0'));
+      expect(
+        find.descendant(of: chip, matching: find.text('2 × 19 g')),
+        findsOneWidget,
+      );
+      await Scrollable.ensureVisible(t.element(chip), alignment: 0.5);
+      await t.pumpAndSettle();
+      await t.tap(chip);
       await t.pumpAndSettle();
 
       String? tileValue(String key) => t
