@@ -84,6 +84,8 @@ Tasting (A10, `lib/ui/components/tasting/`): `FlavourPicker` (roaster notes as d
 
 Journal (A11): `CupCard` (bean or café, roaster and method, time, rating, flags, flavour dots, "left out" badge), swipe right to log the same again, swipe left to delete after a confirm. `CupDetailScreen` shows the tasting, the compare panel and the recipe read-only (`displayVariable`), with edit, log the same again, leave out of suggestions and delete.
 
+Data (A12, Gear tab, under Settings): "Back up now" shares a versioned JSON file (`dial-backup`, every table, soft-deleted rows included) through the share sheet, "Export cups (CSV)" shares one row per cup with readable names, "Restore a backup" picks a JSON file, shows what it holds and asks before writing. Restore only runs into an empty journal, so it never merges or overwrites; the empty journal also offers it.
+
 Next: `FlavourWheel` (radial), `RecipeChip`, `SuggestionCard`, `StatTile`.
 
 ## Platform behaviours

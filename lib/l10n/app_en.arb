@@ -305,5 +305,32 @@
         "type": "int"
       }
     }
+  },
+  "settingsData": "Data",
+  "backupNow": "Back up",
+  "backupNowHint": "Everything, as a JSON file you can restore",
+  "exportCsv": "Export cups",
+  "exportCsvHint": "A CSV for spreadsheets",
+  "restoreBackup": "Restore a backup",
+  "restoreBackupHint": "Into an empty journal, e.g. on a new phone",
+  "restoreTitle": "Restore this backup?",
+  "restoreBody": "{cups, plural, =1{1 cup} other{{cups} cups}}, {beans, plural, =1{1 bean} other{{beans} beans}} and {gear, plural, =1{1 piece of gear} other{{gear} pieces of gear}}.",
+  "restore": "Restore",
+  "restoreDone": "Backup restored",
+  "restoreNotEmpty": "Restore only works into an empty journal.",
+  "restoreNotABackup": "That file isn't a Dial backup.",
+  "restoreTooNew": "That backup comes from a newer Dial. Update the app first.",
+  "@restoreBody": {
+    "placeholders": {
+      "cups": {
+        "type": "int"
+      },
+      "beans": {
+        "type": "int"
+      },
+      "gear": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -550,4 +550,67 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get settingsData => 'Data';
+
+  @override
+  String get backupNow => 'Back up';
+
+  @override
+  String get backupNowHint => 'Everything, as a JSON file you can restore';
+
+  @override
+  String get exportCsv => 'Export cups';
+
+  @override
+  String get exportCsvHint => 'A CSV for spreadsheets';
+
+  @override
+  String get restoreBackup => 'Restore a backup';
+
+  @override
+  String get restoreBackupHint => 'Into an empty journal, e.g. on a new phone';
+
+  @override
+  String get restoreTitle => 'Restore this backup?';
+
+  @override
+  String restoreBody(int cups, int beans, int gear) {
+    String _temp0 = intl.Intl.pluralLogic(
+      cups,
+      locale: localeName,
+      other: '$cups cups',
+      one: '1 cup',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      beans,
+      locale: localeName,
+      other: '$beans beans',
+      one: '1 bean',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      gear,
+      locale: localeName,
+      other: '$gear pieces of gear',
+      one: '1 piece of gear',
+    );
+    return '$_temp0, $_temp1 and $_temp2.';
+  }
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get restoreDone => 'Backup restored';
+
+  @override
+  String get restoreNotEmpty => 'Restore only works into an empty journal.';
+
+  @override
+  String get restoreNotABackup => 'That file isn\'t a Dial backup.';
+
+  @override
+  String get restoreTooNew =>
+      'That backup comes from a newer Dial. Update the app first.';
 }

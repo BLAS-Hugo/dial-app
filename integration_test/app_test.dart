@@ -7,6 +7,8 @@ import 'package:dial/data/repositories/beans_repository.dart';
 import 'package:dial/data/repositories/roasters_repository.dart';
 import 'package:dial/data/repositories/stock_repository.dart';
 import 'package:dial/data/seed/seed_importer.dart';
+import 'package:dial/data/services/backup_service.dart';
+import 'package:dial/data/services/file_gateway.dart';
 import 'package:dial/data/repositories/catalog_repositories.dart';
 import 'package:dial/data/repositories/cups_repository.dart';
 import 'package:dial/domain/gear/gear_capabilities.dart';
@@ -28,12 +30,21 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
+  // The device database outlives each test: snapshot it first and put it
+  // back after, pass or fail, so one test's rows never reach the next.
+  late String snapshot;
   setUp(() async {
     await bootstrap();
+    snapshot = await getIt<BackupService>().exportJson();
     // The device language is unknown on CI: pin English for stable finders.
     getIt<SettingsStore>().locale.value = const Locale('en');
   });
-  tearDown(() => getIt.reset());
+  tearDown(() async {
+    final backups = getIt<BackupService>();
+    await backups.wipe();
+    await backups.restoreJson(snapshot);
+    await getIt.reset();
+  });
 
   testWidgets('boots with the on-device database', (tester) async {
     await tester.pumpWidget(const DialApp());
@@ -388,10 +399,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('method-v60')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
-    await tester.pumpAndSettle();
+    await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tester.tap(find.byKey(const ValueKey('log-save')));
-    await tester.pumpAndSettle();
-    expect(find.text('Cup logged'), findsOneWidget);
+    await waitFor(tester, find.text('Cup logged'));
     expect(await getIt<StockRepository>().remainingG(bag.id), 235);
 
     // Café: venue and drink, no stock change.
@@ -413,9 +423,9 @@ void main() {
     await tester.tap(find.text('Flat white'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
-    await tester.pumpAndSettle();
+    await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tester.tap(find.byKey(const ValueKey('log-save')));
-    await tester.pumpAndSettle();
+    await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
     expect(await getIt<StockRepository>().remainingG(bag.id), 235);
 
     final db = getIt<AppDatabase>();
@@ -497,6 +507,7 @@ void main() {
     await tapIn(find.byTooltip('Log a cup'));
     await tapIn(find.byKey(const ValueKey('method-v60')));
     await tapIn(find.byKey(const ValueKey('log-next')));
+    await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tapIn(find.byKey(const ValueKey('flag-sour')));
     await tapIn(find.byKey(const ValueKey('flag-light')));
     await tapIn(find.text('Jasmine'));
@@ -506,7 +517,7 @@ void main() {
     await tapIn(find.byKey(const ValueKey('flavour-nav-nutty_cocoa')));
     await tapIn(find.byKey(const ValueKey('flavour-nutty_cocoa')));
     await tapIn(find.byKey(const ValueKey('log-save')));
-    expect(find.text('Cup logged'), findsOneWidget);
+    await waitFor(tester, find.text('Cup logged'));
 
     // Restart, then read the cup back.
     await tester.pumpWidget(const SizedBox());
@@ -569,19 +580,27 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    // Next and Save hit the on-device database: wait for their outcome.
+    Future<void> logIt() async {
+      await tapKey('log-next');
+      await waitFor(tester, find.byKey(const ValueKey('log-save')));
+      await tapKey('log-save');
+      await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
+    }
+
     await tester.tap(find.byTooltip('Log a cup'));
     await tester.pumpAndSettle();
     await tapKey('method-v60');
-    await tapKey('log-next');
-    await tapKey('log-save');
+    await logIt();
+    await waitFor(tester, find.byType(CupCard));
     expect(await stock.remainingG(bag.id), 235);
 
     // Swipe right: the same recipe again.
     final width = tester.getSize(find.byType(CupCard).first).width;
     await tester.drag(find.byType(CupCard).first, Offset(width, 0));
-    await tester.pumpAndSettle();
-    await tapKey('log-next');
-    await tapKey('log-save');
+    await waitFor(tester, find.byKey(const ValueKey('log-next')));
+    await logIt();
+    await waitForCount(tester, find.byType(CupCard), 2);
     expect(find.byType(CupCard), findsNWidgets(2));
     expect(await stock.remainingG(bag.id), 220);
 
@@ -589,6 +608,7 @@ void main() {
     await tester.drag(find.byType(CupCard).first, Offset(-width, 0));
     await tester.pumpAndSettle();
     await tapKey('confirm-delete');
+    await waitForCount(tester, find.byType(CupCard), 1);
     expect(find.byType(CupCard), findsOneWidget);
     expect(await stock.remainingG(bag.id), 235);
 
@@ -605,6 +625,80 @@ void main() {
       )..where((t) => t.id.equals(roaster.id))).go();
       await (db.delete(db.gear)..where((t) => t.id.equals(k6.id))).go();
     });
+  });
+
+  testWidgets('back up, wipe, restore: the journal comes back', (tester) async {
+    final backups = getIt<BackupService>();
+    final files = _FakeFiles();
+    getIt.unregister<FileGateway>();
+    getIt.registerSingleton<FileGateway>(files);
+    await backups.wipe();
+    final catalog = getIt<SeedCatalog>();
+    await getIt<GearRepository>().insert(
+      GearDraft.fromPreset(
+        catalog.gearPresets.firstWhere((p) => p.code == 'kingrinder_k6'),
+        french: false,
+      ).toCompanion(),
+    );
+    final roaster = await getIt<RoastersRepository>().create(
+      name: 'Backup roaster',
+    );
+    final bean = await getIt<BeansRepository>().insert(
+      BeansCompanion.insert(roasterId: roaster.id, name: 'Backup bean'),
+    );
+    await getIt<BagsRepository>().create(
+      beanId: bean.id,
+      roastDate: DateTime(2026, 11, 20),
+      initialWeightG: 250,
+    );
+
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('method-v60')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('log-next')));
+    await waitFor(tester, find.byKey(const ValueKey('log-save')));
+    await tester.tap(find.byKey(const ValueKey('log-save')));
+    await waitFor(tester, find.byType(CupCard));
+    expect(find.byType(CupCard), findsOneWidget);
+
+    Future<void> tapSetting(String key) async {
+      final f = find.byKey(ValueKey(key));
+      await tester.scrollUntilVisible(
+        f,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      // A "Cup logged" snackbar can still cover the last tiles.
+      tester
+          .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
+          .clearSnackBars();
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.text('Gear').last);
+    await tester.pumpAndSettle();
+    await tapSetting('backup-json');
+    await eventually(() async => files.shared.isNotEmpty);
+    final backup = files.shared.single.$2;
+
+    await backups.wipe();
+    expect(await getIt<CupsRepository>().all(), isEmpty);
+
+    files.toPick = backup;
+    await tapSetting('restore-json');
+    await waitFor(tester, find.byKey(const ValueKey('confirm-restore')));
+    await tester.tap(find.byKey(const ValueKey('confirm-restore')));
+    await waitFor(tester, find.text('Backup restored'));
+
+    await tester.tap(find.text('Journal').last);
+    await waitFor(tester, find.byType(CupCard));
+    expect(find.byType(CupCard), findsOneWidget);
+    expect(find.textContaining('Backup bean'), findsWidgets);
   });
 
   testWidgets('every tab is reachable from the bottom bar', (tester) async {
@@ -656,4 +750,51 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('What are you brewing?'), findsOneWidget);
   });
+}
+
+/// On a device the database is real I/O that `pumpAndSettle` does not wait
+/// for: pump until [f] shows up (or, with [gone], goes away).
+Future<void> waitFor(WidgetTester t, Finder f, {bool gone = false}) async {
+  final end = DateTime.now().add(const Duration(seconds: 20));
+  while (f.evaluate().isEmpty != gone) {
+    if (DateTime.now().isAfter(end)) {
+      fail('Timed out waiting for $f${gone ? ' to go away' : ''}');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await t.pump();
+  }
+  await t.pumpAndSettle();
+}
+
+Future<void> waitForCount(WidgetTester t, Finder f, int n) async {
+  final end = DateTime.now().add(const Duration(seconds: 20));
+  while (f.evaluate().length != n) {
+    if (DateTime.now().isAfter(end)) fail('Timed out waiting for $n of $f');
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await t.pump();
+  }
+  await t.pumpAndSettle();
+}
+
+Future<void> eventually(Future<bool> Function() check) async {
+  final end = DateTime.now().add(const Duration(seconds: 20));
+  while (!await check()) {
+    if (DateTime.now().isAfter(end)) fail('Timed out');
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+  }
+}
+
+class _FakeFiles implements FileGateway {
+  final shared = <(String, String, String)>[];
+  String? toPick;
+
+  @override
+  Future<void> share(
+    String name,
+    String content, {
+    required String mime,
+  }) async => shared.add((name, content, mime));
+
+  @override
+  Future<String?> pickJson() async => toPick;
 }
