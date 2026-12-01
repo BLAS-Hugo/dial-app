@@ -94,6 +94,8 @@ Start points (B3): the brew step opens with start chips (best, last, recipe, sug
 
 Last doses (B4): when an open bag has fewer than 3 usual doses left, its card shows a "Finish the bag" banner for the method of its last home cup: up to 3 ways to use every gram (`N × D g`, with the water or espresso yield at the last cup's ratio and a grind hint when the dose moves by 1 g or more), then the usual dose and what it leaves. Picking one opens the log on that method with the dose and water prefilled. Doses stay inside the method's dose range. Logic in `packages/coffee_engine/lib/src/last_doses.dart` and `LastDoseService`.
 
+Freezing and splits (B5): a bag's menu has Freeze / Thaw and Split. Split moves whole grams (half by default) into a sibling bag of the same bean and roast date, frozen by default; both sides are `split` ledger entries, and the sibling keeps the parent's status, opening date and freezer history. Ages are effective everywhere (bag card, log sheet, engine): days off roast minus freezer time, overlapping periods counted once. The card's date line adds the days frozen and "Split from another bag".
+
 Next: `FlavourWheel` (radial), `StatTile`.
 
 ## Platform behaviours

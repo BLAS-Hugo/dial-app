@@ -36,8 +36,13 @@ void main() {
       );
     }
     final r = await getIt<RoastersRepository>().create(name: 'Belleville');
-    return [
-      for (final name in beans)
+    final bags = <Bag>[];
+    for (final name in beans) {
+      // UUID v7 ids only sort across milliseconds: keep "newest bag" exact.
+      if (bags.isNotEmpty) {
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+      }
+      bags.add(
         await getIt<BagsRepository>().create(
           beanId: (await getIt<BeansRepository>().insert(
             BeansCompanion.insert(roasterId: r.id, name: name),
@@ -45,7 +50,9 @@ void main() {
           roastDate: DateTime(2026, 11, 20),
           initialWeightG: 250,
         ),
-    ];
+      );
+    }
+    return bags;
   }))!;
 
   Future<T> db<T>(WidgetTester t, Future<T> Function() run) async =>

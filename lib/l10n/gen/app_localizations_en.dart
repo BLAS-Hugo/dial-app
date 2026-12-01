@@ -893,4 +893,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get grindHintFiner => 'a touch finer';
+
+  @override
+  String get splitBag => 'Split';
+
+  @override
+  String get splitBagTitle => 'Split off part of this bag';
+
+  @override
+  String get splitBagHint =>
+      'The new bag keeps this one\'s roast date and freezer time.';
+
+  @override
+  String get splitGrams => 'Grams to move';
+
+  @override
+  String get splitFreeze => 'Freeze the new bag';
+
+  @override
+  String get splitConfirm => 'Split';
+
+  @override
+  String get bagSplitOff => 'Split from another bag';
+
+  @override
+  String frozenDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days frozen',
+      one: '1 day frozen',
+      zero: 'less than a day frozen',
+    );
+    return '$_temp0';
+  }
 }

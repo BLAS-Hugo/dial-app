@@ -13,6 +13,7 @@ import '../../../data/repositories/roasters_repository.dart';
 import '../../../data/repositories/cups_repository.dart';
 import '../../../data/services/cup_log_service.dart';
 import '../../../data/services/suggestion_service.dart';
+import '../../../domain/bags/bag_stock.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../domain/cups/cup_values.dart';
 import '../../../domain/cups/prefill.dart';
@@ -46,10 +47,17 @@ class StartOption {
 
 /// A bag offered in the "what" step.
 class BagChoice {
-  const BagChoice(this.bag, this.bean, this.roaster);
+  const BagChoice(this.bag, this.bean, this.roaster, {this.freezes = const []});
   final Bag bag;
   final Bean bean;
   final Roaster roaster;
+
+  /// Its freezer history, for the effective age.
+  final List<FreezePeriod> freezes;
+
+  /// Days off roast at [now], without freezer time.
+  int ageDays(DateTime now) =>
+      daysOffRoast(bag.roastDate, now, freezes: freezes);
 }
 
 /// State of the log-a-cup flow. Step 1 picks the bag and method, step 2
@@ -127,10 +135,15 @@ class LogCupController {
   ({Recipe recipe, PourGuide guide})? _brew;
 
   Future<void> load({bool done = true}) async {
+    final bagsRepo = getIt<BagsRepository>();
     final choices = [
-      for (final (bag, bean, roaster)
-          in await getIt<BagsRepository>().forLogging())
-        BagChoice(bag, bean, roaster),
+      for (final (bag, bean, roaster) in await bagsRepo.forLogging())
+        BagChoice(
+          bag,
+          bean,
+          roaster,
+          freezes: await bagsRepo.freezePeriods(bag.id),
+        ),
     ];
     final methodsRepo = getIt<MethodsRepository>();
     _gear = await getIt<GearRepository>().all();
@@ -170,7 +183,15 @@ class LogCupController {
           ? null
           : await getIt<RoastersRepository>().byId(bean.roasterId);
       if (bag != null && bean != null && roaster != null) {
-        bags.value = [...bags.value, BagChoice(bag, bean, roaster)];
+        bags.value = [
+          ...bags.value,
+          BagChoice(
+            bag,
+            bean,
+            roaster,
+            freezes: await getIt<BagsRepository>().freezePeriods(bag.id),
+          ),
+        ];
       }
     }
     final m = cup.methodId == null

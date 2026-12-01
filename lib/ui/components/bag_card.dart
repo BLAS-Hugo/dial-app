@@ -45,6 +45,8 @@ class BagCard extends StatelessWidget {
     required this.stock,
     this.actions = const [],
     this.footer,
+    this.frozenDays,
+    this.splitOff = false,
   });
 
   final DateTime roastDate;
@@ -57,6 +59,13 @@ class BagCard extends StatelessWidget {
 
   /// Under the stock line, e.g. the last-dose options.
   final Widget? footer;
+
+  /// Time spent in the freezer, left out of [daysOff]. Null when the bag
+  /// was never frozen.
+  final int? frozenDays;
+
+  /// Split off another bag.
+  final bool splitOff;
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +106,11 @@ class BagCard extends StatelessWidget {
                           style: theme.textTheme.titleMedium,
                         ),
                         Text(
-                          date,
+                          [
+                            date,
+                            if (frozenDays case final d?) l10n.frozenDays(d),
+                            if (splitOff) l10n.bagSplitOff,
+                          ].join(' · '),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),

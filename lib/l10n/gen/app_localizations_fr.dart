@@ -910,4 +910,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get grindHintFiner => 'un peu plus fin';
+
+  @override
+  String get splitBag => 'Diviser';
+
+  @override
+  String get splitBagTitle => 'Séparer une partie du sachet';
+
+  @override
+  String get splitBagHint =>
+      'Le nouveau sachet garde la date de torréfaction et le temps au congélateur de celui-ci.';
+
+  @override
+  String get splitGrams => 'Grammes à séparer';
+
+  @override
+  String get splitFreeze => 'Congeler le nouveau sachet';
+
+  @override
+  String get splitConfirm => 'Séparer';
+
+  @override
+  String get bagSplitOff => 'Séparé d\'un autre sachet';
+
+  @override
+  String frozenDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours au congélateur',
+      one: '1 jour au congélateur',
+      zero: 'moins d\'un jour au congélateur',
+    );
+    return '$_temp0';
+  }
 }

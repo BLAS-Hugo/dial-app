@@ -60,13 +60,31 @@ int daysOffRoast(
   DateTime now, {
   List<FreezePeriod> freezes = const [],
 }) {
-  var frozen = Duration.zero;
-  for (final f in freezes) {
-    final end = f.thawedAt ?? now;
-    if (end.isAfter(f.frozenAt)) frozen += end.difference(f.frozenAt);
-  }
-  final age = now.difference(roastDate) - frozen;
+  final age = now.difference(roastDate) - frozenFor(freezes, now);
   return age.isNegative ? 0 : age.inDays;
+}
+
+/// Time spent in the freezer up to [now]; an open period counts until
+/// [now]. Overlapping periods (a split copies its parent's) count once.
+Duration frozenFor(List<FreezePeriod> freezes, DateTime now) {
+  final spans = [
+    for (final f in freezes)
+      if (f.frozenAt.isBefore(now))
+        (
+          f.frozenAt,
+          (f.thawedAt == null || f.thawedAt!.isAfter(now)) ? now : f.thawedAt!,
+        ),
+  ]..sort((a, b) => a.$1.compareTo(b.$1));
+  var total = Duration.zero;
+  DateTime? end;
+  for (final (from, to) in spans) {
+    final start = end != null && from.isBefore(end) ? end : from;
+    if (to.isAfter(start)) {
+      total += to.difference(start);
+      end = to;
+    }
+  }
+  return total;
 }
 
 /// Average of the last [take] doses, or [defaultDoseG] without cups.

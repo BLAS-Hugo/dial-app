@@ -634,5 +634,20 @@
         "type": "String"
       }
     }
+  },
+  "splitBag": "Split",
+  "splitBagTitle": "Split off part of this bag",
+  "splitBagHint": "The new bag keeps this one's roast date and freezer time.",
+  "splitGrams": "Grams to move",
+  "splitFreeze": "Freeze the new bag",
+  "splitConfirm": "Split",
+  "bagSplitOff": "Split from another bag",
+  "frozenDays": "{days, plural, =0{less than a day frozen} =1{1 day frozen} other{{days} days frozen}}",
+  "@frozenDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

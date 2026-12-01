@@ -7,7 +7,6 @@ import 'package:signals/signals_flutter.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/di.dart';
 import '../../../core/settings/settings_store.dart';
-import '../../../domain/bags/bag_stock.dart';
 import '../../../domain/catalog/catalog_item.dart';
 import '../../../domain/catalog/localized_text.dart';
 import '../../../domain/catalog/seed_catalog.dart';
@@ -216,7 +215,7 @@ class _WhatStep extends StatelessWidget {
               helper: bag == null
                   ? null
                   : '${bag.roaster.name} · '
-                        '${l10n.daysOffRoast(daysOffRoast(bag.bag.roastDate, DateTime.now()))}',
+                        '${l10n.daysOffRoast(bag.ageDays(DateTime.now()))}',
               onTap: c.bags.value.length < 2
                   ? null
                   : () => unawaited(_pickBag(context)),

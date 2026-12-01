@@ -116,4 +116,69 @@ void main() {
     expect(rows.map((r) => r.$1.id), [newer.id, older.id]);
     expect(rows.map((r) => r.$2), [150, 230]);
   });
+
+  group('split', () {
+    test('moves grams to a sibling with a split ledger', () async {
+      final bag = await aBag();
+      await cup(bag, 15, DateTime(2026, 11, 22));
+      final child = await bags.split(bag.id, grams: 100);
+
+      expect(child.parentBagId, bag.id);
+      expect(child.beanId, bag.beanId);
+      expect(child.roastDate, bag.roastDate);
+      expect(child.initialWeightG, 100);
+      expect(await stock.remainingG(bag.id), 135);
+      expect(await stock.remainingG(child.id), 100);
+
+      final parentLedger = await stock.byBag(bag.id);
+      expect(parentLedger.last.reason, StockReason.split);
+      expect(parentLedger.last.deltaG, -100);
+      final childLedger = await stock.byBag(child.id);
+      expect(childLedger.single.reason, StockReason.split);
+      expect(childLedger.single.deltaG, 100);
+      // Nothing is created or lost.
+      expect(
+        [
+          ...parentLedger,
+          ...childLedger,
+        ].fold<double>(0, (a, m) => a + m.deltaG),
+        235,
+      );
+    });
+
+    test('keeps the status and the freezer history; can freeze', () async {
+      final bag = await aBag(roast: DateTime(2026, 11, 1));
+      await bags.openIfSealed(bag.id, at: DateTime(2026, 11, 2));
+      await bags.freeze(bag.id, at: DateTime(2026, 11, 3));
+      await bags.thaw(bag.id, at: DateTime(2026, 11, 13));
+
+      final open = await bags.split(bag.id, grams: 50);
+      expect(open.status, BagStatus.open);
+      expect(open.openedAt, DateTime(2026, 11, 2));
+      expect(
+        (await bags.freezePeriods(open.id))
+            .map((f) => (f.frozenAt, f.thawedAt)),
+        [(DateTime(2026, 11, 3), DateTime(2026, 11, 13))],
+      );
+
+      final frozen = await bags.split(
+        bag.id,
+        grams: 100,
+        freeze: true,
+        at: DateTime(2026, 11, 14),
+      );
+      expect(frozen.status, BagStatus.frozen);
+      expect(await bags.freezePeriods(frozen.id), hasLength(2));
+      expect((await bags.byId(bag.id))!.status, BagStatus.open);
+      expect(await stock.remainingG(bag.id), 100);
+    });
+
+    test('refuses more than is left, or a finished bag', () async {
+      final bag = await aBag(g: 100);
+      expect(() => bags.split(bag.id, grams: 101), throwsArgumentError);
+      expect(() => bags.split(bag.id, grams: 0), throwsArgumentError);
+      await bags.finish(bag.id);
+      expect(() => bags.split(bag.id, grams: 10), throwsStateError);
+    });
+  });
 }
