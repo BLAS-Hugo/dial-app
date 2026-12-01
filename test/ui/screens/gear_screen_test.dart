@@ -27,6 +27,8 @@ void main() {
     await openGear(tester);
     expect(switchValue(tester), isFalse);
 
+    await tester.ensureVisible(find.text('Guided tasting'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Guided tasting'));
     await tester.pumpAndSettle();
     expect(switchValue(tester), isTrue);

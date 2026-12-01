@@ -4,6 +4,7 @@ import 'package:dial/core/db/app_database.dart';
 import 'package:dial/data/services/cup_log_service.dart';
 import 'package:dial/domain/cups/cup_values.dart';
 import 'package:dial/domain/cups/prefill.dart';
+import 'package:dial/domain/recipes/pour_guide.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../catalog/seed_files.dart';
@@ -167,6 +168,56 @@ void main() {
       expect(p.values['dose_g'], 16.5);
       expect(p.values['grind_setting'], 88);
       expect(p.values['total_time_s'], 195);
+    });
+
+    test('a pour guide beats the last cup and carries its values', () {
+      final form = formFor(catalog, 'v60', gear: [k6]);
+      final last = cupFrom(
+        CupDraft(
+          kind: CupKind.home,
+          bagId: 'b',
+          brewedAt: DateTime(2026),
+          variables: form.variables,
+          values: {'dose_g': 16.5, 'water_g': 270.0, 'grinder': k6.id},
+        ),
+      );
+      final r = recipe('v60_double_bloom_single_pour');
+      final p = prefill(
+        form: form,
+        kind: MethodKind.pourOver,
+        lastSameBag: last,
+        lastSameMethod: last,
+        recipe: r,
+        guide: PourGuide.forRecipe(r, waterG: 500),
+      );
+      expect(p.start, StartKind.recipe);
+      expect(p.startRefId, r.id);
+      expect(p.values['dose_g'], 29.9);
+      expect(p.values['water_g'], 500);
+      expect(p.values['bloom_water_g'], 60);
+      expect(p.values['bloom_time_s'], 45);
+      expect(p.values['pour_count'], 2);
+      expect(p.values['total_time_s'], 210);
+      expect(p.values['agitation'], 'swirl');
+      expect(p.values['grinder'], k6.id);
+    });
+
+    test('a Switch guide writes its valve phases', () {
+      final form = formFor(catalog, 'switch', gear: [k6]);
+      final r = recipe('switch_pour_over_then_steep');
+      final p = prefill(
+        form: form,
+        kind: MethodKind.hybrid,
+        recipe: r,
+        guide: PourGuide.forRecipe(r, waterG: 300),
+      );
+      expect(p.values['water_g'], 300);
+      expect(p.values['phases'], [
+        {'valve': 'open', 'water_to_g': 38.0, 'at_s': 0},
+        {'valve': 'open', 'water_to_g': 180.0, 'at_s': 40},
+        {'valve': 'closed', 'water_to_g': 300.0, 'at_s': 70},
+        {'valve': 'open', 'at_s': 120},
+      ]);
     });
 
     test('another bag keeps the grinder and its setting, not the dose', () {

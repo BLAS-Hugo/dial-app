@@ -1129,6 +1129,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That backup comes from a newer Dial. Update the app first.'**
   String get restoreTooNew;
+
+  /// No description provided for @recipesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get recipesTitle;
+
+  /// No description provided for @recipesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pour guides for every method'**
+  String get recipesHint;
+
+  /// No description provided for @recipesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recipe for this method yet.'**
+  String get recipesEmpty;
+
+  /// No description provided for @guideRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratio'**
+  String get guideRatio;
+
+  /// No description provided for @guideTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total water'**
+  String get guideTotal;
+
+  /// No description provided for @guideDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose'**
+  String get guideDose;
+
+  /// No description provided for @guideDoseIs.
+  ///
+  /// In en, this message translates to:
+  /// **'{dose} g of coffee'**
+  String guideDoseIs(String dose);
+
+  /// No description provided for @guideYieldIs.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g in the cup'**
+  String guideYieldIs(String grams);
+
+  /// No description provided for @guideShotTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Shot time {min} to {max}'**
+  String guideShotTime(String min, String max);
+
+  /// No description provided for @brewWithRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Brew with this recipe'**
+  String get brewWithRecipe;
+
+  /// No description provided for @pourTo.
+  ///
+  /// In en, this message translates to:
+  /// **'to {grams} g'**
+  String pourTo(String grams);
+
+  /// No description provided for @valveOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Valve open'**
+  String get valveOpen;
+
+  /// No description provided for @valveClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Valve closed'**
+  String get valveClosed;
+
+  /// No description provided for @actionOpenValve.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the valve'**
+  String get actionOpenValve;
+
+  /// No description provided for @actionCloseValve.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the valve'**
+  String get actionCloseValve;
+
+  /// No description provided for @actionSwirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Swirl'**
+  String get actionSwirl;
+
+  /// No description provided for @actionStir.
+  ///
+  /// In en, this message translates to:
+  /// **'Stir'**
+  String get actionStir;
+
+  /// No description provided for @pourCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pour} other{{count} pours}}'**
+  String pourCount(int count);
 }
 
 class _AppLocalizationsDelegate
