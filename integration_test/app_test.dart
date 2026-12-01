@@ -134,6 +134,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
+      // Saved once the form closes; restarting before would cut the write.
+      await waitFor(tester, find.text('Save'), gone: true);
     }
 
     await openGear();
@@ -193,6 +195,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
+    // Saved once the form closes (its name field also reads "Integration
+    // Kenya"); restarting before would cut the transaction.
+    await waitFor(tester, find.byKey(const ValueKey('bean-name')), gone: true);
     expect(find.text('Integration Kenya'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
