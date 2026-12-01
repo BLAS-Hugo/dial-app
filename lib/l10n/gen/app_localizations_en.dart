@@ -82,4 +82,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String ratingLabel(String value) {
     return 'Rated $value out of 5';
   }
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String noMatches(String query) {
+    return 'Nothing matches “$query”';
+  }
 }
