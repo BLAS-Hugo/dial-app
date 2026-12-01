@@ -78,9 +78,11 @@ Bags (A7): `BagCard`, `StockBar`.
 
 Method form (A8, `lib/ui/components/method_form/`): `MethodFormView` renders any method from its `methods.json` variables (core tiles in a 2x2 grid, computed ratio, temperature by heat source, milk section, the rest behind `MoreSection`), `VariableField` per type, `PhaseEditor` for the Switch. Logic in `lib/domain/methods/` (`VariableDef`, `ShowIf`, `MethodForm`).
 
-Log flow (A9, `lib/ui/screens/log/`): `LogCupSheet` with a signals `LogCupController`. Step 1 preselects the most recently opened bag and moves on when a method chip is tapped; step 2 is the `MethodFormView`, prefilled from the last cup of that bag and method, else the method's first recipe, the last grinder and remembered gear, and the grinder's seeded setting. Café cups take a venue and a drink and never touch stock. The taste step arrives with A10.
+Log flow (A9, `lib/ui/screens/log/`): `LogCupSheet` with a signals `LogCupController`. Step 1 preselects the most recently opened bag and moves on when a method chip is tapped; step 2 is the `MethodFormView`, prefilled from the last cup of that bag and method, else the method's first recipe, the last grinder and remembered gear, and the grinder's seeded setting. Café cups take a venue and a drink and never touch stock. Step 3 (A10) is the taste step.
 
-Next: `FlavourPicker`, `FlavourWheel`, `CupCard`, `RecipeChip`, `SuggestionCard`, `StatTile`.
+Tasting (A10, `lib/ui/components/tasting/`): `FlavourPicker` (roaster notes as dashed suggestion chips, your recent flavours, family → group → note with a family or group taggable alone, "More flavours" searches every level), `FlavourChip` (family colour dot, dashed when suggested), `ComparePanel` (both, not tasted, only you). Flavours are stored by their bare code, unique across the three levels; `FlavourTaxonomy.pathOf` gives the path.
+
+Next: `FlavourWheel` (radial), `CupCard`, `RecipeChip`, `SuggestionCard`, `StatTile`.
 
 ## Platform behaviours
 

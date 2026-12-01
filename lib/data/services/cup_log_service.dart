@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import '../../core/db/app_database.dart';
 import '../../domain/cups/cup_values.dart';
 import '../../domain/methods/variable_def.dart';
+import '../../domain/tasting/tasting.dart';
 import '../repositories/bags_repository.dart';
 import '../repositories/cups_repository.dart';
 import '../repositories/stock_repository.dart';
@@ -20,6 +21,7 @@ class CupDraft {
     this.startRefId,
     this.values = const {},
     this.variables = const [],
+    this.tasting = const Tasting(),
   });
 
   final CupKind kind;
@@ -32,18 +34,39 @@ class CupDraft {
   final String? startRefId;
   final Map<String, Object?> values;
   final List<VariableDef> variables;
+  final Tasting tasting;
 
-  CupsCompanion toCompanion() => cupRecipeColumns(values, variables).copyWith(
-    kind: Value(kind),
-    bagId: Value(bagId),
-    beanId: Value(beanId),
-    venueId: Value(venueId),
-    methodId: Value(methodId),
-    brewedAt: Value(brewedAt),
-    startKind: Value(startKind),
-    startRefId: Value(startRefId),
-  );
+  CupsCompanion toCompanion() =>
+      _merge(
+        cupRecipeColumns(values, variables),
+        tasting.toCompanion(),
+      ).copyWith(
+        kind: Value(kind),
+        bagId: Value(bagId),
+        beanId: Value(beanId),
+        venueId: Value(venueId),
+        methodId: Value(methodId),
+        brewedAt: Value(brewedAt),
+        startKind: Value(startKind),
+        startRefId: Value(startRefId),
+      );
 }
+
+/// Recipe columns from [recipe], tasting columns from [taste].
+CupsCompanion _merge(CupsCompanion recipe, CupsCompanion taste) =>
+    recipe.copyWith(
+      grade: taste.grade,
+      sweetness: taste.sweetness,
+      acidity: taste.acidity,
+      bitterness: taste.bitterness,
+      body: taste.body,
+      clarity: taste.clarity,
+      finish: taste.finish,
+      balance: taste.balance,
+      astringency: taste.astringency,
+      flags: taste.flags,
+      notes: taste.notes,
+    );
 
 /// Saves, edits and deletes cups and keeps the bag's stock in step:
 /// a home cup with a bag deducts its dose, editing re-books it, deleting
@@ -59,6 +82,9 @@ class CupLogService {
   Future<Cup> log(CupDraft draft) => db.transaction(() async {
     final cup = await cups.insert(draft.toCompanion());
     await _book(cup);
+    if (draft.tasting.flavours.isNotEmpty) {
+      await cups.setFlavours(cup.id, draft.tasting.flavours);
+    }
     return cup;
   });
 
@@ -66,6 +92,7 @@ class CupLogService {
   Future<Cup> edit(String cupId, CupDraft draft) => db.transaction(() async {
     await cups.update(cupId, draft.toCompanion());
     await stock.softDeleteForCup(cupId);
+    await cups.setFlavours(cupId, draft.tasting.flavours);
     final cup = (await cups.byId(cupId))!;
     await _book(cup);
     return cup;

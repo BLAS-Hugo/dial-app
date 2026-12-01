@@ -274,5 +274,17 @@
   "logBag": "Bag",
   "logMethod": "Method",
   "logVenue": "Where?",
-  "cupLogged": "Cup logged"
+  "cupLogged": "Cup logged",
+  "compareTitle": "You vs the roaster",
+  "compareMatched": "Both",
+  "compareMissed": "Not tasted",
+  "compareExtra": "Only you",
+  "moreFlavours": "More flavours",
+  "recentFlavours": "Your recent flavours",
+  "yourFlavours": "Your flavours",
+  "flavourFamilies": "Flavours",
+  "logStepTaste": "How was it?",
+  "next": "Next",
+  "tasteFlags": "Anything off?",
+  "cupNotes": "Notes"
 }

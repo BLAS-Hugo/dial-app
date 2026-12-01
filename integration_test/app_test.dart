@@ -8,6 +8,7 @@ import 'package:dial/data/repositories/roasters_repository.dart';
 import 'package:dial/data/repositories/stock_repository.dart';
 import 'package:dial/data/seed/seed_importer.dart';
 import 'package:dial/data/repositories/catalog_repositories.dart';
+import 'package:dial/data/repositories/cups_repository.dart';
 import 'package:dial/domain/gear/gear_capabilities.dart';
 import 'package:dial/domain/methods/method_form.dart';
 import 'package:dial/l10n/gen/app_localizations.dart';
@@ -385,6 +386,8 @@ void main() {
     expect(find.text('Integration bean'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('method-v60')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('log-next')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-save')));
     await tester.pumpAndSettle();
     expect(find.text('Cup logged'), findsOneWidget);
@@ -407,6 +410,8 @@ void main() {
     await tester.enterText(find.byType(TextField).last, 'flat');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Flat white'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('log-next')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-save')));
     await tester.pumpAndSettle();
@@ -435,6 +440,96 @@ void main() {
         db.venues,
       )..where((t) => t.name.equals('Integration café'))).go();
       await (db.delete(db.bags)..where((t) => t.id.equals(bag.id))).go();
+      await (db.delete(db.beans)..where((t) => t.id.equals(bean.id))).go();
+      await (db.delete(
+        db.roasters,
+      )..where((t) => t.id.equals(roaster.id))).go();
+      await (db.delete(db.gear)..where((t) => t.id.equals(k6.id))).go();
+    });
+  });
+
+  testWidgets('taste a cup: flags and 3 flavours survive a restart', (
+    tester,
+  ) async {
+    final catalog = getIt<SeedCatalog>();
+    final k6 = await getIt<GearRepository>().insert(
+      GearDraft.fromPreset(
+        catalog.gearPresets.firstWhere((p) => p.code == 'kingrinder_k6'),
+        french: false,
+      ).toCompanion(),
+    );
+    final roaster = await getIt<RoastersRepository>().create(
+      name: 'Integration roaster',
+    );
+    final bean = await getIt<BeansRepository>().insert(
+      BeansCompanion.insert(roasterId: roaster.id, name: 'Integration bean'),
+    );
+    await getIt<BeansRepository>().setTags(bean.id, roasterNotes: {'jasmine'});
+    final bag = await getIt<BagsRepository>().create(
+      beanId: bean.id,
+      roastDate: DateTime(2026, 11, 20),
+      initialWeightG: 250,
+    );
+
+    /// The sheet's list is lazy: scroll until [f] is built, then centre it.
+    Future<void> tapIn(Finder f) async {
+      if (f.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(
+          f,
+          150,
+          scrollable: find
+              .descendant(
+                of: find.byType(BottomSheet),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+      }
+      await Scrollable.ensureVisible(tester.element(f), alignment: 0.5);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await tapIn(find.byTooltip('Log a cup'));
+    await tapIn(find.byKey(const ValueKey('method-v60')));
+    await tapIn(find.byKey(const ValueKey('log-next')));
+    await tapIn(find.byKey(const ValueKey('flag-sour')));
+    await tapIn(find.byKey(const ValueKey('flag-light')));
+    await tapIn(find.text('Jasmine'));
+    await tapIn(find.byKey(const ValueKey('flavour-nav-fruity')));
+    await tapIn(find.byKey(const ValueKey('flavour-nav-berry')));
+    await tapIn(find.byKey(const ValueKey('flavour-blueberry')));
+    await tapIn(find.byKey(const ValueKey('flavour-nav-nutty_cocoa')));
+    await tapIn(find.byKey(const ValueKey('flavour-nutty_cocoa')));
+    await tapIn(find.byKey(const ValueKey('log-save')));
+    expect(find.text('Cup logged'), findsOneWidget);
+
+    // Restart, then read the cup back.
+    await tester.pumpWidget(const SizedBox());
+    await getIt.reset();
+    await bootstrap();
+    final cup = (await getIt<CupsRepository>().byBag(bag.id)).single;
+    expect(CupFlag.decode(cup.flags), {CupFlag.sour, CupFlag.light});
+    expect(await getIt<CupsRepository>().flavours(cup.id), {
+      'jasmine',
+      'blueberry',
+      'nutty_cocoa',
+    });
+    expect(cup.grade, isNull);
+
+    final db = getIt<AppDatabase>();
+    await db.transaction(() async {
+      await (db.delete(
+        db.stockMovements,
+      )..where((t) => t.bagId.equals(bag.id))).go();
+      await (db.delete(db.cups)..where((t) => t.id.equals(cup.id))).go();
+      await (db.delete(db.bags)..where((t) => t.id.equals(bag.id))).go();
+      await (db.delete(
+        db.beanRoasterNotes,
+      )..where((t) => t.beanId.equals(bean.id))).go();
       await (db.delete(db.beans)..where((t) => t.id.equals(bean.id))).go();
       await (db.delete(
         db.roasters,

@@ -47,6 +47,32 @@ class CupsRepository extends SyncableRepository<$CupsTable, Cup> {
       r.flavour,
   };
 
+  /// Flavours tasted most often in the last [cups] cups, most used first.
+  Future<List<String>> recentFlavours({int cups = 20, int limit = 8}) async {
+    final recent =
+        await (db.selectOnly(db.cups)
+              ..addColumns([db.cups.id])
+              ..where(db.cups.deletedAt.isNull())
+              ..orderBy([OrderingTerm.desc(db.cups.brewedAt)])
+              ..limit(cups))
+            .map((r) => r.read(db.cups.id)!)
+            .get();
+    if (recent.isEmpty) return const [];
+    final count = db.cupFlavours.flavour.count();
+    final rows =
+        await (db.selectOnly(db.cupFlavours)
+              ..addColumns([db.cupFlavours.flavour, count])
+              ..where(db.cupFlavours.cupId.isIn(recent))
+              ..groupBy([db.cupFlavours.flavour])
+              ..orderBy([
+                OrderingTerm.desc(count),
+                OrderingTerm.asc(db.cupFlavours.flavour),
+              ])
+              ..limit(limit))
+            .get();
+    return [for (final r in rows) r.read(db.cupFlavours.flavour)!];
+  }
+
   /// Replaces the cup's flavours and bumps its `updatedAt`.
   Future<void> setFlavours(String cupId, Set<String> flavours) =>
       db.transaction(() async {

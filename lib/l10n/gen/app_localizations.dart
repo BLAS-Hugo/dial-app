@@ -901,6 +901,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cup logged'**
   String get cupLogged;
+
+  /// No description provided for @compareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You vs the roaster'**
+  String get compareTitle;
+
+  /// No description provided for @compareMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get compareMatched;
+
+  /// No description provided for @compareMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tasted'**
+  String get compareMissed;
+
+  /// No description provided for @compareExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you'**
+  String get compareExtra;
+
+  /// No description provided for @moreFlavours.
+  ///
+  /// In en, this message translates to:
+  /// **'More flavours'**
+  String get moreFlavours;
+
+  /// No description provided for @recentFlavours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent flavours'**
+  String get recentFlavours;
+
+  /// No description provided for @yourFlavours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your flavours'**
+  String get yourFlavours;
+
+  /// No description provided for @flavourFamilies.
+  ///
+  /// In en, this message translates to:
+  /// **'Flavours'**
+  String get flavourFamilies;
+
+  /// No description provided for @logStepTaste.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it?'**
+  String get logStepTaste;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @tasteFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything off?'**
+  String get tasteFlags;
+
+  /// No description provided for @cupNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get cupNotes;
 }
 
 class _AppLocalizationsDelegate

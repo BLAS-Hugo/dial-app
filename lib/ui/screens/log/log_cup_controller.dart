@@ -4,12 +4,14 @@ import '../../../core/db/app_database.dart';
 import '../../../core/di.dart';
 import '../../../core/settings/settings_store.dart';
 import '../../../data/repositories/bags_repository.dart';
+import '../../../data/repositories/beans_repository.dart';
 import '../../../data/repositories/catalog_repositories.dart';
 import '../../../data/repositories/cups_repository.dart';
 import '../../../data/services/cup_log_service.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../domain/cups/prefill.dart';
 import '../../../domain/methods/method_form.dart';
+import '../../../domain/tasting/tasting.dart';
 
 /// A bag offered in the "what" step.
 class BagChoice {
@@ -39,6 +41,13 @@ class LogCupController {
   final venueName = signal<String>('');
   final venues = signal<List<Venue>>(const []);
   final saving = signal<bool>(false);
+
+  /// Step 3.
+  final tasting = signal<Tasting>(const Tasting());
+  final roasterNotes = signal<Set<String>>(const {});
+  final recentFlavours = signal<List<String>>(const []);
+
+  static const totalSteps = 3;
 
   late final isCafe = computed(() => method.value?.kind == MethodKind.cafe);
 
@@ -121,9 +130,34 @@ class LogCupController {
     }
   }
 
-  void back() => step.value = 1;
+  void back() => step.value = step.value - 1;
 
-  /// Validates and saves. Returns null and sets [errors] when invalid.
+  /// Validates the brew and moves to the taste step. False when invalid.
+  Future<bool> next() async {
+    final f = form.value;
+    if (f == null) return false;
+    final problems = f.validate(values.value);
+    if (problems.isNotEmpty) {
+      errors.value = problems;
+      return false;
+    }
+    final bag = method.value?.kind == MethodKind.cafe ? null : selectedBag;
+    final notes = bag == null
+        ? const <String>{}
+        : await getIt<BeansRepository>().roasterNotes(bag.bean.id);
+    final recent = await getIt<CupsRepository>().recentFlavours();
+    batch(() {
+      roasterNotes.value = notes;
+      recentFlavours.value = recent;
+      step.value = 3;
+    });
+    return true;
+  }
+
+  void setTasting(Tasting t) => tasting.value = t;
+
+  /// Saves the cup with its tasting. Returns null when the brew is invalid
+  /// (and sends you back to it).
   Future<Cup?> save() async {
     final f = form.value;
     final m = method.value;
@@ -131,7 +165,10 @@ class LogCupController {
     final problems = f.validate(values.value);
     final cafe = m.kind == MethodKind.cafe;
     if (problems.isNotEmpty) {
-      errors.value = problems;
+      batch(() {
+        errors.value = problems;
+        step.value = 2;
+      });
       return null;
     }
     saving.value = true;
@@ -156,6 +193,7 @@ class LogCupController {
           startRefId: _prefill?.startRefId,
           values: kept,
           variables: f.variables,
+          tasting: tasting.value,
         ),
       );
       final settings = getIt<SettingsStore>();
@@ -181,6 +219,9 @@ class LogCupController {
       venueName,
       venues,
       saving,
+      tasting,
+      roasterNotes,
+      recentFlavours,
     ]) {
       s.dispose();
     }

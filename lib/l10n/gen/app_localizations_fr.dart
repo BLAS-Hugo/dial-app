@@ -483,4 +483,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cupLogged => 'Tasse enregistrée';
+
+  @override
+  String get compareTitle => 'Vous et le torréfacteur';
+
+  @override
+  String get compareMatched => 'En commun';
+
+  @override
+  String get compareMissed => 'Pas perçu';
+
+  @override
+  String get compareExtra => 'Vous seul';
+
+  @override
+  String get moreFlavours => 'Plus de saveurs';
+
+  @override
+  String get recentFlavours => 'Vos saveurs récentes';
+
+  @override
+  String get yourFlavours => 'Vos saveurs';
+
+  @override
+  String get flavourFamilies => 'Saveurs';
+
+  @override
+  String get logStepTaste => 'Alors, c\'était comment ?';
+
+  @override
+  String get next => 'Suivant';
+
+  @override
+  String get tasteFlags => 'Un défaut ?';
+
+  @override
+  String get cupNotes => 'Notes';
 }
