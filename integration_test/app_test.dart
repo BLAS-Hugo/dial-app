@@ -616,8 +616,21 @@ void main() {
     final files = _FakeFiles();
     getIt.unregister<FileGateway>();
     getIt.registerSingleton<FileGateway>(files);
+    // Runs even when the test fails, so later tests see the device as
+    // it was.
+    addTearDown(() async {
+      await backups.wipe();
+      await backups.restoreJson(before);
+    });
 
     await backups.wipe();
+    final catalog = getIt<SeedCatalog>();
+    await getIt<GearRepository>().insert(
+      GearDraft.fromPreset(
+        catalog.gearPresets.firstWhere((p) => p.code == 'kingrinder_k6'),
+        french: false,
+      ).toCompanion(),
+    );
     final roaster = await getIt<RoastersRepository>().create(
       name: 'Backup roaster',
     );
@@ -672,9 +685,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CupCard), findsOneWidget);
     expect(find.textContaining('Backup bean'), findsWidgets);
-
-    await backups.wipe();
-    await backups.restoreJson(before);
   });
 
   testWidgets('every tab is reachable from the bottom bar', (tester) async {
