@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dial/app.dart';
 import 'package:dial/core/db/app_database.dart';
 import 'package:dial/core/di.dart';
@@ -7,8 +9,10 @@ import 'package:dial/data/repositories/catalog_repositories.dart';
 import 'package:dial/data/repositories/cups_repository.dart';
 import 'package:dial/data/repositories/roasters_repository.dart';
 import 'package:dial/data/repositories/stock_repository.dart';
+import 'package:dial/data/services/cup_log_service.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
 import 'package:dial/domain/gear/gear_capabilities.dart';
+import 'package:dial/domain/methods/variable_def.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,10 +26,12 @@ void main() {
 
   useDeviceDatabaseSnapshot();
 
-  /// The K6 and a fresh 250 g bag.
-  Future<Bag> seedBag() async {
+  late GearItem k6;
+
+  /// The K6 and a fresh bag of [weightG].
+  Future<Bag> seedBag({int weightG = 250}) async {
     final catalog = getIt<SeedCatalog>();
-    await getIt<GearRepository>().insert(
+    k6 = await getIt<GearRepository>().insert(
       GearDraft.fromPreset(
         catalog.gearPresets.firstWhere((p) => p.code == 'kingrinder_k6'),
         french: false,
@@ -40,7 +46,7 @@ void main() {
     return getIt<BagsRepository>().create(
       beanId: bean.id,
       roastDate: DateTime(2026, 11, 20),
-      initialWeightG: 250,
+      initialWeightG: weightG,
     );
   }
 
@@ -190,5 +196,65 @@ void main() {
       followed: 1,
       better: 1,
     ));
+  });
+
+  testWidgets('last doses: pick an option, the bag ends at 0 g', (
+    tester,
+  ) async {
+    final bag = await seedBag(weightG: 53);
+    final v60 = (await getIt<MethodsRepository>().byCode('v60'))!;
+    await getIt<CupLogService>().log(
+      CupDraft(
+        kind: CupKind.home,
+        bagId: bag.id,
+        methodId: v60.id,
+        brewedAt: DateTime(2026, 11, 25),
+        values: {
+          'grinder': k6.id,
+          'grind_setting': 100,
+          'dose_g': 15.0,
+          'water_g': 240.0,
+          'total_time_s': 180,
+        },
+        variables: parseVariables(jsonDecode(v60.variablesJson) as List),
+      ),
+    );
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    Future<void> brewOption(String label) async {
+      await tester.tap(find.text('Beans').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Integration bean'));
+      await tester.pumpAndSettle();
+      await waitFor(tester, find.byKey(const ValueKey('last-doses')));
+      final option = find.text(label);
+      await tester.ensureVisible(option);
+      await tester.pumpAndSettle();
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'log-next');
+      await tapKey(tester, 'log-save');
+      await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
+      // An ungraded cup may still get options; close them.
+      if (find.byKey(const ValueKey('log-done')).evaluate().isNotEmpty) {
+        await tapKey(tester, 'log-done');
+      }
+      await waitFor(tester, find.byKey(const ValueKey('log-done')), gone: true);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+
+    // 38 g left: two 19 g cups.
+    await brewOption('2 × 19 g');
+    expect(await getIt<StockRepository>().remainingG(bag.id), 19);
+    await brewOption('1 × 19 g');
+    expect(await getIt<StockRepository>().remainingG(bag.id), 0);
+    final cups = await getIt<CupsRepository>().forBagAndMethod(
+      bagId: bag.id,
+      methodId: v60.id,
+    );
+    expect([for (final c in cups) c.doseG], [15, 19, 19]);
+    expect([for (final c in cups) c.waterOrYieldG], [240, 304, 304]);
   });
 }

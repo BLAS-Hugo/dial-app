@@ -92,6 +92,8 @@ Engine (B2, `packages/coffee_engine`, pure Dart): reads the latest cups of a bag
 
 Start points (B3): the brew step opens with start chips (best, last, recipe, suggestion, blank; only those that exist). A picked suggestion is the default, then the last cup, then the method's recipe; "Choose a recipe" switches recipe. Tiles changed from the start are highlighted, and more than one recipe change shows a warning and lowers the next suggestion's confidence (outcomes such as total time don't count). The best recipe (best mean grade over at least 2 cups at the same recipe) is pinned on the bean and on each bag, with "Brew it". A cup that starts from a suggestion marks it followed with an outcome (better, same, worse) against the cup it followed; `SuggestionsRepository.gate()` gives the MVP-b gate metric. Logic in `lib/domain/cups/start_points.dart`.
 
+Last doses (B4): when an open bag has fewer than 3 usual doses left, its card shows a "Finish the bag" banner for the method of its last home cup: up to 3 ways to use every gram (`N × D g`, with the water or espresso yield at the last cup's ratio and a grind hint when the dose moves by 1 g or more), then the usual dose and what it leaves. Picking one opens the log on that method with the dose and water prefilled. Doses stay inside the method's dose range. Logic in `packages/coffee_engine/lib/src/last_doses.dart` and `LastDoseService`.
+
 Next: `FlavourWheel` (radial), `StatTile`.
 
 ## Platform behaviours

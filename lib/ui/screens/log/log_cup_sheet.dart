@@ -41,6 +41,7 @@ Future<Cup?> showLogCup(
   bool edit = false,
   ({Recipe recipe, PourGuide guide})? brew,
   StartKind startAs = StartKind.last,
+  LastDoseStart? lastDose,
   DateTime Function()? clock,
 }) => showDialSheet<Cup>(
   context,
@@ -49,9 +50,18 @@ Future<Cup?> showLogCup(
     edit: edit,
     brew: brew,
     startAs: startAs,
+    lastDose: lastDose,
     clock: clock,
   ),
 );
+
+/// A last-dose option to brew: bag, method, dose and water (or yield).
+typedef LastDoseStart = ({
+  String bagId,
+  String methodId,
+  double doseG,
+  double outG,
+});
 
 /// Label of a method: the seed label for built-ins, the custom name else.
 String methodLabel(MethodDefinition m, Locale locale) {
@@ -76,6 +86,7 @@ class LogCupSheet extends StatefulWidget {
     this.edit = false,
     this.brew,
     this.startAs = StartKind.last,
+    this.lastDose,
     this.clock,
   });
 
@@ -88,6 +99,9 @@ class LogCupSheet extends StatefulWidget {
 
   /// How a duplicate of [from] is recorded: `last`, or `best`.
   final StartKind startAs;
+
+  /// A last-dose split to brew.
+  final LastDoseStart? lastDose;
 
   /// Clock for tests.
   final DateTime Function()? clock;
@@ -111,7 +125,16 @@ class _LogCupSheetState extends State<LogCupSheet> {
         as: widget.startAs,
       ),
       (null, (:final recipe, :final guide)?) => c.startFromGuide(recipe, guide),
-      _ => c.load(),
+      _ => switch (widget.lastDose) {
+        (:final bagId, :final methodId, :final doseG, :final outG)? =>
+          c.startLastDose(
+            bagId: bagId,
+            methodId: methodId,
+            doseG: doseG,
+            outG: outG,
+          ),
+        null => c.load(),
+      },
     });
   }
 

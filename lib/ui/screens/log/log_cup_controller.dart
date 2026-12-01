@@ -232,6 +232,42 @@ class LogCupController {
     loading.value = false;
   }
 
+  /// Opens the brew step on [bagId] and [methodId] with a last-dose split:
+  /// the start's values with [doseG] and [outG] in place.
+  Future<void> startLastDose({
+    required String bagId,
+    required String methodId,
+    required double doseG,
+    required double outG,
+  }) async {
+    await load(done: false);
+    if (bags.value.any((b) => b.bag.id == bagId)) this.bagId.value = bagId;
+    final m = await getIt<MethodsRepository>().byId(methodId);
+    if (m != null) {
+      await pickMethod(m);
+      final f = form.value!;
+      final dose = byRole(f.variables, 'dose');
+      final out = byRole(f.variables, 'water') ?? byRole(f.variables, 'yield');
+      final split = {
+        ...values.value,
+        if (dose != null) dose.key: doseG,
+        if (out != null) out.key: outG,
+      };
+      final s = start.value!;
+      useStart(
+        StartOption(
+          s.kind,
+          split,
+          refId: s.refId,
+          recipe: s.recipe,
+          best: s.best,
+          payload: s.payload,
+        ),
+      );
+    }
+    loading.value = false;
+  }
+
   /// Picks a method, offers its start points, applies the default one and
   /// moves to step 2.
   Future<void> pickMethod(MethodDefinition m) async {

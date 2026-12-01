@@ -44,6 +44,7 @@ class BagCard extends StatelessWidget {
     required this.state,
     required this.stock,
     this.actions = const [],
+    this.footer,
   });
 
   final DateTime roastDate;
@@ -53,6 +54,9 @@ class BagCard extends StatelessWidget {
 
   /// Popup menu entries (open, weigh, freeze, finish...).
   final List<PopupMenuEntry<VoidCallback>> actions;
+
+  /// Under the stock line, e.g. the last-dose options.
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -129,6 +133,10 @@ class BagCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (footer != null) ...[
+                  const SizedBox(height: DialSpace.m),
+                  footer!,
+                ],
               ],
             ],
           ),

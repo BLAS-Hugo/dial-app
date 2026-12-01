@@ -851,4 +851,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get brewBest => 'Brew it';
+
+  @override
+  String lastDosesTitle(String method) {
+    return 'Finish the bag on $method';
+  }
+
+  @override
+  String lastDoseSplit(int cups, String grams) {
+    return '$cups × $grams g';
+  }
+
+  @override
+  String lastDoseWater(String grams) {
+    return '$grams g water';
+  }
+
+  @override
+  String lastDoseYield(String grams) {
+    return '$grams g out';
+  }
+
+  @override
+  String lastDoseUsual(int cups, String grams, String left) {
+    return 'As usual: $cups × $grams g, $left g left';
+  }
+
+  @override
+  String lastDoseShots(int cups, String left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      cups,
+      locale: localeName,
+      other: '$cups shots left',
+      one: '1 shot left',
+    );
+    return '$_temp0, $left g spare';
+  }
+
+  @override
+  String get grindHintCoarser => 'a touch coarser';
+
+  @override
+  String get grindHintFiner => 'a touch finer';
 }

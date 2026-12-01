@@ -4,4 +4,5 @@ library;
 
 export 'src/config.dart';
 export 'src/engine.dart';
+export 'src/last_doses.dart';
 export 'src/model.dart';
