@@ -188,12 +188,18 @@ void main() {
     expect(find.text('Habituels'), findsOneWidget);
     await t.tap(find.text('Kenya'));
     await t.pumpAndSettle();
+    expect(find.text('Sachets'), findsOneWidget);
+    await t.tap(find.byTooltip('Modifier'));
+    await t.pumpAndSettle();
     expect(find.text('Modifier le café'), findsOneWidget);
     expect(find.text('Plus de détails'), findsOneWidget);
     await t.enterText(find.byKey(const ValueKey('bean-name')), 'Kenya AA');
     await t.tap(find.text('Enregistrer'));
     await t.pumpAndSettle();
-    expect(find.text('Kenya AA'), findsOneWidget);
+    expect(find.text('Kenya AA'), findsOneWidget, reason: 'detail header');
+    await t.tap(find.byTooltip('Retour'));
+    await t.pumpAndSettle();
+    expect(find.text('Kenya AA'), findsOneWidget, reason: 'list');
   });
 
   testDialWidgets('dark theme renders the form', (t) async {

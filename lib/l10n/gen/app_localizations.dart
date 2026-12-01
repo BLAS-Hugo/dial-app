@@ -691,6 +691,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} selected'**
   String selectedCount(int count);
+
+  /// No description provided for @addBagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a bag'**
+  String get addBagTitle;
+
+  /// No description provided for @bagWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get bagWeight;
+
+  /// No description provided for @roastDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Roast date'**
+  String get roastDate;
+
+  /// No description provided for @bags.
+  ///
+  /// In en, this message translates to:
+  /// **'Bags'**
+  String get bags;
+
+  /// No description provided for @noBagsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No bags of this bean yet'**
+  String get noBagsYet;
+
+  /// No description provided for @rebuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuy'**
+  String get rebuy;
+
+  /// No description provided for @rebuyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Same bean, new bag'**
+  String get rebuyHint;
+
+  /// No description provided for @bagSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed'**
+  String get bagSealed;
+
+  /// No description provided for @bagOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get bagOpen;
+
+  /// No description provided for @bagLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low'**
+  String get bagLow;
+
+  /// No description provided for @bagFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen'**
+  String get bagFrozen;
+
+  /// No description provided for @bagFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get bagFinished;
+
+  /// No description provided for @daysOffRoast.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Roasted today} =1{1 day off roast} other{{days} days off roast}}'**
+  String daysOffRoast(int days);
+
+  /// No description provided for @gramsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g left of {initial} g'**
+  String gramsLeft(String grams, int initial);
+
+  /// No description provided for @dosesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Less than a dose} =1{About 1 dose} other{About {count} doses}}'**
+  String dosesLeft(int count);
+
+  /// No description provided for @weighBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Weigh bag'**
+  String get weighBag;
+
+  /// No description provided for @weighBagHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Weigh the beans left and enter the reading'**
+  String get weighBagHint;
+
+  /// No description provided for @openBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openBag;
+
+  /// No description provided for @freezeBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze'**
+  String get freezeBag;
+
+  /// No description provided for @thawBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Thaw'**
+  String get thawBag;
+
+  /// No description provided for @finishBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finishBag;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @stockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get stockLabel;
 }
 
 class _AppLocalizationsDelegate
