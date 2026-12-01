@@ -820,4 +820,52 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get startBest => 'Meilleure';
+
+  @override
+  String get startLast => 'Dernière';
+
+  @override
+  String get startRecipe => 'Recette';
+
+  @override
+  String get startSuggestion => 'Suggestion';
+
+  @override
+  String get startBlank => 'Vierge';
+
+  @override
+  String startBestHint(String grade, int count) {
+    return 'Meilleure de ce sachet : $grade en moyenne sur $count tasses';
+  }
+
+  @override
+  String get startLastHint => 'Comme votre dernière tasse de ce sachet';
+
+  @override
+  String get startBlankHint => 'Valeurs par défaut de la méthode';
+
+  @override
+  String get chooseRecipe => 'Choisir une recette';
+
+  @override
+  String multiChange(int count) {
+    return '$count changements depuis le départ : la prochaine suggestion sera moins sûre.';
+  }
+
+  @override
+  String get changedValue => 'modifié';
+
+  @override
+  String get bestRecipe => 'Meilleure recette';
+
+  @override
+  String bestRecipeLine(String method, String grade, int count) {
+    return '$method · $grade sur $count tasses';
+  }
+
+  @override
+  String get brewBest => 'La refaire';
 }

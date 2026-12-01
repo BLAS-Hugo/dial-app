@@ -52,7 +52,7 @@ void setupLocator({AppDatabase? database, SeedCatalog? catalog}) {
     ..registerLazySingleton(() => BackupService(getIt()))
     ..registerLazySingleton(FileGateway.new)
     ..registerLazySingleton(
-      () => CupLogService(getIt(), getIt(), getIt(), getIt()),
+      () => CupLogService(getIt(), getIt(), getIt(), getIt(), getIt()),
     )
     ..registerLazySingleton(CoffeeEngine.new)
     ..registerLazySingleton(

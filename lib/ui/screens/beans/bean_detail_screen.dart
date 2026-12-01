@@ -10,9 +10,14 @@ import '../../../data/repositories/roasters_repository.dart';
 import '../../../domain/bags/bag_stock.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/dial_tokens.dart';
+import '../../../data/repositories/catalog_repositories.dart';
+import '../../../data/repositories/cups_repository.dart';
+import '../../../domain/cups/start_points.dart';
 import '../../components/bag_card.dart';
+import '../../components/best_recipe_tile.dart';
 import '../../components/inputs/quick_number_sheet.dart';
 import '../../components/inputs/step_math.dart';
+import '../log/log_cup_sheet.dart';
 import 'add_bag_sheet.dart';
 import 'bean_form_screen.dart';
 
@@ -23,10 +28,25 @@ Future<void> openBeanDetail(BuildContext context, String beanId) =>
 
 /// A bag as the detail screen shows it.
 class BagView {
-  const BagView(this.bag, this.stock, this.daysOff);
+  const BagView(this.bag, this.stock, this.daysOff, {this.cups = const []});
   final Bag bag;
   final BagStock stock;
   final int daysOff;
+
+  /// Live cups of the bag, for its best recipes.
+  final List<Cup> cups;
+}
+
+/// Best recipe per method among [cups], in method order of first use.
+List<(String methodId, BestRecipe best)> bestPerMethod(Iterable<Cup> cups) {
+  final byMethod = <String, List<Cup>>{};
+  for (final c in cups) {
+    if (c.methodId case final m?) (byMethod[m] ??= []).add(c);
+  }
+  return [
+    for (final e in byMethod.entries)
+      if (bestRecipe(e.value) case final best?) (e.key, best),
+  ];
 }
 
 /// Bean header, its bags with stock, add a bag, rebuy a staple.
@@ -62,6 +82,7 @@ class BeanDetailScreen extends StatelessWidget {
               clock,
               freezes: await bags.freezePeriods(bag.id),
             ),
+            cups: await getIt<CupsRepository>().byBag(bag.id),
           ),
       ];
     });
@@ -151,7 +172,19 @@ class BeanDetailScreen extends StatelessWidget {
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                  for (final v in bags)
+                  if (bestPerMethod([for (final v in bags) ...v.cups])
+                      case final bests when bests.isNotEmpty) ...[
+                    Text(l10n.bestRecipe, style: theme.textTheme.titleLarge),
+                    const SizedBox(height: DialSpace.s),
+                    for (final (methodId, best) in bests)
+                      _Best(
+                        key: ValueKey('best-bean-$methodId'),
+                        methodId: methodId,
+                        best: best,
+                      ),
+                    const SizedBox(height: DialSpace.l),
+                  ],
+                  for (final v in bags) ...[
                     BagCard(
                       key: ValueKey('bag-${v.bag.id}'),
                       roastDate: v.bag.roastDate,
@@ -160,6 +193,16 @@ class BeanDetailScreen extends StatelessWidget {
                       stock: v.stock,
                       actions: _actions(context, v),
                     ),
+                    for (final (methodId, best) in bestPerMethod(v.cups))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: DialSpace.m),
+                        child: _Best(
+                          key: ValueKey('best-bag-${v.bag.id}-$methodId'),
+                          methodId: methodId,
+                          best: best,
+                        ),
+                      ),
+                  ],
                 ],
               );
             },
@@ -204,5 +247,51 @@ class BeanDetailScreen extends StatelessWidget {
     if (weighed != null) {
       await getIt<BagsRepository>().correctTo(v.bag.id, weighed);
     }
+  }
+}
+
+/// A best recipe with its method and grinder looked up.
+class _Best extends StatelessWidget {
+  const _Best({super.key, required this.methodId, required this.best});
+
+  final String methodId;
+  final BestRecipe best;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context);
+    return FutureBuilder<(MethodDefinition?, GearItem?)>(
+      future: () async {
+        final m = await getIt<MethodsRepository>().byId(methodId);
+        final g = best.cup.grinderId == null
+            ? null
+            : await getIt<GearRepository>().byId(best.cup.grinderId!);
+        return (m, g);
+      }(),
+      builder: (context, snap) {
+        final (method, grinder) = snap.data ?? (null, null);
+        if (method == null) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: DialSpace.s),
+          child: BestRecipeTile(
+            best: best,
+            method: methodLabel(method, locale),
+            grinder: grinder,
+            onBrew: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final l10n = AppLocalizations.of(context);
+              final cup = await showLogCup(
+                context,
+                from: best.cup,
+                startAs: StartKind.best,
+              );
+              if (cup != null) {
+                messenger.showSnackBar(SnackBar(content: Text(l10n.cupLogged)));
+              }
+            },
+          ),
+        );
+      },
+    );
   }
 }

@@ -215,5 +215,19 @@
   "actionCloseValve": "Fermer la valve",
   "actionSwirl": "Faire tourner",
   "actionStir": "Remuer",
-  "pourCount": "{count, plural, =1{1 versement} other{{count} versements}}"
+  "pourCount": "{count, plural, =1{1 versement} other{{count} versements}}",
+  "startBest": "Meilleure",
+  "startLast": "Dernière",
+  "startRecipe": "Recette",
+  "startSuggestion": "Suggestion",
+  "startBlank": "Vierge",
+  "startBestHint": "Meilleure de ce sachet : {grade} en moyenne sur {count} tasses",
+  "startLastHint": "Comme votre dernière tasse de ce sachet",
+  "startBlankHint": "Valeurs par défaut de la méthode",
+  "chooseRecipe": "Choisir une recette",
+  "multiChange": "{count} changements depuis le départ : la prochaine suggestion sera moins sûre.",
+  "changedValue": "modifié",
+  "bestRecipe": "Meilleure recette",
+  "bestRecipeLine": "{method} · {grade} sur {count} tasses",
+  "brewBest": "La refaire"
 }

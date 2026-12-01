@@ -11,6 +11,7 @@ import '../../../domain/bags/bag_stock.dart';
 import '../../../domain/catalog/catalog_item.dart';
 import '../../../domain/catalog/localized_text.dart';
 import '../../../domain/catalog/seed_catalog.dart';
+import '../../../domain/cups/cup_values.dart';
 import '../../../domain/recipes/pour_guide.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/adaptive.dart';
@@ -25,6 +26,7 @@ import '../../components/inputs/value_tile.dart';
 import '../../components/method_form/method_form_view.dart';
 import '../../components/tasting/compare_panel.dart';
 import '../../components/suggestion_card.dart';
+import '../recipes/pour_guide_screen.dart' show recipeLabel;
 import '../../components/tasting/flavour_picker.dart';
 import 'log_cup_controller.dart';
 
@@ -38,10 +40,17 @@ Future<Cup?> showLogCup(
   Cup? from,
   bool edit = false,
   ({Recipe recipe, PourGuide guide})? brew,
+  StartKind startAs = StartKind.last,
   DateTime Function()? clock,
 }) => showDialSheet<Cup>(
   context,
-  builder: (_) => LogCupSheet(from: from, edit: edit, brew: brew, clock: clock),
+  builder: (_) => LogCupSheet(
+    from: from,
+    edit: edit,
+    brew: brew,
+    startAs: startAs,
+    clock: clock,
+  ),
 );
 
 /// Label of a method: the seed label for built-ins, the custom name else.
@@ -66,6 +75,7 @@ class LogCupSheet extends StatefulWidget {
     this.from,
     this.edit = false,
     this.brew,
+    this.startAs = StartKind.last,
     this.clock,
   });
 
@@ -75,6 +85,9 @@ class LogCupSheet extends StatefulWidget {
 
   /// Recipe and guide to brew with.
   final ({Recipe recipe, PourGuide guide})? brew;
+
+  /// How a duplicate of [from] is recorded: `last`, or `best`.
+  final StartKind startAs;
 
   /// Clock for tests.
   final DateTime Function()? clock;
@@ -92,7 +105,11 @@ class _LogCupSheetState extends State<LogCupSheet> {
     final from = widget.from;
     final brew = widget.brew;
     unawaited(switch ((from, brew)) {
-      (final Cup cup, _) => c.startFrom(cup, edit: widget.edit),
+      (final Cup cup, _) => c.startFrom(
+        cup,
+        edit: widget.edit,
+        as: widget.startAs,
+      ),
       (null, (:final recipe, :final guide)?) => c.startFromGuide(recipe, guide),
       _ => c.load(),
     });
@@ -323,10 +340,15 @@ class _BrewStep extends StatelessWidget {
           _VenueField(c: c),
           const SizedBox(height: DialSpace.l),
         ],
+        if (!c.isCafe.value && c.starts.value.length > 1) ...[
+          _StartBar(c: c),
+          const SizedBox(height: DialSpace.l),
+        ],
         MethodFormView(
           form: c.form.value!,
           values: c.values.value,
           errors: c.errors.value,
+          changed: c.changed.value,
           onChanged: c.setValue,
         ),
       ],
@@ -448,6 +470,152 @@ class _TasteStep extends StatelessWidget {
 
   static CupFlag _flag(String code) =>
       CupFlag.values.firstWhere((f) => f.code == code);
+}
+
+/// Where the brew starts: best, last, recipe, suggestion or blank. The
+/// line under the chips says what the start is; a warning shows when the
+/// brew changes more than one thing from it.
+class _StartBar extends StatelessWidget {
+  const _StartBar({required this.c});
+
+  final LogCupController c;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final theme = Theme.of(context);
+    final current = c.start.value;
+    String label(StartKind k) => switch (k) {
+      StartKind.best => l10n.startBest,
+      StartKind.last => l10n.startLast,
+      StartKind.recipe => l10n.startRecipe,
+      StartKind.suggestion => l10n.startSuggestion,
+      StartKind.blank => l10n.startBlank,
+    };
+    IconData icon(StartKind k) => switch (k) {
+      StartKind.best => Icons.star_outline,
+      StartKind.last => Icons.history,
+      StartKind.recipe => Icons.menu_book_outlined,
+      StartKind.suggestion => Icons.tips_and_updates_outlined,
+      StartKind.blank => Icons.crop_square,
+    };
+    final hint = switch (current) {
+      StartOption(kind: StartKind.best, :final best?) => l10n.startBestHint(
+        formatGrade(best.meanGrade),
+        best.cups,
+      ),
+      StartOption(kind: StartKind.last) => l10n.startLastHint,
+      StartOption(kind: StartKind.recipe, :final recipe?) => recipeLabel(
+        recipe,
+        locale,
+      ),
+      StartOption(kind: StartKind.suggestion, :final payload?) => optionTitle(
+        l10n,
+        optionFromPayload(payload, ''),
+        OptionFormat(
+          grind: (v) =>
+              c.form.value!.grindNotation(c.values.value)?.format(v) ?? '$v',
+          doseG:
+              (c.values.value[byRole(c.form.value!.variables, 'dose')?.key]
+                      as num?)
+                  ?.toDouble(),
+        ),
+      ),
+      StartOption(kind: StartKind.blank) => l10n.startBlankHint,
+      _ => null,
+    };
+    final count = c.changeCount.value;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: DialSpace.s,
+          runSpacing: DialSpace.s,
+          children: [
+            for (final s in c.starts.value)
+              ChoiceChip(
+                key: ValueKey('start-${s.kind.code}'),
+                avatar: Icon(icon(s.kind), size: 18),
+                label: Text(label(s.kind)),
+                selected: current?.kind == s.kind,
+                onSelected: (_) => c.useStart(s),
+              ),
+          ],
+        ),
+        if (hint != null) ...[
+          const SizedBox(height: DialSpace.s),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  hint,
+                  key: const ValueKey('start-hint'),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              if (current?.kind == StartKind.recipe)
+                TextButton(
+                  key: const ValueKey('choose-recipe'),
+                  onPressed: () => unawaited(_chooseRecipe(context)),
+                  child: Text(l10n.chooseRecipe),
+                ),
+            ],
+          ),
+        ],
+        if (count > 1) ...[
+          const SizedBox(height: DialSpace.s),
+          Row(
+            key: const ValueKey('multi-change-warning'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.warning_amber_rounded,
+                size: 18,
+                color: theme.colorScheme.tertiary,
+              ),
+              const SizedBox(width: DialSpace.s),
+              Expanded(
+                child: Text(
+                  l10n.multiChange(count),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  Future<void> _chooseRecipe(BuildContext context) async {
+    final locale = Localizations.localeOf(context);
+    final l10n = AppLocalizations.of(context);
+    final list = await c.recipes();
+    if (!context.mounted) return;
+    final picked = await showCatalogPicker(
+      context,
+      title: l10n.chooseRecipe,
+      selected: {?c.start.value?.recipe?.id},
+      items: [
+        for (final r in list)
+          CatalogItem(
+            code: r.id,
+            label: LocalizedText.same(recipeLabel(r, locale)),
+          ),
+      ],
+    );
+    if (picked == null || picked.isEmpty) return;
+    await c.useRecipe(list.firstWhere((r) => r.id == picked.first));
+  }
+}
+
+/// A grade as beans show it: `4`, `4.5`, `4.25`.
+String formatGrade(double g) {
+  final text = g.toStringAsFixed(2);
+  return text.replaceFirst(RegExp(r'\.?0+$'), '');
 }
 
 /// After saving: the engine's options for the next cup. Tap one to make

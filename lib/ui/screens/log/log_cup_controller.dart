@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:coffee_engine/coffee_engine.dart';
 import 'package:signals/signals.dart';
 
@@ -14,9 +16,33 @@ import '../../../data/services/suggestion_service.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../domain/cups/cup_values.dart';
 import '../../../domain/cups/prefill.dart';
+import '../../../domain/cups/start_points.dart';
 import '../../../domain/methods/method_form.dart';
 import '../../../domain/recipes/pour_guide.dart';
 import '../../../domain/tasting/tasting.dart';
+
+/// A start point of the brew step.
+class StartOption {
+  const StartOption(
+    this.kind,
+    this.values, {
+    this.refId,
+    this.recipe,
+    this.best,
+    this.payload,
+  });
+
+  final StartKind kind;
+  final Map<String, Object?> values;
+
+  /// Cup, recipe or suggestion id, stored as the cup's `startRefId`.
+  final String? refId;
+  final Recipe? recipe;
+  final BestRecipe? best;
+
+  /// The suggestion's stored option.
+  final Map<String, dynamic>? payload;
+}
 
 /// A bag offered in the "what" step.
 class BagChoice {
@@ -60,6 +86,25 @@ class LogCupController {
 
   static const totalSteps = 3;
   static const savedStep = 4;
+
+  /// Step 2: where the brew can start from, the one in use, and what the
+  /// brew changed since.
+  final starts = signal<List<StartOption>>(const []);
+  final start = signal<StartOption?>(null);
+  late final changed = computed(() {
+    final f = form.value;
+    final s = start.value;
+    if (f == null || s == null || isCafe.value) return const <String>{};
+    final visible = f.visible(values.value);
+    return changedKeys(s.values, values.value, visible);
+  });
+
+  /// Recipe changes since the start; more than one can't be attributed.
+  late final changeCount = computed(
+    () => form.value == null
+        ? 0
+        : recipeChanges(changed.value, form.value!.variables),
+  );
 
   late final isCafe = computed(() => method.value?.kind == MethodKind.cafe);
 
@@ -107,7 +152,12 @@ class LogCupController {
   /// Opens the brew step from an existing cup. With [edit] the cup keeps
   /// its tasting and date and Save writes over it; otherwise it is a
   /// duplicate ("log the same again"): same recipe, fresh tasting, now.
-  Future<void> startFrom(Cup cup, {required bool edit}) async {
+  /// A duplicate starts as [as]: `last`, or `best` from a best recipe.
+  Future<void> startFrom(
+    Cup cup, {
+    required bool edit,
+    StartKind as = StartKind.last,
+  }) async {
     await load(done: false);
     if (cup.bagId case final id? when bags.value.every((b) => b.bag.id != id)) {
       // A finished bag is not offered for new cups but its cups stay
@@ -151,13 +201,18 @@ class LogCupController {
             cup.startKind ?? StartKind.blank,
             startRefId: cup.startRefId,
           )
-        : Prefill(start, StartKind.last, startRefId: cup.id);
+        : Prefill(start, as, startRefId: cup.id);
     editing = edit ? cup : null;
     batch(() {
       bagId.value = cup.bagId ?? bagId.value;
       method.value = m;
       form.value = f;
       values.value = start;
+      this.start.value = StartOption(
+        _prefill!.start,
+        start,
+        refId: _prefill!.startRefId,
+      );
       venueName.value = venue?.name ?? '';
       tasting.value = taste;
       step.value = 2;
@@ -177,46 +232,153 @@ class LogCupController {
     loading.value = false;
   }
 
-  /// Picks a method, prefills the brew and moves to step 2.
+  /// Picks a method, offers its start points, applies the default one and
+  /// moves to step 2.
   Future<void> pickMethod(MethodDefinition m) async {
     final f = MethodForm.fromDefinition(
       m,
       catalog: getIt<SeedCatalog>(),
       gear: _gear,
     );
+    final list = m.kind == MethodKind.cafe
+        ? [StartOption(StartKind.blank, f.defaults())]
+        : await _startsFor(m, f);
+    final brew = _brew?.recipe.methodId == m.id;
+    StartOption? pick(StartKind k) =>
+        list.where((s) => s.kind == k).firstOrNull;
+    final first = brew
+        ? pick(StartKind.recipe)!
+        : pick(StartKind.suggestion) ??
+              pick(StartKind.last) ??
+              pick(StartKind.recipe) ??
+              list.last;
+    _prefill = Prefill(first.values, first.kind, startRefId: first.refId);
+    batch(() {
+      method.value = m;
+      form.value = f;
+      starts.value = list;
+      start.value = first;
+      values.value = first.values;
+      errors.value = const {};
+      step.value = 2;
+    });
+  }
+
+  /// Best, last, recipe, suggestion and blank, when they exist.
+  Future<List<StartOption>> _startsFor(
+    MethodDefinition m,
+    MethodForm f, {
+    Recipe? recipe,
+  }) async {
     final cups = getIt<CupsRepository>();
     final settings = getIt<SettingsStore>();
     final bag = bagId.value;
     final brew = _brew?.recipe.methodId == m.id ? _brew : null;
-    final p = m.kind == MethodKind.cafe
-        ? Prefill(f.defaults(), StartKind.blank)
-        : prefill(
-            form: f,
-            kind: m.kind,
-            lastSameBag: bag == null
-                ? null
-                : await cups.lastFor(bagId: bag, methodId: m.id),
-            lastSameMethod: await cups.lastForMethod(m.id),
-            recipe:
-                brew?.recipe ??
-                await getIt<RecipesRepository>().defaultFor(
-                  m.id,
-                  seedOrder: [
-                    for (final r in getIt<SeedCatalog>().recipes) r.code,
-                  ],
-                ),
-            guide: brew?.guide,
-            lastPaperId: settings.lastPaperId.value,
-            lastWaterId: settings.lastWaterId.value,
+    final lastSameMethod = await cups.lastForMethod(m.id);
+    final theRecipe =
+        recipe ??
+        brew?.recipe ??
+        await getIt<RecipesRepository>().defaultFor(
+          m.id,
+          seedOrder: [for (final r in getIt<SeedCatalog>().recipes) r.code],
+        );
+    Prefill base({Recipe? recipe, PourGuide? guide}) => prefill(
+      form: f,
+      kind: m.kind,
+      lastSameMethod: lastSameMethod,
+      recipe: recipe,
+      guide: guide,
+      lastPaperId: settings.lastPaperId.value,
+      lastWaterId: settings.lastWaterId.value,
+    );
+    Map<String, Object?> fromCup(Cup c) => {
+      ...f.defaults(),
+      ...valuesFromCup(c, f.variables),
+    };
+
+    final bagCups = bag == null
+        ? const <Cup>[]
+        : await cups.forBagAndMethod(bagId: bag, methodId: m.id);
+    final last = bagCups.lastOrNull;
+    final best = bestRecipe(bagCups);
+    final pending = last == null
+        ? null
+        : await getIt<SuggestionsRepository>().pendingAfter(
+            bagId: bag!,
+            methodId: m.id,
+            afterCupId: last.id,
           );
-    _prefill = p;
+
+    StartOption? suggestion;
+    if (pending != null && last != null) {
+      final payload = jsonDecode(pending.payloadJson) as Map<String, dynamic>;
+      final back = payload['variable'] == 'backToBest'
+          ? bagCups.where((c) => c.id == payload['cupId']).firstOrNull
+          : null;
+      suggestion = StartOption(
+        StartKind.suggestion,
+        back != null
+            ? fromCup(back)
+            : applySuggestion(fromCup(last), payload, f.variables),
+        refId: pending.id,
+        payload: payload,
+      );
+    }
+    final fromRecipe = theRecipe == null
+        ? null
+        : base(
+            recipe: theRecipe,
+            guide: brew?.recipe.id == theRecipe.id ? brew?.guide : null,
+          );
+    return [
+      if (best != null)
+        StartOption(
+          StartKind.best,
+          fromCup(best.cup),
+          refId: best.cup.id,
+          best: best,
+        ),
+      if (last != null)
+        StartOption(StartKind.last, fromCup(last), refId: last.id),
+      if (fromRecipe != null)
+        StartOption(
+          StartKind.recipe,
+          fromRecipe.values,
+          refId: theRecipe!.id,
+          recipe: theRecipe,
+        ),
+      ?suggestion,
+      StartOption(StartKind.blank, base().values),
+    ];
+  }
+
+  /// Starts the brew over from [option]: its values, and the baseline the
+  /// "what changed" highlights compare against.
+  void useStart(StartOption option) {
+    _prefill = Prefill(option.values, option.kind, startRefId: option.refId);
     batch(() {
-      method.value = m;
-      form.value = f;
-      values.value = p.values;
+      start.value = option;
+      values.value = option.values;
       errors.value = const {};
-      step.value = 2;
     });
+  }
+
+  /// Recipes of the current method, for the recipe start.
+  Future<List<Recipe>> recipes() async {
+    final m = method.value;
+    if (m == null) return const [];
+    return getIt<RecipesRepository>().byMethod(m.id);
+  }
+
+  /// Switches the recipe start to [recipe] and uses it.
+  Future<void> useRecipe(Recipe recipe) async {
+    final m = method.value;
+    final f = form.value;
+    if (m == null || f == null) return;
+    final list = await _startsFor(m, f, recipe: recipe);
+    final option = list.firstWhere((s) => s.kind == StartKind.recipe);
+    starts.value = list;
+    useStart(option);
   }
 
   void setValue(String key, Object? value) {
@@ -299,7 +461,10 @@ class LogCupController {
       if (cup.paperId != null) settings.lastPaperId.value = cup.paperId;
       if (cup.waterId != null) settings.lastWaterId.value = cup.waterId;
       if (original == null) {
-        final next = await getIt<SuggestionService>().forCup(cup);
+        final next = await getIt<SuggestionService>().forCup(
+          cup,
+          changedVariables: changeCount.value,
+        );
         if (next.isNotEmpty) {
           batch(() {
             saved.value = cup;
@@ -345,6 +510,10 @@ class LogCupController {
     ]) {
       s.dispose();
     }
+    changeCount.dispose();
+    changed.dispose();
+    starts.dispose();
+    start.dispose();
     isCafe.dispose();
   }
 }

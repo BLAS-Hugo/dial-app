@@ -803,4 +803,52 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get startBest => 'Best';
+
+  @override
+  String get startLast => 'Last cup';
+
+  @override
+  String get startRecipe => 'Recipe';
+
+  @override
+  String get startSuggestion => 'Suggestion';
+
+  @override
+  String get startBlank => 'Blank';
+
+  @override
+  String startBestHint(String grade, int count) {
+    return 'Best of this bag: $grade on average over $count cups';
+  }
+
+  @override
+  String get startLastHint => 'Same as your last cup of this bag';
+
+  @override
+  String get startBlankHint => 'Method defaults';
+
+  @override
+  String get chooseRecipe => 'Choose a recipe';
+
+  @override
+  String multiChange(int count) {
+    return '$count things changed from the start: the next suggestion will be less sure.';
+  }
+
+  @override
+  String get changedValue => 'changed';
+
+  @override
+  String get bestRecipe => 'Best recipe';
+
+  @override
+  String bestRecipeLine(String method, String grade, int count) {
+    return '$method · $grade over $count cups';
+  }
+
+  @override
+  String get brewBest => 'Brew it';
 }

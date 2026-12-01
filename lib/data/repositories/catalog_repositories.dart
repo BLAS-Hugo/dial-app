@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import '../../core/db/app_database.dart';
@@ -137,4 +139,64 @@ class SuggestionsRepository
             )
             ..orderBy([(t) => OrderingTerm.asc(t.id)]))
           .get();
+
+  /// The option picked after [afterCupId] and not brewed yet, if any.
+  Future<Suggestion?> pendingAfter({
+    required String bagId,
+    required String methodId,
+    required String afterCupId,
+  }) async {
+    final rows = await byBagAndMethod(bagId, methodId);
+    for (final s in rows.reversed) {
+      if (s.followedByCupId != null) continue;
+      final payload = jsonDecode(s.payloadJson) as Map<String, dynamic>;
+      if (payload['afterCupId'] == afterCupId) return s;
+    }
+    return null;
+  }
+
+  /// Marks [id] as followed by [cupId], with its outcome when known.
+  Future<void> follow(String id, String cupId, SuggestionOutcome? outcome) =>
+      (db.update(db.suggestions)..where((t) => t.id.equals(id))).write(
+        SuggestionsCompanion(
+          followedByCupId: Value(cupId),
+          outcome: Value(outcome),
+          updatedAt: Value(DateTime.now()),
+        ),
+      );
+
+  /// Frees the suggestions [cupId] followed (the cup was deleted or now
+  /// starts elsewhere).
+  Future<void> unfollowCup(String cupId) =>
+      (db.update(
+        db.suggestions,
+      )..where((t) => t.followedByCupId.equals(cupId))).write(
+        SuggestionsCompanion(
+          followedByCupId: const Value(null),
+          outcome: const Value(null),
+          updatedAt: Value(DateTime.now()),
+        ),
+      );
+
+  /// The MVP-b gate: followed suggestions with an outcome, and how many of
+  /// them led to a better grade.
+  Future<({int followed, int better})> gate() async {
+    final rows =
+        await (db.select(db.suggestions)..where(
+              (t) =>
+                  t.deletedAt.isNull() &
+                  t.followedByCupId.isNotNull() &
+                  t.outcome.isNotNull(),
+            ))
+            .get();
+    return (
+      followed: rows.length,
+      better: rows.where((s) => s.outcome == SuggestionOutcome.better).length,
+    );
+  }
 }
+
+/// True once at least [minFollowed] suggestions were followed and more
+/// than half of them made the next cup better.
+bool gateMet(({int followed, int better}) g, {int minFollowed = 20}) =>
+    g.followed >= minFollowed && g.better * 2 > g.followed;

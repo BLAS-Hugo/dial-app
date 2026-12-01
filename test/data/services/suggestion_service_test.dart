@@ -197,4 +197,133 @@ void main() {
     rows = await repo.byBagAndMethod(bag.id, v60.id);
     expect(rows, hasLength(1));
   });
+
+  group('outcome tracking', () {
+    Future<Cup> follow(Suggestion s, {double? grade}) =>
+        getIt<CupLogService>().log(
+          CupDraft(
+            kind: CupKind.home,
+            bagId: bag.id,
+            methodId: v60.id,
+            brewedAt: DateTime(2026, 11, 21, 8, minute++),
+            startKind: StartKind.suggestion,
+            startRefId: s.id,
+            values: v60Values(grind: 96),
+            variables: parseVariables(jsonDecode(v60.variablesJson) as List),
+            tasting: Tasting(grade: grade),
+          ),
+        );
+
+    test(
+      'a cup that follows a suggestion records better, same or worse',
+      () async {
+        final repo = getIt<SuggestionsRepository>();
+        final before = await log(
+          v60,
+          v60Values(),
+          flags: {CupFlag.sour},
+          grade: 3,
+        );
+        final s = await service.choose(
+          before,
+          (await service.forCup(before)).first,
+        );
+        expect(
+          await repo.pendingAfter(
+            bagId: bag.id,
+            methodId: v60.id,
+            afterCupId: before.id,
+          ),
+          isNotNull,
+        );
+
+        final after = await follow(s, grade: 3.5);
+        var row = (await repo.byId(s.id))!;
+        expect(row.followedByCupId, after.id);
+        expect(row.outcome, SuggestionOutcome.better);
+        expect(
+          await repo.pendingAfter(
+            bagId: bag.id,
+            methodId: v60.id,
+            afterCupId: before.id,
+          ),
+          isNull,
+        );
+
+        // Editing the grade re-derives it.
+        await getIt<CupLogService>().edit(
+          after.id,
+          CupDraft(
+            kind: CupKind.home,
+            bagId: bag.id,
+            methodId: v60.id,
+            brewedAt: after.brewedAt,
+            startKind: StartKind.suggestion,
+            startRefId: s.id,
+            values: v60Values(grind: 96),
+            variables: parseVariables(jsonDecode(v60.variablesJson) as List),
+            tasting: const Tasting(grade: 2.5),
+          ),
+        );
+        row = (await repo.byId(s.id))!;
+        expect(row.outcome, SuggestionOutcome.worse);
+
+        // Deleting the cup frees the suggestion again.
+        await getIt<CupLogService>().delete(after.id);
+        row = (await repo.byId(s.id))!;
+        expect(row.followedByCupId, isNull);
+        expect(row.outcome, isNull);
+      },
+    );
+
+    test('no outcome until both cups are graded', () async {
+      final before = await log(v60, v60Values(), flags: {CupFlag.sour});
+      final s = await service.choose(
+        before,
+        (await service.forCup(before)).first,
+      );
+      await follow(s, grade: 4);
+      final row = (await getIt<SuggestionsRepository>().byId(s.id))!;
+      expect(row.followedByCupId, isNotNull);
+      expect(row.outcome, isNull);
+    });
+
+    test('the gate metric: 20 followed, more than half better', () async {
+      final repo = getIt<SuggestionsRepository>();
+      expect(gateMet(await repo.gate()), isFalse);
+      for (var i = 0; i < 20; i++) {
+        final before = await log(
+          v60,
+          v60Values(),
+          flags: {CupFlag.sour},
+          grade: 3,
+        );
+        final s = await service.choose(
+          before,
+          (await service.forCup(before)).first,
+        );
+        await follow(s, grade: i < 11 ? 3.5 : 2.5);
+      }
+      final gate = await repo.gate();
+      expect(gate, (followed: 20, better: 11));
+      expect(gateMet(gate), isTrue);
+      expect(gateMet((followed: 20, better: 10)), isFalse);
+      expect(gateMet((followed: 19, better: 19)), isFalse);
+    });
+
+    test(
+      'the latest cup changing several things lowers the confidence',
+      () async {
+        await log(v60, v60Values(), flags: {CupFlag.sour, CupFlag.light});
+        final cup = await log(
+          v60,
+          v60Values(),
+          flags: {CupFlag.sour, CupFlag.light},
+        );
+        final options = await service.forCup(cup, changedVariables: 2);
+        expect(options.first.confidence, Confidence.tentative);
+        expect(options.first.reason.multiChange, isTrue);
+      },
+    );
+  });
 }
