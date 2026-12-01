@@ -15,7 +15,6 @@
   "emptyBeansBody": "Bags you add show up here with what is left in each.",
   "emptyInsightsTitle": "Nothing to learn from yet",
   "emptyInsightsBody": "Log a few cups and Dial starts spotting what works for each bag.",
-  "comingSoon": "Coming in the next PR.",
   "settingsAppearance": "Appearance",
   "themeSystem": "System",
   "themeLight": "Light",
@@ -269,5 +268,11 @@
     }
   },
   "removePhase": "Remove phase",
-  "addPhase": "Add phase"
+  "addPhase": "Add phase",
+  "logStepWhat": "What are you brewing?",
+  "logNoBag": "No open bag. Home cups won't change any stock.",
+  "logBag": "Bag",
+  "logMethod": "Method",
+  "logVenue": "Where?",
+  "cupLogged": "Cup logged"
 }

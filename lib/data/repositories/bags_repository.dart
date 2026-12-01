@@ -116,6 +116,36 @@ class BagsRepository extends SyncableRepository<$BagsTable, Bag> {
     );
   }
 
+  /// Bags you can brew from, with their bean and roaster: open bags first
+  /// (most recently opened on top), then sealed ones, newest first.
+  Future<List<(Bag, Bean, Roaster)>> forLogging() async {
+    final rows =
+        await (db.select(db.bags).join([
+                innerJoin(db.beans, db.beans.id.equalsExp(db.bags.beanId)),
+                innerJoin(
+                  db.roasters,
+                  db.roasters.id.equalsExp(db.beans.roasterId),
+                ),
+              ])
+              ..where(
+                db.bags.deletedAt.isNull() &
+                    db.beans.deletedAt.isNull() &
+                    db.bags.status.isIn([
+                      BagStatus.open.code,
+                      BagStatus.sealed.code,
+                    ]),
+              )
+              ..orderBy([
+                OrderingTerm.desc(db.bags.openedAt),
+                OrderingTerm.desc(db.bags.id),
+              ]))
+            .get();
+    return [
+      for (final r in rows)
+        (r.readTable(db.bags), r.readTable(db.beans), r.readTable(db.roasters)),
+    ];
+  }
+
   Future<List<Bag>> byBean(String beanId) =>
       (db.select(db.bags)
             ..where((t) => t.beanId.equals(beanId) & t.deletedAt.isNull())

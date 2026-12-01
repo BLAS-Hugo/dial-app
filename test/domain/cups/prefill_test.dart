@@ -1,0 +1,198 @@
+import 'dart:convert';
+
+import 'package:dial/core/db/app_database.dart';
+import 'package:dial/data/services/cup_log_service.dart';
+import 'package:dial/domain/cups/cup_values.dart';
+import 'package:dial/domain/cups/prefill.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../catalog/seed_files.dart';
+import '../methods/method_fixtures.dart';
+
+Recipe recipe(String code) {
+  final seed = seedCatalog().recipes.firstWhere((r) => r.code == code);
+  return Recipe(
+    id: 'r-$code',
+    createdAt: DateTime(2026),
+    updatedAt: DateTime(2026),
+    code: code,
+    methodId: seed.method,
+    name: seed.label.en,
+    ratio: seed.ratio,
+    doseG: seed.doseG,
+    targetTimeMinS: seed.targetTime?.min,
+    targetTimeMaxS: seed.targetTime?.max,
+    agitation: seed.agitation,
+    phasesJson: jsonEncode(seed.phases),
+  );
+}
+
+Cup cupFrom(CupDraft d, {String id = 'c1'}) {
+  final c = d.toCompanion();
+  return Cup(
+    id: id,
+    createdAt: DateTime(2026),
+    updatedAt: DateTime(2026),
+    kind: d.kind,
+    bagId: d.bagId,
+    methodId: d.methodId,
+    brewedAt: d.brewedAt,
+    doseG: c.doseG.value,
+    waterOrYieldG: c.waterOrYieldG.value,
+    grinderId: c.grinderId.value,
+    grindSetting: c.grindSetting.value,
+    tempC: c.tempC.value,
+    tempLevel: c.tempLevel.value,
+    totalTimeS: c.totalTimeS.value,
+    paperId: c.paperId.value,
+    waterId: c.waterId.value,
+    valuesJson: c.valuesJson.value,
+    drinkType: c.drinkType.value,
+    milkType: c.milkType.value,
+    milkG: c.milkG.value,
+    flags: 0,
+    excluded: false,
+  );
+}
+
+void main() {
+  final catalog = seedCatalog();
+  final k6 = gearFromPreset(catalog, 'kingrinder_k6');
+  final ninja = gearFromPreset(catalog, 'ninja_luxe_cafe');
+  final paper = gearFromPreset(catalog, 'cafec_abaca');
+  final water = gearFromPreset(catalog, 'filtered_water');
+
+  test('cup values round-trip through typed columns and JSON', () {
+    final form = formFor(catalog, 'switch', gear: [k6]);
+    final values = <String, Object?>{
+      'dose_g': 15.0,
+      'water_g': 240.0,
+      'grinder': k6.id,
+      'grind_setting': 95,
+      'total_time_s': 180,
+      'agitation': 'stir',
+      'phases': [
+        {'valve': 'closed', 'water_to_g': 240.0, 'at_s': 0},
+      ],
+    };
+    final cup = cupFrom(
+      CupDraft(
+        kind: CupKind.home,
+        brewedAt: DateTime(2026),
+        values: values,
+        variables: form.variables,
+      ),
+    );
+    expect(cup.grinderId, k6.id);
+    expect(valuesFromCup(cup, form.variables), values);
+  });
+
+  group('prefill', () {
+    test('V60 first cup: recipe, K6 filter default, remembered gear', () {
+      final form = formFor(catalog, 'v60', gear: [k6, paper, water]);
+      final p = prefill(
+        form: form,
+        kind: MethodKind.pourOver,
+        recipe: recipe('v60_double_bloom_single_pour'),
+        lastPaperId: paper.id,
+        lastWaterId: 'gone',
+      );
+      expect(p.start, StartKind.recipe);
+      expect(p.startRefId, 'r-v60_double_bloom_single_pour');
+      expect(p.values['dose_g'], 15.0);
+      expect(p.values['water_g'], 250.0);
+      expect(p.values['total_time_s'], 210);
+      expect(p.values['agitation'], 'swirl');
+      expect(p.values['grinder'], k6.id);
+      expect(p.values['grind_setting'], 100);
+      expect(p.values['paper'], paper.id);
+      expect(p.values.containsKey('water'), isFalse);
+      expect(form.validate(p.values), isEmpty);
+    });
+
+    test('espresso prefers the machine and uses the recipe window', () {
+      final form = formFor(catalog, 'espresso', gear: [k6, ninja]);
+      final p = prefill(
+        form: form,
+        kind: MethodKind.espresso,
+        recipe: recipe('espresso_classic'),
+      );
+      expect(p.values['grinder'], ninja.id);
+      expect(p.values['dose_g'], 18.0);
+      expect(p.values['yield_g'], 36.0);
+      expect(p.values['time_s'], 29);
+      expect(p.values.containsKey('grind_setting'), isFalse);
+    });
+
+    test('Switch phases resolve from the recipe', () {
+      final form = formFor(catalog, 'switch', gear: [k6]);
+      final p = prefill(
+        form: form,
+        kind: MethodKind.hybrid,
+        recipe: recipe('switch_closed_steep_open'),
+      );
+      expect(p.values['phases'], [
+        {'valve': 'closed', 'water_to_g': 240.0, 'at_s': 0},
+        {'valve': 'closed', 'at_s': 30},
+        {'valve': 'open', 'at_s': 120},
+      ]);
+      expect(form.validate(p.values), isEmpty);
+    });
+
+    test('the last cup of this bag and method wins', () {
+      final form = formFor(catalog, 'v60', gear: [k6]);
+      final last = cupFrom(
+        CupDraft(
+          kind: CupKind.home,
+          bagId: 'b',
+          brewedAt: DateTime(2026),
+          variables: form.variables,
+          values: {
+            'dose_g': 16.5,
+            'water_g': 270.0,
+            'grinder': k6.id,
+            'grind_setting': 88,
+            'total_time_s': 195,
+          },
+        ),
+      );
+      final p = prefill(
+        form: form,
+        kind: MethodKind.pourOver,
+        lastSameBag: last,
+        recipe: recipe('v60_bloom_one_pour'),
+      );
+      expect(p.start, StartKind.last);
+      expect(p.startRefId, 'c1');
+      expect(p.values['dose_g'], 16.5);
+      expect(p.values['grind_setting'], 88);
+      expect(p.values['total_time_s'], 195);
+    });
+
+    test('another bag keeps the grinder and its setting, not the dose', () {
+      final form = formFor(catalog, 'v60', gear: [k6, paper]);
+      final last = cupFrom(
+        CupDraft(
+          kind: CupKind.home,
+          brewedAt: DateTime(2026),
+          variables: form.variables,
+          values: {
+            'dose_g': 20.0,
+            'grinder': k6.id,
+            'grind_setting': 90,
+            'paper': paper.id,
+          },
+        ),
+      );
+      final p = prefill(
+        form: form,
+        kind: MethodKind.pourOver,
+        lastSameMethod: last,
+      );
+      expect(p.start, StartKind.blank);
+      expect(p.values['dose_g'], 15.0);
+      expect(p.values['grind_setting'], 90);
+      expect(p.values['paper'], paper.id);
+    });
+  });
+}

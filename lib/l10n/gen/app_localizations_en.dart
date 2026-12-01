@@ -58,9 +58,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Log a few cups and Dial starts spotting what works for each bag.';
 
   @override
-  String get comingSoon => 'Coming in the next PR.';
-
-  @override
   String get settingsAppearance => 'Appearance';
 
   @override
@@ -455,4 +452,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addPhase => 'Add phase';
+
+  @override
+  String get logStepWhat => 'What are you brewing?';
+
+  @override
+  String get logNoBag => 'No open bag. Home cups won\'t change any stock.';
+
+  @override
+  String get logBag => 'Bag';
+
+  @override
+  String get logMethod => 'Method';
+
+  @override
+  String get logVenue => 'Where?';
+
+  @override
+  String get cupLogged => 'Cup logged';
 }

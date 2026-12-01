@@ -188,12 +188,6 @@ abstract class AppLocalizations {
   /// **'Log a few cups and Dial starts spotting what works for each bag.'**
   String get emptyInsightsBody;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming in the next PR.'**
-  String get comingSoon;
-
   /// No description provided for @settingsAppearance.
   ///
   /// In en, this message translates to:
@@ -871,6 +865,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add phase'**
   String get addPhase;
+
+  /// No description provided for @logStepWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you brewing?'**
+  String get logStepWhat;
+
+  /// No description provided for @logNoBag.
+  ///
+  /// In en, this message translates to:
+  /// **'No open bag. Home cups won\'t change any stock.'**
+  String get logNoBag;
+
+  /// No description provided for @logBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Bag'**
+  String get logBag;
+
+  /// No description provided for @logMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get logMethod;
+
+  /// No description provided for @logVenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Where?'**
+  String get logVenue;
+
+  /// No description provided for @cupLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup logged'**
+  String get cupLogged;
 }
 
 class _AppLocalizationsDelegate

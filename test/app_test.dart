@@ -64,6 +64,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Log a cup'));
     await tester.pumpAndSettle();
-    expect(find.text('Coming in the next PR.'), findsOneWidget);
+    expect(find.text('What are you brewing?'), findsOneWidget);
   });
 }

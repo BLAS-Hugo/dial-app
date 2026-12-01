@@ -58,9 +58,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Notez quelques tasses et Dial repérera ce qui marche pour chaque paquet.';
 
   @override
-  String get comingSoon => 'Arrive dans la prochaine PR.';
-
-  @override
   String get settingsAppearance => 'Apparence';
 
   @override
@@ -467,4 +464,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get addPhase => 'Ajouter une phase';
+
+  @override
+  String get logStepWhat => 'Qu\'est-ce que vous préparez ?';
+
+  @override
+  String get logNoBag =>
+      'Aucun paquet ouvert. Les tasses maison ne changeront aucun stock.';
+
+  @override
+  String get logBag => 'Paquet';
+
+  @override
+  String get logMethod => 'Méthode';
+
+  @override
+  String get logVenue => 'Où ?';
+
+  @override
+  String get cupLogged => 'Tasse enregistrée';
 }

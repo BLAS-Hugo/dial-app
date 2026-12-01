@@ -19,6 +19,27 @@ class CupsRepository extends SyncableRepository<$CupsTable, Cup> {
             ..orderBy([(t) => OrderingTerm.desc(t.brewedAt)]))
           .get();
 
+  /// Most recent live cup of [bagId] brewed with [methodId].
+  Future<Cup?> lastFor({required String bagId, required String methodId}) =>
+      (db.select(db.cups)
+            ..where(
+              (t) =>
+                  t.bagId.equals(bagId) &
+                  t.methodId.equals(methodId) &
+                  t.deletedAt.isNull(),
+            )
+            ..orderBy([(t) => OrderingTerm.desc(t.brewedAt)])
+            ..limit(1))
+          .getSingleOrNull();
+
+  /// Most recent live cup brewed with [methodId], any bag.
+  Future<Cup?> lastForMethod(String methodId) =>
+      (db.select(db.cups)
+            ..where((t) => t.methodId.equals(methodId) & t.deletedAt.isNull())
+            ..orderBy([(t) => OrderingTerm.desc(t.brewedAt)])
+            ..limit(1))
+          .getSingleOrNull();
+
   Future<Set<String>> flavours(String cupId) async => {
     for (final r in await (db.select(
       db.cupFlavours,

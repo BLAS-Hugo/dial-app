@@ -78,6 +78,8 @@ Bags (A7): `BagCard`, `StockBar`.
 
 Method form (A8, `lib/ui/components/method_form/`): `MethodFormView` renders any method from its `methods.json` variables (core tiles in a 2x2 grid, computed ratio, temperature by heat source, milk section, the rest behind `MoreSection`), `VariableField` per type, `PhaseEditor` for the Switch. Logic in `lib/domain/methods/` (`VariableDef`, `ShowIf`, `MethodForm`).
 
+Log flow (A9, `lib/ui/screens/log/`): `LogCupSheet` with a signals `LogCupController`. Step 1 preselects the most recently opened bag and moves on when a method chip is tapped; step 2 is the `MethodFormView`, prefilled from the last cup of that bag and method, else the method's first recipe, the last grinder and remembered gear, and the grinder's seeded setting. Café cups take a venue and a drink and never touch stock. The taste step arrives with A10.
+
 Next: `FlavourPicker`, `FlavourWheel`, `CupCard`, `RecipeChip`, `SuggestionCard`, `StatTile`.
 
 ## Platform behaviours
