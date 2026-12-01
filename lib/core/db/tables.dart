@@ -170,8 +170,10 @@ class Recipes extends Table with Syncable {
   /// Fixed dose, mostly for espresso recipes; filter recipes scale.
   RealColumn get doseG => real().nullable()();
 
-  /// Target total brew time (filter) or shot time (espresso).
-  IntColumn get targetTimeS => integer().nullable()();
+  /// Target total brew time (filter) or shot time window (espresso).
+  /// Filter templates give one time, so min equals max.
+  IntColumn get targetTimeMinS => integer().nullable()();
+  IntColumn get targetTimeMaxS => integer().nullable()();
 
   /// `none`, `swirl`, `stir`... from the `agitation` variable options.
   TextColumn get agitation => text().nullable()();

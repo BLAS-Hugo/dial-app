@@ -7891,12 +7891,23 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _targetTimeSMeta = const VerificationMeta(
-    'targetTimeS',
+  static const VerificationMeta _targetTimeMinSMeta = const VerificationMeta(
+    'targetTimeMinS',
   );
   @override
-  late final GeneratedColumn<int> targetTimeS = GeneratedColumn<int>(
-    'target_time_s',
+  late final GeneratedColumn<int> targetTimeMinS = GeneratedColumn<int>(
+    'target_time_min_s',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetTimeMaxSMeta = const VerificationMeta(
+    'targetTimeMaxS',
+  );
+  @override
+  late final GeneratedColumn<int> targetTimeMaxS = GeneratedColumn<int>(
+    'target_time_max_s',
     aliasedName,
     true,
     type: DriftSqlType.int,
@@ -7937,7 +7948,8 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
     name,
     ratio,
     doseG,
-    targetTimeS,
+    targetTimeMinS,
+    targetTimeMaxS,
     agitation,
     phasesJson,
   ];
@@ -8016,12 +8028,21 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
         doseG.isAcceptableOrUnknown(data['dose_g']!, _doseGMeta),
       );
     }
-    if (data.containsKey('target_time_s')) {
+    if (data.containsKey('target_time_min_s')) {
       context.handle(
-        _targetTimeSMeta,
-        targetTimeS.isAcceptableOrUnknown(
-          data['target_time_s']!,
-          _targetTimeSMeta,
+        _targetTimeMinSMeta,
+        targetTimeMinS.isAcceptableOrUnknown(
+          data['target_time_min_s']!,
+          _targetTimeMinSMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_time_max_s')) {
+      context.handle(
+        _targetTimeMaxSMeta,
+        targetTimeMaxS.isAcceptableOrUnknown(
+          data['target_time_max_s']!,
+          _targetTimeMaxSMeta,
         ),
       );
     }
@@ -8086,9 +8107,13 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, Recipe> {
         DriftSqlType.double,
         data['${effectivePrefix}dose_g'],
       ),
-      targetTimeS: attachedDatabase.typeMapping.read(
+      targetTimeMinS: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
-        data['${effectivePrefix}target_time_s'],
+        data['${effectivePrefix}target_time_min_s'],
+      ),
+      targetTimeMaxS: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_time_max_s'],
       ),
       agitation: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -8127,8 +8152,10 @@ class Recipe extends DataClass implements Insertable<Recipe> {
   /// Fixed dose, mostly for espresso recipes; filter recipes scale.
   final double? doseG;
 
-  /// Target total brew time (filter) or shot time (espresso).
-  final int? targetTimeS;
+  /// Target total brew time (filter) or shot time window (espresso).
+  /// Filter templates give one time, so min equals max.
+  final int? targetTimeMinS;
+  final int? targetTimeMaxS;
 
   /// `none`, `swirl`, `stir`... from the `agitation` variable options.
   final String? agitation;
@@ -8146,7 +8173,8 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     required this.name,
     required this.ratio,
     this.doseG,
-    this.targetTimeS,
+    this.targetTimeMinS,
+    this.targetTimeMaxS,
     this.agitation,
     required this.phasesJson,
   });
@@ -8171,8 +8199,11 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     if (!nullToAbsent || doseG != null) {
       map['dose_g'] = Variable<double>(doseG);
     }
-    if (!nullToAbsent || targetTimeS != null) {
-      map['target_time_s'] = Variable<int>(targetTimeS);
+    if (!nullToAbsent || targetTimeMinS != null) {
+      map['target_time_min_s'] = Variable<int>(targetTimeMinS);
+    }
+    if (!nullToAbsent || targetTimeMaxS != null) {
+      map['target_time_max_s'] = Variable<int>(targetTimeMaxS);
     }
     if (!nullToAbsent || agitation != null) {
       map['agitation'] = Variable<String>(agitation);
@@ -8199,9 +8230,12 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       doseG: doseG == null && nullToAbsent
           ? const Value.absent()
           : Value(doseG),
-      targetTimeS: targetTimeS == null && nullToAbsent
+      targetTimeMinS: targetTimeMinS == null && nullToAbsent
           ? const Value.absent()
-          : Value(targetTimeS),
+          : Value(targetTimeMinS),
+      targetTimeMaxS: targetTimeMaxS == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetTimeMaxS),
       agitation: agitation == null && nullToAbsent
           ? const Value.absent()
           : Value(agitation),
@@ -8225,7 +8259,8 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       name: serializer.fromJson<String>(json['name']),
       ratio: serializer.fromJson<double>(json['ratio']),
       doseG: serializer.fromJson<double?>(json['doseG']),
-      targetTimeS: serializer.fromJson<int?>(json['targetTimeS']),
+      targetTimeMinS: serializer.fromJson<int?>(json['targetTimeMinS']),
+      targetTimeMaxS: serializer.fromJson<int?>(json['targetTimeMaxS']),
       agitation: serializer.fromJson<String?>(json['agitation']),
       phasesJson: serializer.fromJson<String>(json['phasesJson']),
     );
@@ -8244,7 +8279,8 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       'name': serializer.toJson<String>(name),
       'ratio': serializer.toJson<double>(ratio),
       'doseG': serializer.toJson<double?>(doseG),
-      'targetTimeS': serializer.toJson<int?>(targetTimeS),
+      'targetTimeMinS': serializer.toJson<int?>(targetTimeMinS),
+      'targetTimeMaxS': serializer.toJson<int?>(targetTimeMaxS),
       'agitation': serializer.toJson<String?>(agitation),
       'phasesJson': serializer.toJson<String>(phasesJson),
     };
@@ -8261,7 +8297,8 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     String? name,
     double? ratio,
     Value<double?> doseG = const Value.absent(),
-    Value<int?> targetTimeS = const Value.absent(),
+    Value<int?> targetTimeMinS = const Value.absent(),
+    Value<int?> targetTimeMaxS = const Value.absent(),
     Value<String?> agitation = const Value.absent(),
     String? phasesJson,
   }) => Recipe(
@@ -8275,7 +8312,12 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     name: name ?? this.name,
     ratio: ratio ?? this.ratio,
     doseG: doseG.present ? doseG.value : this.doseG,
-    targetTimeS: targetTimeS.present ? targetTimeS.value : this.targetTimeS,
+    targetTimeMinS: targetTimeMinS.present
+        ? targetTimeMinS.value
+        : this.targetTimeMinS,
+    targetTimeMaxS: targetTimeMaxS.present
+        ? targetTimeMaxS.value
+        : this.targetTimeMaxS,
     agitation: agitation.present ? agitation.value : this.agitation,
     phasesJson: phasesJson ?? this.phasesJson,
   );
@@ -8291,9 +8333,12 @@ class Recipe extends DataClass implements Insertable<Recipe> {
       name: data.name.present ? data.name.value : this.name,
       ratio: data.ratio.present ? data.ratio.value : this.ratio,
       doseG: data.doseG.present ? data.doseG.value : this.doseG,
-      targetTimeS: data.targetTimeS.present
-          ? data.targetTimeS.value
-          : this.targetTimeS,
+      targetTimeMinS: data.targetTimeMinS.present
+          ? data.targetTimeMinS.value
+          : this.targetTimeMinS,
+      targetTimeMaxS: data.targetTimeMaxS.present
+          ? data.targetTimeMaxS.value
+          : this.targetTimeMaxS,
       agitation: data.agitation.present ? data.agitation.value : this.agitation,
       phasesJson: data.phasesJson.present
           ? data.phasesJson.value
@@ -8314,7 +8359,8 @@ class Recipe extends DataClass implements Insertable<Recipe> {
           ..write('name: $name, ')
           ..write('ratio: $ratio, ')
           ..write('doseG: $doseG, ')
-          ..write('targetTimeS: $targetTimeS, ')
+          ..write('targetTimeMinS: $targetTimeMinS, ')
+          ..write('targetTimeMaxS: $targetTimeMaxS, ')
           ..write('agitation: $agitation, ')
           ..write('phasesJson: $phasesJson')
           ..write(')'))
@@ -8333,7 +8379,8 @@ class Recipe extends DataClass implements Insertable<Recipe> {
     name,
     ratio,
     doseG,
-    targetTimeS,
+    targetTimeMinS,
+    targetTimeMaxS,
     agitation,
     phasesJson,
   );
@@ -8351,7 +8398,8 @@ class Recipe extends DataClass implements Insertable<Recipe> {
           other.name == this.name &&
           other.ratio == this.ratio &&
           other.doseG == this.doseG &&
-          other.targetTimeS == this.targetTimeS &&
+          other.targetTimeMinS == this.targetTimeMinS &&
+          other.targetTimeMaxS == this.targetTimeMaxS &&
           other.agitation == this.agitation &&
           other.phasesJson == this.phasesJson);
 }
@@ -8367,7 +8415,8 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
   final Value<String> name;
   final Value<double> ratio;
   final Value<double?> doseG;
-  final Value<int?> targetTimeS;
+  final Value<int?> targetTimeMinS;
+  final Value<int?> targetTimeMaxS;
   final Value<String?> agitation;
   final Value<String> phasesJson;
   final Value<int> rowid;
@@ -8382,7 +8431,8 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     this.name = const Value.absent(),
     this.ratio = const Value.absent(),
     this.doseG = const Value.absent(),
-    this.targetTimeS = const Value.absent(),
+    this.targetTimeMinS = const Value.absent(),
+    this.targetTimeMaxS = const Value.absent(),
     this.agitation = const Value.absent(),
     this.phasesJson = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -8398,7 +8448,8 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     required String name,
     required double ratio,
     this.doseG = const Value.absent(),
-    this.targetTimeS = const Value.absent(),
+    this.targetTimeMinS = const Value.absent(),
+    this.targetTimeMaxS = const Value.absent(),
     this.agitation = const Value.absent(),
     this.phasesJson = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -8416,7 +8467,8 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     Expression<String>? name,
     Expression<double>? ratio,
     Expression<double>? doseG,
-    Expression<int>? targetTimeS,
+    Expression<int>? targetTimeMinS,
+    Expression<int>? targetTimeMaxS,
     Expression<String>? agitation,
     Expression<String>? phasesJson,
     Expression<int>? rowid,
@@ -8432,7 +8484,8 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
       if (name != null) 'name': name,
       if (ratio != null) 'ratio': ratio,
       if (doseG != null) 'dose_g': doseG,
-      if (targetTimeS != null) 'target_time_s': targetTimeS,
+      if (targetTimeMinS != null) 'target_time_min_s': targetTimeMinS,
+      if (targetTimeMaxS != null) 'target_time_max_s': targetTimeMaxS,
       if (agitation != null) 'agitation': agitation,
       if (phasesJson != null) 'phases_json': phasesJson,
       if (rowid != null) 'rowid': rowid,
@@ -8450,7 +8503,8 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     Value<String>? name,
     Value<double>? ratio,
     Value<double?>? doseG,
-    Value<int?>? targetTimeS,
+    Value<int?>? targetTimeMinS,
+    Value<int?>? targetTimeMaxS,
     Value<String?>? agitation,
     Value<String>? phasesJson,
     Value<int>? rowid,
@@ -8466,7 +8520,8 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
       name: name ?? this.name,
       ratio: ratio ?? this.ratio,
       doseG: doseG ?? this.doseG,
-      targetTimeS: targetTimeS ?? this.targetTimeS,
+      targetTimeMinS: targetTimeMinS ?? this.targetTimeMinS,
+      targetTimeMaxS: targetTimeMaxS ?? this.targetTimeMaxS,
       agitation: agitation ?? this.agitation,
       phasesJson: phasesJson ?? this.phasesJson,
       rowid: rowid ?? this.rowid,
@@ -8506,8 +8561,11 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
     if (doseG.present) {
       map['dose_g'] = Variable<double>(doseG.value);
     }
-    if (targetTimeS.present) {
-      map['target_time_s'] = Variable<int>(targetTimeS.value);
+    if (targetTimeMinS.present) {
+      map['target_time_min_s'] = Variable<int>(targetTimeMinS.value);
+    }
+    if (targetTimeMaxS.present) {
+      map['target_time_max_s'] = Variable<int>(targetTimeMaxS.value);
     }
     if (agitation.present) {
       map['agitation'] = Variable<String>(agitation.value);
@@ -8534,7 +8592,8 @@ class RecipesCompanion extends UpdateCompanion<Recipe> {
           ..write('name: $name, ')
           ..write('ratio: $ratio, ')
           ..write('doseG: $doseG, ')
-          ..write('targetTimeS: $targetTimeS, ')
+          ..write('targetTimeMinS: $targetTimeMinS, ')
+          ..write('targetTimeMaxS: $targetTimeMaxS, ')
           ..write('agitation: $agitation, ')
           ..write('phasesJson: $phasesJson, ')
           ..write('rowid: $rowid')
@@ -17096,7 +17155,8 @@ typedef $$RecipesTableCreateCompanionBuilder = RecipesCompanion Function({
   required String name,
   required double ratio,
   Value<double?> doseG,
-  Value<int?> targetTimeS,
+  Value<int?> targetTimeMinS,
+  Value<int?> targetTimeMaxS,
   Value<String?> agitation,
   Value<String> phasesJson,
   Value<int> rowid,
@@ -17112,7 +17172,8 @@ typedef $$RecipesTableUpdateCompanionBuilder = RecipesCompanion Function({
   Value<String> name,
   Value<double> ratio,
   Value<double?> doseG,
-  Value<int?> targetTimeS,
+  Value<int?> targetTimeMinS,
+  Value<int?> targetTimeMaxS,
   Value<String?> agitation,
   Value<String> phasesJson,
   Value<int> rowid,
@@ -17195,8 +17256,13 @@ class $$RecipesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<int> get targetTimeS => $composableBuilder(
-    column: $table.targetTimeS,
+  ColumnFilters<int> get targetTimeMinS => $composableBuilder(
+    column: $table.targetTimeMinS,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetTimeMaxS => $composableBuilder(
+    column: $table.targetTimeMaxS,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -17288,8 +17354,13 @@ class $$RecipesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<int> get targetTimeS => $composableBuilder(
-    column: $table.targetTimeS,
+  ColumnOrderings<int> get targetTimeMinS => $composableBuilder(
+    column: $table.targetTimeMinS,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetTimeMaxS => $composableBuilder(
+    column: $table.targetTimeMaxS,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -17363,8 +17434,13 @@ class $$RecipesTableAnnotationComposer
   GeneratedColumn<double> get doseG =>
       $composableBuilder(column: $table.doseG, builder: (column) => column);
 
-  GeneratedColumn<int> get targetTimeS => $composableBuilder(
-    column: $table.targetTimeS,
+  GeneratedColumn<int> get targetTimeMinS => $composableBuilder(
+    column: $table.targetTimeMinS,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get targetTimeMaxS => $composableBuilder(
+    column: $table.targetTimeMaxS,
     builder: (column) => column,
   );
 
@@ -17439,7 +17515,8 @@ class $$RecipesTableTableManager
                 Value<String> name = const Value.absent(),
                 Value<double> ratio = const Value.absent(),
                 Value<double?> doseG = const Value.absent(),
-                Value<int?> targetTimeS = const Value.absent(),
+                Value<int?> targetTimeMinS = const Value.absent(),
+                Value<int?> targetTimeMaxS = const Value.absent(),
                 Value<String?> agitation = const Value.absent(),
                 Value<String> phasesJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -17454,7 +17531,8 @@ class $$RecipesTableTableManager
                 name: name,
                 ratio: ratio,
                 doseG: doseG,
-                targetTimeS: targetTimeS,
+                targetTimeMinS: targetTimeMinS,
+                targetTimeMaxS: targetTimeMaxS,
                 agitation: agitation,
                 phasesJson: phasesJson,
                 rowid: rowid,
@@ -17471,7 +17549,8 @@ class $$RecipesTableTableManager
                 required String name,
                 required double ratio,
                 Value<double?> doseG = const Value.absent(),
-                Value<int?> targetTimeS = const Value.absent(),
+                Value<int?> targetTimeMinS = const Value.absent(),
+                Value<int?> targetTimeMaxS = const Value.absent(),
                 Value<String?> agitation = const Value.absent(),
                 Value<String> phasesJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -17486,7 +17565,8 @@ class $$RecipesTableTableManager
                 name: name,
                 ratio: ratio,
                 doseG: doseG,
-                targetTimeS: targetTimeS,
+                targetTimeMinS: targetTimeMinS,
+                targetTimeMaxS: targetTimeMaxS,
                 agitation: agitation,
                 phasesJson: phasesJson,
                 rowid: rowid,
