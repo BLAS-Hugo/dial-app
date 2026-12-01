@@ -16,7 +16,7 @@ void main() {
     required Locale locale,
     List<CatalogItem>? items,
     ValueChanged<CatalogItem>? onSelected,
-    String? selected,
+    Set<String> selected = const {},
     ThemeData? theme,
   }) => tester.pumpWidget(
     MaterialApp(
@@ -75,7 +75,7 @@ void main() {
     await pump(
       tester,
       locale: const Locale('en'),
-      selected: 'KE',
+      selected: const {'KE'},
       onSelected: (i) => picked = i,
       theme: DialTheme.dark,
     );

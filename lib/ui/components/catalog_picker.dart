@@ -12,12 +12,14 @@ class CatalogPicker extends StatefulWidget {
     super.key,
     required this.items,
     required this.onSelected,
-    this.selected,
+    this.selected = const {},
   });
 
   final List<CatalogItem> items;
   final ValueChanged<CatalogItem> onSelected;
-  final String? selected;
+
+  /// Codes shown with a tick (one for single choice, several for multi).
+  final Set<String> selected;
 
   @override
   State<CatalogPicker> createState() => _CatalogPickerState();
@@ -68,7 +70,7 @@ class _CatalogPickerState extends State<CatalogPicker> {
                 itemCount: items.length,
                 itemBuilder: (context, i) {
                   final item = items[i];
-                  final selected = item.code == widget.selected;
+                  final selected = widget.selected.contains(item.code);
                   return ListTile(
                     title: Text(item.label.of(locale)),
                     subtitle: item.hint == null
@@ -84,6 +86,94 @@ class _CatalogPickerState extends State<CatalogPicker> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Opens a [CatalogPicker] in a sheet. Single choice closes on tap and
+/// returns `{code}`; [multi] toggles and returns the set on "Done".
+/// Returns null when dismissed.
+Future<Set<String>?> showCatalogPicker(
+  BuildContext context, {
+  required String title,
+  required List<CatalogItem> items,
+  Set<String> selected = const {},
+  bool multi = false,
+}) => showModalBottomSheet<Set<String>>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  builder: (context) =>
+      _PickerSheet(title: title, items: items, initial: selected, multi: multi),
+);
+
+class _PickerSheet extends StatefulWidget {
+  const _PickerSheet({
+    required this.title,
+    required this.items,
+    required this.initial,
+    required this.multi,
+  });
+
+  final String title;
+  final List<CatalogItem> items;
+  final Set<String> initial;
+  final bool multi;
+
+  @override
+  State<_PickerSheet> createState() => _PickerSheetState();
+}
+
+class _PickerSheetState extends State<_PickerSheet> {
+  late final Set<String> _selected = {...widget.initial};
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.85,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              DialSpace.l,
+              DialSpace.s,
+              DialSpace.s,
+              0,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.title,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+                if (widget.multi)
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(_selected),
+                    child: Text(l10n.done),
+                  ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: CatalogPicker(
+              items: widget.items,
+              selected: _selected,
+              onSelected: (item) {
+                if (!widget.multi) {
+                  Navigator.of(context).pop({item.code});
+                  return;
+                }
+                setState(() {
+                  if (!_selected.remove(item.code)) _selected.add(item.code);
+                });
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
