@@ -6,6 +6,8 @@ import 'package:dial/data/repositories/bags_repository.dart';
 import 'package:dial/data/repositories/beans_repository.dart';
 import 'package:dial/data/repositories/roasters_repository.dart';
 import 'package:dial/data/repositories/stock_repository.dart';
+import 'package:dial/data/seed/seed_importer.dart';
+import 'package:dial/domain/catalog/seed_catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,8 +19,8 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  setUp(() {
-    setupLocator();
+  setUp(() async {
+    await bootstrap();
     // The device language is unknown on CI: pin English for stable finders.
     getIt<SettingsStore>().locale.value = const Locale('en');
   });
@@ -34,6 +36,28 @@ void main() {
         .customSelect('PRAGMA user_version')
         .getSingle();
     expect(version.read<int>('user_version'), 2);
+  });
+
+  testWidgets('first launch seeds methods and recipes, once', (tester) async {
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    final db = getIt<AppDatabase>();
+    final catalog = getIt<SeedCatalog>();
+    Future<int> builtIns() async => (await (db.select(
+      db.methodDefinitions,
+    )..where((t) => t.code.isNotNull())).get()).length;
+    Future<int> templates() async => (await (db.select(
+      db.recipes,
+    )..where((t) => t.code.isNotNull())).get()).length;
+
+    expect(await builtIns(), catalog.methods.length);
+    expect(await templates(), catalog.recipes.length);
+
+    // A relaunch with the same seed writes nothing.
+    expect(await getIt<SeedImporter>().run(catalog), isFalse);
+    expect(await builtIns(), catalog.methods.length);
+    expect(await templates(), catalog.recipes.length);
   });
 
   testWidgets('domain data persists in the on-device database', (tester) async {

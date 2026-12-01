@@ -25,7 +25,18 @@
   "ratingLabel": "Rated {value} out of 5",
   "@ratingLabel": {
     "placeholders": {
-      "value": {"type": "String"}
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "search": "Search",
+  "noMatches": "Nothing matches “{query}”",
+  "@noMatches": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
     }
   }
 }

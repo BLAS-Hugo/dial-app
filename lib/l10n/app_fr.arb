@@ -22,5 +22,7 @@
   "themeDark": "Sombre",
   "settingsLanguage": "Langue",
   "languageSystem": "Système",
-  "ratingLabel": "Noté {value} sur 5"
+  "ratingLabel": "Noté {value} sur 5",
+  "search": "Rechercher",
+  "noMatches": "Aucun résultat pour « {query} »"
 }

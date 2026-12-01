@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'app.dart';
 import 'core/di.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  setupLocator();
+  await bootstrap();
   runApp(const DialApp());
 }

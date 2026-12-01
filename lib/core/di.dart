@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:get_it/get_it.dart';
 
 import '../data/repositories/bags_repository.dart';
@@ -7,10 +8,21 @@ import '../data/repositories/cups_repository.dart';
 import '../data/repositories/roasters_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../data/repositories/stock_repository.dart';
+import '../data/seed/seed_importer.dart';
+import '../domain/catalog/seed_catalog.dart';
 import 'db/app_database.dart';
 import 'settings/settings_store.dart';
 
 final getIt = GetIt.instance;
+
+/// Full startup: registers services, loads the seed catalog and imports
+/// built-in methods and recipes on first run or after a seed bump.
+Future<void> bootstrap({AppDatabase? database, AssetBundle? bundle}) async {
+  setupLocator(database: database);
+  final catalog = await SeedCatalog.load(bundle ?? rootBundle);
+  getIt.registerSingleton<SeedCatalog>(catalog);
+  await getIt<SeedImporter>().run(catalog);
+}
 
 /// Registers app-wide singletons. Tests can pass their own [database].
 void setupLocator({AppDatabase? database}) {
@@ -33,5 +45,6 @@ void setupLocator({AppDatabase? database}) {
     ..registerLazySingleton(() => VenuesRepository(getIt()))
     ..registerLazySingleton(() => CupsRepository(getIt()))
     ..registerLazySingleton(() => SuggestionsRepository(getIt()))
-    ..registerLazySingleton(() => SettingsRepository(getIt()));
+    ..registerLazySingleton(() => SettingsRepository(getIt()))
+    ..registerLazySingleton(() => SeedImporter(getIt(), getIt()));
 }
