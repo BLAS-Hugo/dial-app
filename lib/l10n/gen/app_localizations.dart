@@ -1045,6 +1045,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 phase} other{{count} phases}}'**
   String phaseCount(int count);
+
+  /// No description provided for @settingsData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsData;
+
+  /// No description provided for @backupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up'**
+  String get backupNow;
+
+  /// No description provided for @backupNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything, as a JSON file you can restore'**
+  String get backupNowHint;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export cups'**
+  String get exportCsv;
+
+  /// No description provided for @exportCsvHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A CSV for spreadsheets'**
+  String get exportCsvHint;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a backup'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreBackupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Into an empty journal, e.g. on a new phone'**
+  String get restoreBackupHint;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get restoreTitle;
+
+  /// No description provided for @restoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{cups, plural, =1{1 cup} other{{cups} cups}}, {beans, plural, =1{1 bean} other{{beans} beans}} and {gear, plural, =1{1 piece of gear} other{{gear} pieces of gear}}.'**
+  String restoreBody(int cups, int beans, int gear);
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get restoreDone;
+
+  /// No description provided for @restoreNotEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore only works into an empty journal.'**
+  String get restoreNotEmpty;
+
+  /// No description provided for @restoreNotABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'That file isn\'t a Dial backup.'**
+  String get restoreNotABackup;
+
+  /// No description provided for @restoreTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'That backup comes from a newer Dial. Update the app first.'**
+  String get restoreTooNew;
 }
 
 class _AppLocalizationsDelegate

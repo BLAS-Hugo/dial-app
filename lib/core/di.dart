@@ -9,7 +9,9 @@ import '../data/repositories/roasters_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../data/repositories/stock_repository.dart';
 import '../data/seed/seed_importer.dart';
+import '../data/services/backup_service.dart';
 import '../data/services/cup_log_service.dart';
+import '../data/services/file_gateway.dart';
 import '../domain/catalog/seed_catalog.dart';
 import 'db/app_database.dart';
 import 'settings/settings_store.dart';
@@ -45,6 +47,8 @@ void setupLocator({AppDatabase? database, SeedCatalog? catalog}) {
     ..registerLazySingleton(() => VenuesRepository(getIt()))
     ..registerLazySingleton(() => CupsRepository(getIt()))
     ..registerLazySingleton(() => SuggestionsRepository(getIt()))
+    ..registerLazySingleton(() => BackupService(getIt()))
+    ..registerLazySingleton(FileGateway.new)
     ..registerLazySingleton(
       () => CupLogService(getIt(), getIt(), getIt(), getIt()),
     )

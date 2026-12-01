@@ -157,5 +157,19 @@
   "cupTasting": "Dégustation",
   "yes": "Oui",
   "no": "Non",
-  "phaseCount": "{count, plural, =1{1 phase} other{{count} phases}}"
+  "phaseCount": "{count, plural, =1{1 phase} other{{count} phases}}",
+  "settingsData": "Données",
+  "backupNow": "Sauvegarder",
+  "backupNowHint": "Tout, dans un fichier JSON à restaurer",
+  "exportCsv": "Exporter les tasses",
+  "exportCsvHint": "Un CSV pour tableur",
+  "restoreBackup": "Restaurer une sauvegarde",
+  "restoreBackupHint": "Dans un journal vide, par exemple sur un nouveau téléphone",
+  "restoreTitle": "Restaurer cette sauvegarde ?",
+  "restoreBody": "{cups, plural, =1{1 tasse} other{{cups} tasses}}, {beans, plural, =1{1 café} other{{beans} cafés}} et {gear, plural, =1{1 élément de matériel} other{{gear} éléments de matériel}}.",
+  "restore": "Restaurer",
+  "restoreDone": "Sauvegarde restaurée",
+  "restoreNotEmpty": "La restauration ne fonctionne que dans un journal vide.",
+  "restoreNotABackup": "Ce fichier n'est pas une sauvegarde Dial.",
+  "restoreTooNew": "Cette sauvegarde vient d'une version plus récente de Dial. Mettez l'application à jour."
 }

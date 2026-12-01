@@ -7,6 +7,8 @@ import 'package:dial/data/repositories/beans_repository.dart';
 import 'package:dial/data/repositories/roasters_repository.dart';
 import 'package:dial/data/repositories/stock_repository.dart';
 import 'package:dial/data/seed/seed_importer.dart';
+import 'package:dial/data/services/backup_service.dart';
+import 'package:dial/data/services/file_gateway.dart';
 import 'package:dial/data/repositories/catalog_repositories.dart';
 import 'package:dial/data/repositories/cups_repository.dart';
 import 'package:dial/domain/gear/gear_capabilities.dart';
@@ -607,6 +609,74 @@ void main() {
     });
   });
 
+  testWidgets('back up, wipe, restore: the journal comes back', (tester) async {
+    final backups = getIt<BackupService>();
+    // Keep whatever the device already holds, and put it back at the end.
+    final before = await backups.exportJson();
+    final files = _FakeFiles();
+    getIt.unregister<FileGateway>();
+    getIt.registerSingleton<FileGateway>(files);
+
+    await backups.wipe();
+    final roaster = await getIt<RoastersRepository>().create(
+      name: 'Backup roaster',
+    );
+    final bean = await getIt<BeansRepository>().insert(
+      BeansCompanion.insert(roasterId: roaster.id, name: 'Backup bean'),
+    );
+    await getIt<BagsRepository>().create(
+      beanId: bean.id,
+      roastDate: DateTime(2026, 11, 20),
+      initialWeightG: 250,
+    );
+
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('method-v60')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('log-next')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('log-save')));
+    await tester.pumpAndSettle();
+    expect(find.byType(CupCard), findsOneWidget);
+
+    Future<void> tapSetting(String key) async {
+      final f = find.byKey(ValueKey(key));
+      await tester.scrollUntilVisible(
+        f,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.text('Gear').last);
+    await tester.pumpAndSettle();
+    await tapSetting('backup-json');
+    final backup = files.shared.single.$2;
+
+    await backups.wipe();
+    expect(await getIt<CupsRepository>().all(), isEmpty);
+
+    files.toPick = backup;
+    await tapSetting('restore-json');
+    await tester.tap(find.byKey(const ValueKey('confirm-restore')));
+    await tester.pumpAndSettle();
+    expect(find.text('Backup restored'), findsOneWidget);
+
+    await tester.tap(find.text('Journal').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(CupCard), findsOneWidget);
+    expect(find.textContaining('Backup bean'), findsWidgets);
+
+    await backups.wipe();
+    await backups.restoreJson(before);
+  });
+
   testWidgets('every tab is reachable from the bottom bar', (tester) async {
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();
@@ -656,4 +726,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('What are you brewing?'), findsOneWidget);
   });
+}
+
+class _FakeFiles implements FileGateway {
+  final shared = <(String, String, String)>[];
+  String? toPick;
+
+  @override
+  Future<void> share(
+    String name,
+    String content, {
+    required String mime,
+  }) async => shared.add((name, content, mime));
+
+  @override
+  Future<String?> pickJson() async => toPick;
 }

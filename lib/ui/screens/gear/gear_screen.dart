@@ -11,6 +11,7 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/dial_tokens.dart';
 import 'add_gear_sheet.dart';
 import 'gear_form_screen.dart';
+import '../settings/data_actions.dart';
 
 /// Your gear, grouped by type, then app settings.
 class GearScreen extends StatelessWidget {
@@ -189,6 +190,8 @@ class _Settings extends StatelessWidget {
             onChanged: (v) => settings.guidedTasting.value = v,
           ),
         ),
+        const SizedBox(height: DialSpace.xl),
+        const DataSettings(),
       ],
     );
   }

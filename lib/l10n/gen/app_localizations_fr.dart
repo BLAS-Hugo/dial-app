@@ -563,4 +563,69 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get settingsData => 'Données';
+
+  @override
+  String get backupNow => 'Sauvegarder';
+
+  @override
+  String get backupNowHint => 'Tout, dans un fichier JSON à restaurer';
+
+  @override
+  String get exportCsv => 'Exporter les tasses';
+
+  @override
+  String get exportCsvHint => 'Un CSV pour tableur';
+
+  @override
+  String get restoreBackup => 'Restaurer une sauvegarde';
+
+  @override
+  String get restoreBackupHint =>
+      'Dans un journal vide, par exemple sur un nouveau téléphone';
+
+  @override
+  String get restoreTitle => 'Restaurer cette sauvegarde ?';
+
+  @override
+  String restoreBody(int cups, int beans, int gear) {
+    String _temp0 = intl.Intl.pluralLogic(
+      cups,
+      locale: localeName,
+      other: '$cups tasses',
+      one: '1 tasse',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      beans,
+      locale: localeName,
+      other: '$beans cafés',
+      one: '1 café',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      gear,
+      locale: localeName,
+      other: '$gear éléments de matériel',
+      one: '1 élément de matériel',
+    );
+    return '$_temp0, $_temp1 et $_temp2.';
+  }
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get restoreDone => 'Sauvegarde restaurée';
+
+  @override
+  String get restoreNotEmpty =>
+      'La restauration ne fonctionne que dans un journal vide.';
+
+  @override
+  String get restoreNotABackup => 'Ce fichier n\'est pas une sauvegarde Dial.';
+
+  @override
+  String get restoreTooNew =>
+      'Cette sauvegarde vient d\'une version plus récente de Dial. Mettez l\'application à jour.';
 }

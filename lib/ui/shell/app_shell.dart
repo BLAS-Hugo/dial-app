@@ -6,6 +6,7 @@ import '../screens/gear/gear_screen.dart';
 import '../screens/insights_screen.dart';
 import '../screens/journal_screen.dart';
 import '../screens/log/log_cup_sheet.dart';
+import '../screens/settings/data_actions.dart';
 import 'dial_bottom_bar.dart';
 
 class AppShell extends StatefulWidget {
@@ -39,6 +40,7 @@ class _AppShellState extends State<AppShell> {
             JournalScreen(
               onLogCup: _openLog,
               onAddBag: () => setState(() => _index = 1),
+              onImport: () => restoreBackup(context),
             ),
             const BeansScreen(),
             const InsightsScreen(),
