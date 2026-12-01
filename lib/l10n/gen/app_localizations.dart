@@ -188,12 +188,6 @@ abstract class AppLocalizations {
   /// **'Log a few cups and Dial starts spotting what works for each bag.'**
   String get emptyInsightsBody;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming in the next PR.'**
-  String get comingSoon;
-
   /// No description provided for @settingsAppearance.
   ///
   /// In en, this message translates to:
@@ -265,6 +259,792 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Score all 8 attributes after each cup'**
   String get guidedTastingHint;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @less.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get less;
+
+  /// No description provided for @moreCount.
+  ///
+  /// In en, this message translates to:
+  /// **'More ({count} set)'**
+  String moreCount(int count);
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String stepOf(int current, int total);
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @notRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rated'**
+  String get notRated;
+
+  /// No description provided for @typeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a value'**
+  String get typeValue;
+
+  /// No description provided for @useSteppers.
+  ///
+  /// In en, this message translates to:
+  /// **'Use steppers'**
+  String get useSteppers;
+
+  /// No description provided for @decrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease by {step}'**
+  String decrease(String step);
+
+  /// No description provided for @increase.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase by {step}'**
+  String increase(String step);
+
+  /// No description provided for @outOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {min} and {max}'**
+  String outOfRange(String min, String max);
+
+  /// No description provided for @ratingInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag or tap the beans'**
+  String get ratingInputHint;
+
+  /// No description provided for @pickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get pickDate;
+
+  /// No description provided for @emptyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get emptyValue;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @addGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Add gear'**
+  String get addGear;
+
+  /// No description provided for @editGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit gear'**
+  String get editGear;
+
+  /// No description provided for @noGearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No gear yet'**
+  String get noGearTitle;
+
+  /// No description provided for @noGearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your grinder, brewers and kettle. Presets fill in the details.'**
+  String get noGearBody;
+
+  /// No description provided for @presets.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets'**
+  String get presets;
+
+  /// No description provided for @blankGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from scratch'**
+  String get blankGear;
+
+  /// No description provided for @gearName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get gearName;
+
+  /// No description provided for @gearType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get gearType;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @temperatureControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature control'**
+  String get temperatureControl;
+
+  /// No description provided for @grinderAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment'**
+  String get grinderAdjustment;
+
+  /// No description provided for @clicksPerRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Clicks per rotation'**
+  String get clicksPerRotation;
+
+  /// No description provided for @grindPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{clicks} clicks reads as {notation}'**
+  String grindPreview(int clicks, String notation);
+
+  /// No description provided for @builtInGrinder.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in grinder, settings {min} to {max}'**
+  String builtInGrinder(int min, int max);
+
+  /// No description provided for @frother.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk frother'**
+  String get frother;
+
+  /// No description provided for @preinfusionControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustable preinfusion'**
+  String get preinfusionControl;
+
+  /// No description provided for @pressureControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustable pressure'**
+  String get pressureControl;
+
+  /// No description provided for @autoTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-timer'**
+  String get autoTimer;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name'**
+  String get nameRequired;
+
+  /// No description provided for @clicksRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'How many clicks make one full turn?'**
+  String get clicksRequired;
+
+  /// No description provided for @gearRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String gearRemoved(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @clicksPerRotationValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} clicks per rotation'**
+  String clicksPerRotationValue(int count);
+
+  /// No description provided for @addBean.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a bean'**
+  String get addBean;
+
+  /// No description provided for @editBean.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit bean'**
+  String get editBean;
+
+  /// No description provided for @beanRoaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Roaster'**
+  String get beanRoaster;
+
+  /// No description provided for @beanName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get beanName;
+
+  /// No description provided for @pickRoaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a roaster'**
+  String get pickRoaster;
+
+  /// No description provided for @createRoaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Add “{name}”'**
+  String createRoaster(String name);
+
+  /// No description provided for @roasterRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick or add a roaster'**
+  String get roasterRequired;
+
+  /// No description provided for @beanNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the bean'**
+  String get beanNameRequired;
+
+  /// No description provided for @moreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get moreDetails;
+
+  /// No description provided for @origin.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get origin;
+
+  /// No description provided for @countries.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries'**
+  String get countries;
+
+  /// No description provided for @region.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get region;
+
+  /// No description provided for @farm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get farm;
+
+  /// No description provided for @varieties.
+  ///
+  /// In en, this message translates to:
+  /// **'Varieties'**
+  String get varieties;
+
+  /// No description provided for @process.
+  ///
+  /// In en, this message translates to:
+  /// **'Process'**
+  String get process;
+
+  /// No description provided for @roast.
+  ///
+  /// In en, this message translates to:
+  /// **'Roast'**
+  String get roast;
+
+  /// No description provided for @roastIntent.
+  ///
+  /// In en, this message translates to:
+  /// **'Roasted for'**
+  String get roastIntent;
+
+  /// No description provided for @roastStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Roast level'**
+  String get roastStep;
+
+  /// No description provided for @agtron.
+  ///
+  /// In en, this message translates to:
+  /// **'Agtron'**
+  String get agtron;
+
+  /// No description provided for @agtronInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Agtron goes from 0 to 150'**
+  String get agtronInvalid;
+
+  /// No description provided for @decaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Decaf'**
+  String get decaf;
+
+  /// No description provided for @decafMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Decaf method'**
+  String get decafMethod;
+
+  /// No description provided for @staple.
+  ///
+  /// In en, this message translates to:
+  /// **'Staple'**
+  String get staple;
+
+  /// No description provided for @stapleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A regular you rebuy'**
+  String get stapleHint;
+
+  /// No description provided for @roasterNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Roaster\'s notes'**
+  String get roasterNotes;
+
+  /// No description provided for @searchBeans.
+  ///
+  /// In en, this message translates to:
+  /// **'Search beans, roasters, regions'**
+  String get searchBeans;
+
+  /// No description provided for @filterStaples.
+  ///
+  /// In en, this message translates to:
+  /// **'Staples'**
+  String get filterStaples;
+
+  /// No description provided for @filterDecaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Decaf'**
+  String get filterDecaf;
+
+  /// No description provided for @noBeansMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No bean matches these filters'**
+  String get noBeansMatch;
+
+  /// No description provided for @none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get none;
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedCount(int count);
+
+  /// No description provided for @addBagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a bag'**
+  String get addBagTitle;
+
+  /// No description provided for @bagWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get bagWeight;
+
+  /// No description provided for @roastDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Roast date'**
+  String get roastDate;
+
+  /// No description provided for @bags.
+  ///
+  /// In en, this message translates to:
+  /// **'Bags'**
+  String get bags;
+
+  /// No description provided for @noBagsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No bags of this bean yet'**
+  String get noBagsYet;
+
+  /// No description provided for @rebuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuy'**
+  String get rebuy;
+
+  /// No description provided for @rebuyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Same bean, new bag'**
+  String get rebuyHint;
+
+  /// No description provided for @bagSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed'**
+  String get bagSealed;
+
+  /// No description provided for @bagOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get bagOpen;
+
+  /// No description provided for @bagLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low'**
+  String get bagLow;
+
+  /// No description provided for @bagFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen'**
+  String get bagFrozen;
+
+  /// No description provided for @bagFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get bagFinished;
+
+  /// No description provided for @daysOffRoast.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Roasted today} =1{1 day off roast} other{{days} days off roast}}'**
+  String daysOffRoast(int days);
+
+  /// No description provided for @gramsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g left of {initial} g'**
+  String gramsLeft(String grams, int initial);
+
+  /// No description provided for @dosesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Less than a dose} =1{About 1 dose} other{About {count} doses}}'**
+  String dosesLeft(int count);
+
+  /// No description provided for @weighBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Weigh bag'**
+  String get weighBag;
+
+  /// No description provided for @weighBagHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Weigh the beans left and enter the reading'**
+  String get weighBagHint;
+
+  /// No description provided for @openBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openBag;
+
+  /// No description provided for @freezeBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze'**
+  String get freezeBag;
+
+  /// No description provided for @thawBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Thaw'**
+  String get thawBag;
+
+  /// No description provided for @finishBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finishBag;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @stockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get stockLabel;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get fieldRequired;
+
+  /// No description provided for @fieldOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of range'**
+  String get fieldOutOfRange;
+
+  /// No description provided for @noGearOfType.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one in Gear'**
+  String get noGearOfType;
+
+  /// No description provided for @grindClicks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 click} other{{count} clicks}}'**
+  String grindClicks(int count);
+
+  /// No description provided for @phaseNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase {number}'**
+  String phaseNumber(int number);
+
+  /// No description provided for @removePhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove phase'**
+  String get removePhase;
+
+  /// No description provided for @addPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add phase'**
+  String get addPhase;
+
+  /// No description provided for @logStepWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you brewing?'**
+  String get logStepWhat;
+
+  /// No description provided for @logNoBag.
+  ///
+  /// In en, this message translates to:
+  /// **'No open bag. Home cups won\'t change any stock.'**
+  String get logNoBag;
+
+  /// No description provided for @logBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Bag'**
+  String get logBag;
+
+  /// No description provided for @logMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get logMethod;
+
+  /// No description provided for @logVenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Where?'**
+  String get logVenue;
+
+  /// No description provided for @cupLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup logged'**
+  String get cupLogged;
+
+  /// No description provided for @compareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You vs the roaster'**
+  String get compareTitle;
+
+  /// No description provided for @compareMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get compareMatched;
+
+  /// No description provided for @compareMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tasted'**
+  String get compareMissed;
+
+  /// No description provided for @compareExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you'**
+  String get compareExtra;
+
+  /// No description provided for @moreFlavours.
+  ///
+  /// In en, this message translates to:
+  /// **'More flavours'**
+  String get moreFlavours;
+
+  /// No description provided for @recentFlavours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent flavours'**
+  String get recentFlavours;
+
+  /// No description provided for @yourFlavours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your flavours'**
+  String get yourFlavours;
+
+  /// No description provided for @flavourFamilies.
+  ///
+  /// In en, this message translates to:
+  /// **'Flavours'**
+  String get flavourFamilies;
+
+  /// No description provided for @logStepTaste.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it?'**
+  String get logStepTaste;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @tasteFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything off?'**
+  String get tasteFlags;
+
+  /// No description provided for @cupNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get cupNotes;
+
+  /// No description provided for @logSameAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Log the same again'**
+  String get logSameAgain;
+
+  /// No description provided for @excludeCup.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out of suggestions'**
+  String get excludeCup;
+
+  /// No description provided for @excludedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out'**
+  String get excludedBadge;
+
+  /// No description provided for @deleteCupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this cup?'**
+  String get deleteCupTitle;
+
+  /// No description provided for @deleteCupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its dose goes back into the bag.'**
+  String get deleteCupBody;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @cupDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup deleted'**
+  String get cupDeleted;
+
+  /// No description provided for @cupRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe'**
+  String get cupRecipe;
+
+  /// No description provided for @cupTasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasting'**
+  String get cupTasting;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @phaseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 phase} other{{count} phases}}'**
+  String phaseCount(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -72,7 +72,19 @@ One illustration style (`EmptyState`), one primary action, a no-setup way out (e
 
 Done in this PR: `DialTheme`, `DialTokens`, `DialBottomBar`, `EmptyState`, `BeanRating` (display), `GrindNotation`, `showDialSheet`, `DialHaptics`.
 
-Next: `ValueTile`, `QuickNumberSheet`, `BeanRatingInput`, `AttributeScale`, `FlagChip`, `FlavourPicker`, `FlavourWheel`, `BagCard`, `StockBar`, `CupCard`, `MethodChip`, `RecipeChip`, `SuggestionCard`, `StatTile`, `StepHeader`, `MoreSection`, `AdaptiveDatePicker`.
+Inputs (A4, `lib/ui/components/inputs/`): `ValueTile`, `QuickNumberSheet` (+ `RepeatButton`, `StepRange` maths), `MethodChip`, `FlagChip`, `BeanRatingInput`, `AttributeScale`, `StepHeader`, `MoreSection`, `showAdaptiveDatePicker` / `AdaptiveDateField`. Also `CatalogPicker` (A2).
+
+Bags (A7): `BagCard`, `StockBar`.
+
+Method form (A8, `lib/ui/components/method_form/`): `MethodFormView` renders any method from its `methods.json` variables (core tiles in a 2x2 grid, computed ratio, temperature by heat source, milk section, the rest behind `MoreSection`), `VariableField` per type, `PhaseEditor` for the Switch. Logic in `lib/domain/methods/` (`VariableDef`, `ShowIf`, `MethodForm`).
+
+Log flow (A9, `lib/ui/screens/log/`): `LogCupSheet` with a signals `LogCupController`. Step 1 preselects the most recently opened bag and moves on when a method chip is tapped; step 2 is the `MethodFormView`, prefilled from the last cup of that bag and method, else the method's first recipe, the last grinder and remembered gear, and the grinder's seeded setting. Café cups take a venue and a drink and never touch stock. Step 3 (A10) is the taste step.
+
+Tasting (A10, `lib/ui/components/tasting/`): `FlavourPicker` (roaster notes as dashed suggestion chips, your recent flavours, family → group → note with a family or group taggable alone, "More flavours" searches every level), `FlavourChip` (family colour dot, dashed when suggested), `ComparePanel` (both, not tasted, only you). Flavours are stored by their bare code, unique across the three levels; `FlavourTaxonomy.pathOf` gives the path.
+
+Journal (A11): `CupCard` (bean or café, roaster and method, time, rating, flags, flavour dots, "left out" badge), swipe right to log the same again, swipe left to delete after a confirm. `CupDetailScreen` shows the tasting, the compare panel and the recipe read-only (`displayVariable`), with edit, log the same again, leave out of suggestions and delete.
+
+Next: `FlavourWheel` (radial), `RecipeChip`, `SuggestionCard`, `StatTile`.
 
 ## Platform behaviours
 

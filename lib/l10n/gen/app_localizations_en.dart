@@ -58,9 +58,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Log a few cups and Dial starts spotting what works for each bag.';
 
   @override
-  String get comingSoon => 'Coming in the next PR.';
-
-  @override
   String get settingsAppearance => 'Appearance';
 
   @override
@@ -99,4 +96,458 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidedTastingHint => 'Score all 8 attributes after each cup';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get less => 'Less';
+
+  @override
+  String moreCount(int count) {
+    return 'More ($count set)';
+  }
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get notRated => 'Not rated';
+
+  @override
+  String get typeValue => 'Type a value';
+
+  @override
+  String get useSteppers => 'Use steppers';
+
+  @override
+  String decrease(String step) {
+    return 'Decrease by $step';
+  }
+
+  @override
+  String increase(String step) {
+    return 'Increase by $step';
+  }
+
+  @override
+  String outOfRange(String min, String max) {
+    return 'Between $min and $max';
+  }
+
+  @override
+  String get ratingInputHint => 'Drag or tap the beans';
+
+  @override
+  String get pickDate => 'Pick a date';
+
+  @override
+  String get emptyValue => 'Not set';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get addGear => 'Add gear';
+
+  @override
+  String get editGear => 'Edit gear';
+
+  @override
+  String get noGearTitle => 'No gear yet';
+
+  @override
+  String get noGearBody =>
+      'Add your grinder, brewers and kettle. Presets fill in the details.';
+
+  @override
+  String get presets => 'Presets';
+
+  @override
+  String get blankGear => 'Start from scratch';
+
+  @override
+  String get gearName => 'Name';
+
+  @override
+  String get gearType => 'Type';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get temperatureControl => 'Temperature control';
+
+  @override
+  String get grinderAdjustment => 'Adjustment';
+
+  @override
+  String get clicksPerRotation => 'Clicks per rotation';
+
+  @override
+  String grindPreview(int clicks, String notation) {
+    return '$clicks clicks reads as $notation';
+  }
+
+  @override
+  String builtInGrinder(int min, int max) {
+    return 'Built-in grinder, settings $min to $max';
+  }
+
+  @override
+  String get frother => 'Milk frother';
+
+  @override
+  String get preinfusionControl => 'Adjustable preinfusion';
+
+  @override
+  String get pressureControl => 'Adjustable pressure';
+
+  @override
+  String get autoTimer => 'Auto-timer';
+
+  @override
+  String get nameRequired => 'Give it a name';
+
+  @override
+  String get clicksRequired => 'How many clicks make one full turn?';
+
+  @override
+  String gearRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String clicksPerRotationValue(int count) {
+    return '$count clicks per rotation';
+  }
+
+  @override
+  String get addBean => 'Add a bean';
+
+  @override
+  String get editBean => 'Edit bean';
+
+  @override
+  String get beanRoaster => 'Roaster';
+
+  @override
+  String get beanName => 'Name';
+
+  @override
+  String get pickRoaster => 'Pick a roaster';
+
+  @override
+  String createRoaster(String name) {
+    return 'Add “$name”';
+  }
+
+  @override
+  String get roasterRequired => 'Pick or add a roaster';
+
+  @override
+  String get beanNameRequired => 'Name the bean';
+
+  @override
+  String get moreDetails => 'More details';
+
+  @override
+  String get origin => 'Origin';
+
+  @override
+  String get countries => 'Countries';
+
+  @override
+  String get region => 'Region';
+
+  @override
+  String get farm => 'Farm';
+
+  @override
+  String get varieties => 'Varieties';
+
+  @override
+  String get process => 'Process';
+
+  @override
+  String get roast => 'Roast';
+
+  @override
+  String get roastIntent => 'Roasted for';
+
+  @override
+  String get roastStep => 'Roast level';
+
+  @override
+  String get agtron => 'Agtron';
+
+  @override
+  String get agtronInvalid => 'Agtron goes from 0 to 150';
+
+  @override
+  String get decaf => 'Decaf';
+
+  @override
+  String get decafMethod => 'Decaf method';
+
+  @override
+  String get staple => 'Staple';
+
+  @override
+  String get stapleHint => 'A regular you rebuy';
+
+  @override
+  String get roasterNotes => 'Roaster\'s notes';
+
+  @override
+  String get searchBeans => 'Search beans, roasters, regions';
+
+  @override
+  String get filterStaples => 'Staples';
+
+  @override
+  String get filterDecaf => 'Decaf';
+
+  @override
+  String get noBeansMatch => 'No bean matches these filters';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String selectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get addBagTitle => 'Add a bag';
+
+  @override
+  String get bagWeight => 'Weight';
+
+  @override
+  String get roastDate => 'Roast date';
+
+  @override
+  String get bags => 'Bags';
+
+  @override
+  String get noBagsYet => 'No bags of this bean yet';
+
+  @override
+  String get rebuy => 'Rebuy';
+
+  @override
+  String get rebuyHint => 'Same bean, new bag';
+
+  @override
+  String get bagSealed => 'Sealed';
+
+  @override
+  String get bagOpen => 'Open';
+
+  @override
+  String get bagLow => 'Running low';
+
+  @override
+  String get bagFrozen => 'Frozen';
+
+  @override
+  String get bagFinished => 'Finished';
+
+  @override
+  String daysOffRoast(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days off roast',
+      one: '1 day off roast',
+      zero: 'Roasted today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gramsLeft(String grams, int initial) {
+    return '$grams g left of $initial g';
+  }
+
+  @override
+  String dosesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $count doses',
+      one: 'About 1 dose',
+      zero: 'Less than a dose',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weighBag => 'Weigh bag';
+
+  @override
+  String get weighBagHint => 'Weigh the beans left and enter the reading';
+
+  @override
+  String get openBag => 'Open';
+
+  @override
+  String get freezeBag => 'Freeze';
+
+  @override
+  String get thawBag => 'Thaw';
+
+  @override
+  String get finishBag => 'Finish';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get stockLabel => 'Stock';
+
+  @override
+  String get fieldRequired => 'Required';
+
+  @override
+  String get fieldOutOfRange => 'Out of range';
+
+  @override
+  String get noGearOfType => 'Add one in Gear';
+
+  @override
+  String grindClicks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clicks',
+      one: '1 click',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String phaseNumber(int number) {
+    return 'Phase $number';
+  }
+
+  @override
+  String get removePhase => 'Remove phase';
+
+  @override
+  String get addPhase => 'Add phase';
+
+  @override
+  String get logStepWhat => 'What are you brewing?';
+
+  @override
+  String get logNoBag => 'No open bag. Home cups won\'t change any stock.';
+
+  @override
+  String get logBag => 'Bag';
+
+  @override
+  String get logMethod => 'Method';
+
+  @override
+  String get logVenue => 'Where?';
+
+  @override
+  String get cupLogged => 'Cup logged';
+
+  @override
+  String get compareTitle => 'You vs the roaster';
+
+  @override
+  String get compareMatched => 'Both';
+
+  @override
+  String get compareMissed => 'Not tasted';
+
+  @override
+  String get compareExtra => 'Only you';
+
+  @override
+  String get moreFlavours => 'More flavours';
+
+  @override
+  String get recentFlavours => 'Your recent flavours';
+
+  @override
+  String get yourFlavours => 'Your flavours';
+
+  @override
+  String get flavourFamilies => 'Flavours';
+
+  @override
+  String get logStepTaste => 'How was it?';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get tasteFlags => 'Anything off?';
+
+  @override
+  String get cupNotes => 'Notes';
+
+  @override
+  String get logSameAgain => 'Log the same again';
+
+  @override
+  String get excludeCup => 'Leave out of suggestions';
+
+  @override
+  String get excludedBadge => 'Left out';
+
+  @override
+  String get deleteCupTitle => 'Delete this cup?';
+
+  @override
+  String get deleteCupBody => 'Its dose goes back into the bag.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get cupDeleted => 'Cup deleted';
+
+  @override
+  String get cupRecipe => 'Recipe';
+
+  @override
+  String get cupTasting => 'Tasting';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String phaseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phases',
+      one: '1 phase',
+    );
+    return '$_temp0';
+  }
 }

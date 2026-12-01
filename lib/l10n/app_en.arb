@@ -15,7 +15,6 @@
   "emptyBeansBody": "Bags you add show up here with what is left in each.",
   "emptyInsightsTitle": "Nothing to learn from yet",
   "emptyInsightsBody": "Log a few cups and Dial starts spotting what works for each bag.",
-  "comingSoon": "Coming in the next PR.",
   "settingsAppearance": "Appearance",
   "themeSystem": "System",
   "themeLight": "Light",
@@ -41,5 +40,270 @@
   },
   "settingsTasting": "Tasting",
   "guidedTasting": "Guided tasting",
-  "guidedTastingHint": "Score all 8 attributes after each cup"
+  "guidedTastingHint": "Score all 8 attributes after each cup",
+  "more": "More",
+  "less": "Less",
+  "moreCount": "More ({count} set)",
+  "@moreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "done": "Done",
+  "clear": "Clear",
+  "notRated": "Not rated",
+  "typeValue": "Type a value",
+  "useSteppers": "Use steppers",
+  "decrease": "Decrease by {step}",
+  "@decrease": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "increase": "Increase by {step}",
+  "@increase": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "outOfRange": "Between {min} and {max}",
+  "@outOfRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingInputHint": "Drag or tap the beans",
+  "pickDate": "Pick a date",
+  "emptyValue": "Not set",
+  "settingsTitle": "Settings",
+  "addGear": "Add gear",
+  "editGear": "Edit gear",
+  "noGearTitle": "No gear yet",
+  "noGearBody": "Add your grinder, brewers and kettle. Presets fill in the details.",
+  "presets": "Presets",
+  "blankGear": "Start from scratch",
+  "gearName": "Name",
+  "gearType": "Type",
+  "save": "Save",
+  "delete": "Delete",
+  "temperatureControl": "Temperature control",
+  "grinderAdjustment": "Adjustment",
+  "clicksPerRotation": "Clicks per rotation",
+  "grindPreview": "{clicks} clicks reads as {notation}",
+  "@grindPreview": {
+    "placeholders": {
+      "clicks": {
+        "type": "int"
+      },
+      "notation": {
+        "type": "String"
+      }
+    }
+  },
+  "builtInGrinder": "Built-in grinder, settings {min} to {max}",
+  "@builtInGrinder": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "frother": "Milk frother",
+  "preinfusionControl": "Adjustable preinfusion",
+  "pressureControl": "Adjustable pressure",
+  "autoTimer": "Auto-timer",
+  "nameRequired": "Give it a name",
+  "clicksRequired": "How many clicks make one full turn?",
+  "gearRemoved": "{name} removed",
+  "@gearRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "clicksPerRotationValue": "{count} clicks per rotation",
+  "@clicksPerRotationValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addBean": "Add a bean",
+  "editBean": "Edit bean",
+  "beanRoaster": "Roaster",
+  "beanName": "Name",
+  "pickRoaster": "Pick a roaster",
+  "createRoaster": "Add “{name}”",
+  "@createRoaster": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roasterRequired": "Pick or add a roaster",
+  "beanNameRequired": "Name the bean",
+  "moreDetails": "More details",
+  "origin": "Origin",
+  "countries": "Countries",
+  "region": "Region",
+  "farm": "Farm",
+  "varieties": "Varieties",
+  "process": "Process",
+  "roast": "Roast",
+  "roastIntent": "Roasted for",
+  "roastStep": "Roast level",
+  "agtron": "Agtron",
+  "agtronInvalid": "Agtron goes from 0 to 150",
+  "decaf": "Decaf",
+  "decafMethod": "Decaf method",
+  "staple": "Staple",
+  "stapleHint": "A regular you rebuy",
+  "roasterNotes": "Roaster's notes",
+  "searchBeans": "Search beans, roasters, regions",
+  "filterStaples": "Staples",
+  "filterDecaf": "Decaf",
+  "noBeansMatch": "No bean matches these filters",
+  "none": "None",
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addBagTitle": "Add a bag",
+  "bagWeight": "Weight",
+  "roastDate": "Roast date",
+  "bags": "Bags",
+  "noBagsYet": "No bags of this bean yet",
+  "rebuy": "Rebuy",
+  "rebuyHint": "Same bean, new bag",
+  "bagSealed": "Sealed",
+  "bagOpen": "Open",
+  "bagLow": "Running low",
+  "bagFrozen": "Frozen",
+  "bagFinished": "Finished",
+  "daysOffRoast": "{days, plural, =0{Roasted today} =1{1 day off roast} other{{days} days off roast}}",
+  "@daysOffRoast": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "gramsLeft": "{grams} g left of {initial} g",
+  "@gramsLeft": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "int"
+      }
+    }
+  },
+  "dosesLeft": "{count, plural, =0{Less than a dose} =1{About 1 dose} other{About {count} doses}}",
+  "@dosesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weighBag": "Weigh bag",
+  "weighBagHint": "Weigh the beans left and enter the reading",
+  "openBag": "Open",
+  "freezeBag": "Freeze",
+  "thawBag": "Thaw",
+  "finishBag": "Finish",
+  "edit": "Edit",
+  "stockLabel": "Stock",
+  "fieldRequired": "Required",
+  "fieldOutOfRange": "Out of range",
+  "noGearOfType": "Add one in Gear",
+  "grindClicks": "{count, plural, =1{1 click} other{{count} clicks}}",
+  "@grindClicks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phaseNumber": "Phase {number}",
+  "@phaseNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "removePhase": "Remove phase",
+  "addPhase": "Add phase",
+  "logStepWhat": "What are you brewing?",
+  "logNoBag": "No open bag. Home cups won't change any stock.",
+  "logBag": "Bag",
+  "logMethod": "Method",
+  "logVenue": "Where?",
+  "cupLogged": "Cup logged",
+  "compareTitle": "You vs the roaster",
+  "compareMatched": "Both",
+  "compareMissed": "Not tasted",
+  "compareExtra": "Only you",
+  "moreFlavours": "More flavours",
+  "recentFlavours": "Your recent flavours",
+  "yourFlavours": "Your flavours",
+  "flavourFamilies": "Flavours",
+  "logStepTaste": "How was it?",
+  "next": "Next",
+  "tasteFlags": "Anything off?",
+  "cupNotes": "Notes",
+  "logSameAgain": "Log the same again",
+  "excludeCup": "Leave out of suggestions",
+  "excludedBadge": "Left out",
+  "deleteCupTitle": "Delete this cup?",
+  "deleteCupBody": "Its dose goes back into the bag.",
+  "cancel": "Cancel",
+  "cupDeleted": "Cup deleted",
+  "cupRecipe": "Recipe",
+  "cupTasting": "Tasting",
+  "yes": "Yes",
+  "no": "No",
+  "phaseCount": "{count, plural, =1{1 phase} other{{count} phases}}",
+  "@phaseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

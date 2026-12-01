@@ -9,6 +9,7 @@ import '../data/repositories/roasters_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../data/repositories/stock_repository.dart';
 import '../data/seed/seed_importer.dart';
+import '../data/services/cup_log_service.dart';
 import '../domain/catalog/seed_catalog.dart';
 import 'db/app_database.dart';
 import 'settings/settings_store.dart';
@@ -19,15 +20,16 @@ final getIt = GetIt.instance;
 /// catalog and imports built-in methods and recipes on first run or after
 /// a seed bump.
 Future<void> bootstrap({AppDatabase? database, AssetBundle? bundle}) async {
-  setupLocator(database: database);
-  await getIt<SettingsStore>().load();
   final catalog = await SeedCatalog.load(bundle ?? rootBundle);
-  getIt.registerSingleton<SeedCatalog>(catalog);
+  setupLocator(database: database, catalog: catalog);
+  await getIt<SettingsStore>().load();
   await getIt<SeedImporter>().run(catalog);
 }
 
-/// Registers app-wide singletons. Tests can pass their own [database].
-void setupLocator({AppDatabase? database}) {
+/// Registers app-wide singletons. Tests can pass their own [database] and
+/// a [catalog] read from disk.
+void setupLocator({AppDatabase? database, SeedCatalog? catalog}) {
+  if (catalog != null) getIt.registerSingleton<SeedCatalog>(catalog);
   getIt
     ..registerLazySingleton<AppDatabase>(
       () => database ?? AppDatabase(),
@@ -43,6 +45,9 @@ void setupLocator({AppDatabase? database}) {
     ..registerLazySingleton(() => VenuesRepository(getIt()))
     ..registerLazySingleton(() => CupsRepository(getIt()))
     ..registerLazySingleton(() => SuggestionsRepository(getIt()))
+    ..registerLazySingleton(
+      () => CupLogService(getIt(), getIt(), getIt(), getIt()),
+    )
     ..registerLazySingleton(() => SettingsRepository(getIt()))
     ..registerLazySingleton(() => SeedImporter(getIt(), getIt()))
     ..registerSingleton<SettingsStore>(

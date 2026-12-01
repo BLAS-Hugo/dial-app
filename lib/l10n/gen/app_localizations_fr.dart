@@ -58,9 +58,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Notez quelques tasses et Dial repérera ce qui marche pour chaque paquet.';
 
   @override
-  String get comingSoon => 'Arrive dans la prochaine PR.';
-
-  @override
   String get settingsAppearance => 'Apparence';
 
   @override
@@ -99,4 +96,471 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guidedTastingHint => 'Noter les 8 attributs après chaque tasse';
+
+  @override
+  String get more => 'Plus';
+
+  @override
+  String get less => 'Moins';
+
+  @override
+  String moreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Plus ($count renseignés)',
+      one: 'Plus (1 renseigné)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Étape $current sur $total';
+  }
+
+  @override
+  String get done => 'OK';
+
+  @override
+  String get clear => 'Effacer';
+
+  @override
+  String get notRated => 'Non noté';
+
+  @override
+  String get typeValue => 'Saisir une valeur';
+
+  @override
+  String get useSteppers => 'Utiliser les boutons';
+
+  @override
+  String decrease(String step) {
+    return 'Diminuer de $step';
+  }
+
+  @override
+  String increase(String step) {
+    return 'Augmenter de $step';
+  }
+
+  @override
+  String outOfRange(String min, String max) {
+    return 'Entre $min et $max';
+  }
+
+  @override
+  String get ratingInputHint => 'Faites glisser ou touchez les grains';
+
+  @override
+  String get pickDate => 'Choisir une date';
+
+  @override
+  String get emptyValue => 'Non renseigné';
+
+  @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get addGear => 'Ajouter du matériel';
+
+  @override
+  String get editGear => 'Modifier le matériel';
+
+  @override
+  String get noGearTitle => 'Pas encore de matériel';
+
+  @override
+  String get noGearBody =>
+      'Ajoutez votre moulin, vos méthodes et votre bouilloire. Les modèles remplissent les détails.';
+
+  @override
+  String get presets => 'Modèles';
+
+  @override
+  String get blankGear => 'Partir de zéro';
+
+  @override
+  String get gearName => 'Nom';
+
+  @override
+  String get gearType => 'Type';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get delete => 'Supprimer';
+
+  @override
+  String get temperatureControl => 'Réglage de la température';
+
+  @override
+  String get grinderAdjustment => 'Réglage';
+
+  @override
+  String get clicksPerRotation => 'Clics par tour';
+
+  @override
+  String grindPreview(int clicks, String notation) {
+    return '$clicks clics s\'affichent $notation';
+  }
+
+  @override
+  String builtInGrinder(int min, int max) {
+    return 'Moulin intégré, réglages de $min à $max';
+  }
+
+  @override
+  String get frother => 'Mousseur à lait';
+
+  @override
+  String get preinfusionControl => 'Préinfusion réglable';
+
+  @override
+  String get pressureControl => 'Pression réglable';
+
+  @override
+  String get autoTimer => 'Minuteur automatique';
+
+  @override
+  String get nameRequired => 'Donnez-lui un nom';
+
+  @override
+  String get clicksRequired => 'Combien de clics pour un tour complet ?';
+
+  @override
+  String gearRemoved(String name) {
+    return '$name supprimé';
+  }
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String clicksPerRotationValue(int count) {
+    return '$count clics par tour';
+  }
+
+  @override
+  String get addBean => 'Ajouter un café';
+
+  @override
+  String get editBean => 'Modifier le café';
+
+  @override
+  String get beanRoaster => 'Torréfacteur';
+
+  @override
+  String get beanName => 'Nom';
+
+  @override
+  String get pickRoaster => 'Choisir un torréfacteur';
+
+  @override
+  String createRoaster(String name) {
+    return 'Ajouter « $name »';
+  }
+
+  @override
+  String get roasterRequired => 'Choisissez ou ajoutez un torréfacteur';
+
+  @override
+  String get beanNameRequired => 'Nommez le café';
+
+  @override
+  String get moreDetails => 'Plus de détails';
+
+  @override
+  String get origin => 'Origine';
+
+  @override
+  String get countries => 'Pays';
+
+  @override
+  String get region => 'Région';
+
+  @override
+  String get farm => 'Ferme';
+
+  @override
+  String get varieties => 'Variétés';
+
+  @override
+  String get process => 'Process';
+
+  @override
+  String get roast => 'Torréfaction';
+
+  @override
+  String get roastIntent => 'Torréfié pour';
+
+  @override
+  String get roastStep => 'Niveau de torréfaction';
+
+  @override
+  String get agtron => 'Agtron';
+
+  @override
+  String get agtronInvalid => 'L\'Agtron va de 0 à 150';
+
+  @override
+  String get decaf => 'Déca';
+
+  @override
+  String get decafMethod => 'Méthode de décaféination';
+
+  @override
+  String get staple => 'Café habituel';
+
+  @override
+  String get stapleHint => 'Un café que vous rachetez';
+
+  @override
+  String get roasterNotes => 'Notes du torréfacteur';
+
+  @override
+  String get searchBeans => 'Chercher un café, un torréfacteur, une région';
+
+  @override
+  String get filterStaples => 'Habituels';
+
+  @override
+  String get filterDecaf => 'Déca';
+
+  @override
+  String get noBeansMatch => 'Aucun café ne correspond à ces filtres';
+
+  @override
+  String get none => 'Aucun';
+
+  @override
+  String selectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sélectionnés',
+      one: '1 sélectionné',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addBagTitle => 'Ajouter un sachet';
+
+  @override
+  String get bagWeight => 'Poids';
+
+  @override
+  String get roastDate => 'Date de torréfaction';
+
+  @override
+  String get bags => 'Sachets';
+
+  @override
+  String get noBagsYet => 'Pas encore de sachet de ce café';
+
+  @override
+  String get rebuy => 'Racheter';
+
+  @override
+  String get rebuyHint => 'Même café, nouveau sachet';
+
+  @override
+  String get bagSealed => 'Fermé';
+
+  @override
+  String get bagOpen => 'Ouvert';
+
+  @override
+  String get bagLow => 'Bientôt fini';
+
+  @override
+  String get bagFrozen => 'Congelé';
+
+  @override
+  String get bagFinished => 'Terminé';
+
+  @override
+  String daysOffRoast(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours après torréfaction',
+      one: '1 jour après torréfaction',
+      zero: 'Torréfié aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gramsLeft(String grams, int initial) {
+    return 'Reste $grams g sur $initial g';
+  }
+
+  @override
+  String dosesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Environ $count doses',
+      one: 'Environ 1 dose',
+      zero: 'Moins d\'une dose',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weighBag => 'Peser le sachet';
+
+  @override
+  String get weighBagHint => 'Pesez les grains restants et saisissez le poids';
+
+  @override
+  String get openBag => 'Ouvrir';
+
+  @override
+  String get freezeBag => 'Congeler';
+
+  @override
+  String get thawBag => 'Décongeler';
+
+  @override
+  String get finishBag => 'Terminer';
+
+  @override
+  String get edit => 'Modifier';
+
+  @override
+  String get stockLabel => 'Stock';
+
+  @override
+  String get fieldRequired => 'Obligatoire';
+
+  @override
+  String get fieldOutOfRange => 'Hors limites';
+
+  @override
+  String get noGearOfType => 'Ajoutez-en un dans Matériel';
+
+  @override
+  String grindClicks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clics',
+      one: '1 clic',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String phaseNumber(int number) {
+    return 'Phase $number';
+  }
+
+  @override
+  String get removePhase => 'Retirer la phase';
+
+  @override
+  String get addPhase => 'Ajouter une phase';
+
+  @override
+  String get logStepWhat => 'Qu\'est-ce que vous préparez ?';
+
+  @override
+  String get logNoBag =>
+      'Aucun paquet ouvert. Les tasses maison ne changeront aucun stock.';
+
+  @override
+  String get logBag => 'Paquet';
+
+  @override
+  String get logMethod => 'Méthode';
+
+  @override
+  String get logVenue => 'Où ?';
+
+  @override
+  String get cupLogged => 'Tasse enregistrée';
+
+  @override
+  String get compareTitle => 'Vous et le torréfacteur';
+
+  @override
+  String get compareMatched => 'En commun';
+
+  @override
+  String get compareMissed => 'Pas perçu';
+
+  @override
+  String get compareExtra => 'Vous seul';
+
+  @override
+  String get moreFlavours => 'Plus de saveurs';
+
+  @override
+  String get recentFlavours => 'Vos saveurs récentes';
+
+  @override
+  String get yourFlavours => 'Vos saveurs';
+
+  @override
+  String get flavourFamilies => 'Saveurs';
+
+  @override
+  String get logStepTaste => 'Alors, c\'était comment ?';
+
+  @override
+  String get next => 'Suivant';
+
+  @override
+  String get tasteFlags => 'Un défaut ?';
+
+  @override
+  String get cupNotes => 'Notes';
+
+  @override
+  String get logSameAgain => 'Refaire la même';
+
+  @override
+  String get excludeCup => 'Exclure des suggestions';
+
+  @override
+  String get excludedBadge => 'Exclue';
+
+  @override
+  String get deleteCupTitle => 'Supprimer cette tasse ?';
+
+  @override
+  String get deleteCupBody => 'Sa dose retourne dans le paquet.';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get cupDeleted => 'Tasse supprimée';
+
+  @override
+  String get cupRecipe => 'Recette';
+
+  @override
+  String get cupTasting => 'Dégustation';
+
+  @override
+  String get yes => 'Oui';
+
+  @override
+  String get no => 'Non';
+
+  @override
+  String phaseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phases',
+      one: '1 phase',
+    );
+    return '$_temp0';
+  }
 }

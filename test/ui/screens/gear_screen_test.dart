@@ -4,10 +4,10 @@ import 'package:dial/core/settings/settings_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/repositories/test_db.dart';
+import '../../helpers.dart';
 
 void main() {
-  setUp(() => setupLocator(database: testDb()));
+  setUp(setupTestLocator);
   tearDown(() => getIt.reset());
 
   Future<void> openGear(WidgetTester tester) async {
@@ -22,7 +22,7 @@ void main() {
 
   // Persistence itself is covered by settings_store_test (unit) and the
   // restart test in integration_test/, outside the fake-async zone.
-  testWidgets('guided tasting switch survives a rebuild', (tester) async {
+  testDialWidgets('guided tasting switch survives a rebuild', (tester) async {
     final store = getIt<SettingsStore>()..locale.value = const Locale('en');
     await openGear(tester);
     expect(switchValue(tester), isFalse);
@@ -38,7 +38,7 @@ void main() {
     expect(store.guidedTasting.value, isTrue);
   });
 
-  testWidgets('labels in French', (tester) async {
+  testDialWidgets('labels in French', (tester) async {
     getIt<SettingsStore>().locale.value = const Locale('fr');
     await tester.pumpWidget(const DialApp());
     await tester.pumpAndSettle();
@@ -51,7 +51,7 @@ void main() {
     );
   });
 
-  testWidgets('dark theme renders the switch', (tester) async {
+  testDialWidgets('dark theme renders the switch', (tester) async {
     getIt<SettingsStore>()
       ..locale.value = const Locale('en')
       ..themeMode.value = ThemeMode.dark;
