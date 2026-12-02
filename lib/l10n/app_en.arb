@@ -8,6 +8,8 @@
   "logCup": "Log a cup",
   "emptyJournalTitle": "Your first cup starts with a bag",
   "emptyJournalBody": "Add the beans you have open. Roaster, name and roast date are enough, the rest can wait.",
+  "shelfTitle": "Your bags",
+  "shelfNoCups": "No cups yet. Tap a bag to log your first.",
   "addBag": "Add a bag",
   "logCafeCup": "Log a café cup",
   "importBackup": "Import a backup",
@@ -798,6 +800,111 @@
     "description": "App icon quick action: log a cup of this bag.",
     "placeholders": {
       "bean": {
+        "type": "String"
+      }
+    }
+  },
+  "logStepResult": "What did you get?",
+  "logResultHint": "Starts on the recipe's targets: change what came out different.",
+  "targetYield": "Target yield",
+  "targetTime": "Target time",
+  "actualYield": "Actual yield",
+  "actualTime": "Actual time",
+  "actualRatio": "Actual ratio",
+  "targetNote": "Target {value}",
+  "@targetNote": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "resultOnTarget": "On target",
+  "resultYieldOver": "{grams} g past the target: ratio 1:{ratio} instead of 1:{target}",
+  "@resultYieldOver": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "resultYieldUnder": "{grams} g short of the target: ratio 1:{ratio} instead of 1:{target}",
+  "@resultYieldUnder": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "resultSlow": "Ran slow: {actual} where about {expected} was expected for this yield",
+  "@resultSlow": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "resultFast": "Ran fast: {actual} where about {expected} was expected for this yield",
+  "@resultFast": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "cupResult": "Result",
+  "suggestYieldTarget": "Stop at the recipe's {grams} g",
+  "@suggestYieldTarget": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonYieldOff": "{actual} g pulled for a {target} g target",
+  "@reasonYieldOff": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonFlowOff": "{actual} where about {expected} was expected for that yield",
+  "@reasonFlowOff": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonTasteAgrees": "The taste agrees ({signal})",
+  "@reasonTasteAgrees": {
+    "placeholders": {
+      "signal": {
         "type": "String"
       }
     }

@@ -170,6 +170,7 @@ void main() {
       expect(tileValue('water_g'), '304');
 
       await t.tap(find.byKey(const ValueKey('log-next')));
+      await passResult(t);
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('log-save')));
       await t.pumpAndSettle();

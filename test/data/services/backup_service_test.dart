@@ -120,7 +120,7 @@ void main() {
     );
     expect(backup['format'], 'dial-backup');
     expect(backup['version'], 1);
-    expect(backup['schemaVersion'], 2);
+    expect(backup['schemaVersion'], 3);
     expect(backup['exportedAt'], '2026-12-03T00:00:00.000Z');
     final json = jsonEncode(backup);
 
@@ -203,7 +203,9 @@ void main() {
     expect(lines, hasLength(3));
     final home = lines[1];
     expect(home, startsWith('2026-12-01T08:30:00.000,home,"Kenya, ""AA""",'));
-    expect(home, contains(',v60,15,250,KINGrinder K6,100,'));
+    expect(home, contains(',v60,15,250,,KINGrinder K6,100,'));
+    // Filter: no target yield; the time was on target.
+    expect(home, contains(',195,195,'));
     expect(home, contains(',4.25,'));
     expect(home, contains(',sour|light,blackcurrant|cocoa,'));
     expect(home, endsWith('"Juicy, then dry",0'));

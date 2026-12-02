@@ -35,6 +35,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ajoutez les cafés que vous avez ouverts. Torréfacteur, nom et date de torréfaction suffisent, le reste peut attendre.';
 
   @override
+  String get shelfTitle => 'Vos paquets';
+
+  @override
+  String get shelfNoCups =>
+      'Pas encore de tasse. Touchez un paquet pour noter la première.';
+
+  @override
   String get addBag => 'Ajouter un paquet';
 
   @override
@@ -1183,5 +1190,78 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String quickLogBag(String bean) {
     return 'Noter $bean';
+  }
+
+  @override
+  String get logStepResult => 'Qu\'avez-vous obtenu ?';
+
+  @override
+  String get logResultHint =>
+      'Part des valeurs visées par la recette : changez ce qui a différé.';
+
+  @override
+  String get targetYield => 'Rendement visé';
+
+  @override
+  String get targetTime => 'Temps visé';
+
+  @override
+  String get actualYield => 'Rendement obtenu';
+
+  @override
+  String get actualTime => 'Temps obtenu';
+
+  @override
+  String get actualRatio => 'Ratio obtenu';
+
+  @override
+  String targetNote(String value) {
+    return 'Visé : $value';
+  }
+
+  @override
+  String get resultOnTarget => 'Dans la cible';
+
+  @override
+  String resultYieldOver(String grams, String ratio, String target) {
+    return '$grams g au-delà de la cible : ratio 1:$ratio au lieu de 1:$target';
+  }
+
+  @override
+  String resultYieldUnder(String grams, String ratio, String target) {
+    return '$grams g sous la cible : ratio 1:$ratio au lieu de 1:$target';
+  }
+
+  @override
+  String resultSlow(String actual, String expected) {
+    return 'Lent : $actual pour environ $expected attendu à ce rendement';
+  }
+
+  @override
+  String resultFast(String actual, String expected) {
+    return 'Rapide : $actual pour environ $expected attendu à ce rendement';
+  }
+
+  @override
+  String get cupResult => 'Résultat';
+
+  @override
+  String suggestYieldTarget(String grams) {
+    return 'Arrêter aux $grams g de la recette';
+  }
+
+  @override
+  String reasonYieldOff(String actual, String target) {
+    return '$actual g obtenus pour $target g visés';
+  }
+
+  @override
+  String reasonFlowOff(String actual, String expected) {
+    return '$actual pour environ $expected attendu à ce rendement';
+  }
+
+  @override
+  String reasonTasteAgrees(String signal) {
+    return 'Le goût confirme ($signal)';
   }
 }

@@ -143,6 +143,7 @@ void main() {
     await typeNumber(t, 'Grind', '12');
 
     await tap(t, find.byKey(const ValueKey('log-next')));
+    await passResult(t);
     await tap(t, find.byKey(const ValueKey('log-save')));
     final cup = (await t.runAsync(getIt<CupsRepository>().all))!.single;
     expect(cup.drinkType, 'flat_white');

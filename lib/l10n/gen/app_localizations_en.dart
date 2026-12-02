@@ -35,6 +35,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add the beans you have open. Roaster, name and roast date are enough, the rest can wait.';
 
   @override
+  String get shelfTitle => 'Your bags';
+
+  @override
+  String get shelfNoCups => 'No cups yet. Tap a bag to log your first.';
+
+  @override
   String get addBag => 'Add a bag';
 
   @override
@@ -1165,5 +1171,78 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String quickLogBag(String bean) {
     return 'Log $bean';
+  }
+
+  @override
+  String get logStepResult => 'What did you get?';
+
+  @override
+  String get logResultHint =>
+      'Starts on the recipe\'s targets: change what came out different.';
+
+  @override
+  String get targetYield => 'Target yield';
+
+  @override
+  String get targetTime => 'Target time';
+
+  @override
+  String get actualYield => 'Actual yield';
+
+  @override
+  String get actualTime => 'Actual time';
+
+  @override
+  String get actualRatio => 'Actual ratio';
+
+  @override
+  String targetNote(String value) {
+    return 'Target $value';
+  }
+
+  @override
+  String get resultOnTarget => 'On target';
+
+  @override
+  String resultYieldOver(String grams, String ratio, String target) {
+    return '$grams g past the target: ratio 1:$ratio instead of 1:$target';
+  }
+
+  @override
+  String resultYieldUnder(String grams, String ratio, String target) {
+    return '$grams g short of the target: ratio 1:$ratio instead of 1:$target';
+  }
+
+  @override
+  String resultSlow(String actual, String expected) {
+    return 'Ran slow: $actual where about $expected was expected for this yield';
+  }
+
+  @override
+  String resultFast(String actual, String expected) {
+    return 'Ran fast: $actual where about $expected was expected for this yield';
+  }
+
+  @override
+  String get cupResult => 'Result';
+
+  @override
+  String suggestYieldTarget(String grams) {
+    return 'Stop at the recipe\'s $grams g';
+  }
+
+  @override
+  String reasonYieldOff(String actual, String target) {
+    return '$actual g pulled for a $target g target';
+  }
+
+  @override
+  String reasonFlowOff(String actual, String expected) {
+    return '$actual where about $expected was expected for that yield';
+  }
+
+  @override
+  String reasonTasteAgrees(String signal) {
+    return 'The taste agrees ($signal)';
   }
 }

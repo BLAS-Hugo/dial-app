@@ -83,7 +83,7 @@ class _SplitBagSheetState extends State<SplitBagSheet> {
         DialSpace.l,
         DialSpace.s,
         DialSpace.l,
-        DialSpace.l + MediaQuery.viewInsetsOf(context).bottom,
+        DialSpace.l + keyboardInset(context),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

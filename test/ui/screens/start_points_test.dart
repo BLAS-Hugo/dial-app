@@ -192,6 +192,7 @@ void main() {
     expect(tile(t, 'grind_setting').highlighted, isFalse);
 
     await t.tap(find.byKey(const ValueKey('log-next')));
+    await passResult(t);
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('taste-grade')));
     await t.pumpAndSettle();
@@ -229,6 +230,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('log-next')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('log-next')));
+    await passResult(t);
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('log-save')));
     await t.pumpAndSettle();

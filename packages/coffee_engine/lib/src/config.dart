@@ -40,6 +40,10 @@ class EngineConfig {
       yieldStepG = _step(json, 'yieldG'),
       tempStepC = _step(json, 'tempC'),
       waterRoundG = _step(json, 'waterRoundG'),
+      yieldTolerance = ((json['deviation'] as Map)['yieldTolerance'] as num)
+          .toDouble(),
+      timeTolerance = ((json['deviation'] as Map)['timeTolerance'] as num)
+          .toDouble(),
       attributes = {
         for (final e in (json['attributes'] as Map).entries)
           e.key as String: (e.value as num).toDouble(),
@@ -74,7 +78,15 @@ class EngineConfig {
   /// Filter water is rounded to this many grams.
   final double waterRoundG;
 
-  /// Attribute thresholds used when a cup has no flags.
+  /// How far, as a fraction of the target, the actual yield may land
+  /// before it counts as missing the recipe.
+  final double yieldTolerance;
+
+  /// The same for the time, against the target time scaled to the yield
+  /// reached.
+  final double timeTolerance;
+
+  /// Attribute thresholds, read alongside the flags.
   final Map<String, double> attributes;
 
   /// Options per diagnosis and family, best first.
@@ -97,7 +109,10 @@ const defaultEngineConfig = <String, Object?>{
     'tempC': 2,
     'waterRoundG': 5,
   },
-  // Without flags: acidity this high and sweetness this low reads sour,
+  // A brew that misses its recipe is diagnosed before the tasting: 36 g
+  // targeted and 45 g pulled is 25 % over, past this 10 %.
+  'deviation': {'yieldTolerance': 0.1, 'timeTolerance': 0.15},
+  // Acidity this high and sweetness this low reads sour,
   // and so on.
   'attributes': {
     'sourAcidity': 4.5,

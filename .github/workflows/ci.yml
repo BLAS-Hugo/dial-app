@@ -1,9 +1,12 @@
 name: CI
 
+# Git Flow: every PR (features into develop, releases and hotfixes into main),
+# plus the two long-lived branches after a merge. Release and hotfix branches
+# are only checked through their PR, so a push to one doesn't run CI twice.
 on:
   pull_request:
   push:
-    branches: [develop]
+    branches: [develop, main]
   workflow_dispatch:
 
 concurrency:

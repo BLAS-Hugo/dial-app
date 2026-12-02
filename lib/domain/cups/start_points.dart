@@ -5,14 +5,19 @@ import '../methods/variable_def.dart';
 import 'cup_values.dart';
 
 /// Two cups brewed with the same recipe: same grinder and setting, dose,
-/// water or yield, and temperature. Time and tasting are outcomes.
+/// water or target yield, and temperature. Time, the actual yield and
+/// tasting are outcomes.
 bool sameRecipe(Cup a, Cup b) {
   bool close(double? x, double? y, double tolerance) =>
       x == null || y == null ? x == y : (x - y).abs() <= tolerance;
   return a.grinderId == b.grinderId &&
       a.grindSetting == b.grindSetting &&
       close(a.doseG, b.doseG, 0.05) &&
-      close(a.waterOrYieldG, b.waterOrYieldG, 0.5) &&
+      close(
+        a.targetOutG ?? a.waterOrYieldG,
+        b.targetOutG ?? b.waterOrYieldG,
+        0.5,
+      ) &&
       close(a.tempC, b.tempC, 0.5) &&
       a.tempLevel == b.tempLevel;
 }

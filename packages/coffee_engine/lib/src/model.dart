@@ -53,6 +53,44 @@ enum Variable {
   keep,
 }
 
+/// How a brew missed its recipe, measured rather than tasted.
+class Deviation {
+  const Deviation({
+    this.yieldOff = 0,
+    this.flowOff = 0,
+    this.actualOutG,
+    this.targetOutG,
+    this.actualTimeS,
+    this.expectedTimeS,
+  });
+
+  /// +1 when the yield ran past its target, -1 when it stopped short.
+  final int yieldOff;
+
+  /// +1 when the brew ran slower than its target time (at the yield it
+  /// reached), -1 when it ran faster.
+  final int flowOff;
+
+  final double? actualOutG;
+  final double? targetOutG;
+  final int? actualTimeS;
+
+  /// The target time scaled to the yield actually reached.
+  final int? expectedTimeS;
+
+  bool get any => yieldOff != 0 || flowOff != 0;
+
+  /// Over-extraction signals (long, slow) say +1, under-extraction -1, 0
+  /// when they disagree or there are none.
+  int get extraction {
+    final s = yieldOff + flowOff;
+    return s == 0 ? 0 : s.sign;
+  }
+
+  @override
+  String toString() => 'Deviation(yield $yieldOff, flow $flowOff)';
+}
+
 /// How the engine reads the tasting of a cup.
 enum Taste { sour, bitter, astringent, flat, balanced }
 
@@ -89,6 +127,8 @@ class Brew {
     this.tempLevel,
     this.agitation,
     this.timeS,
+    this.targetOutG,
+    this.targetTimeS,
   });
 
   final int? grindSetting;
@@ -103,16 +143,35 @@ class Brew {
 
   /// `none`, `swirl`, `stir`, `swirl_and_stir`.
   final String? agitation;
+
+  /// What the brew actually did: the shot or total time.
   final int? timeS;
 
-  double? get ratio =>
+  /// The recipe's target yield (espresso) when it differs from what was
+  /// recorded as [outG], the actual. Null on filter, where the water is
+  /// the recipe, and on cups logged before targets existed.
+  final double? targetOutG;
+
+  /// The recipe's target time. Null when the recipe has none.
+  final int? targetTimeS;
+
+  /// The yield or water the recipe asked for: the target, else the actual.
+  double? get recipeOutG => targetOutG ?? outG;
+
+  /// The recipe's ratio (target yield or water over dose).
+  double? get ratio => doseG == null || recipeOutG == null || doseG == 0
+      ? null
+      : recipeOutG! / doseG!;
+
+  /// The ratio actually brewed.
+  double? get actualRatio =>
       doseG == null || outG == null || doseG == 0 ? null : outG! / doseG!;
 
   Object? valueOf(Variable v) => switch (v) {
     Variable.grind => grindSetting,
     Variable.ratio => ratio,
     Variable.dose => doseG,
-    Variable.yieldG => outG,
+    Variable.yieldG => recipeOutG,
     Variable.temperature => tempLevel ?? tempC,
     Variable.agitation => agitation,
     _ => null,
@@ -220,9 +279,13 @@ class Reason {
     this.ageDays,
     this.multiChange = false,
     this.avoided = const [],
+    this.deviation,
+    this.taste,
   });
 
-  /// The diagnosis (`sour+light`), or `keep`, `rest`, `back_to_best`.
+  /// The diagnosis (`sour+light`), `keep`, `rest`, `back_to_best`, or a
+  /// recipe deviation: `yield_over_target`, `yield_under_target`,
+  /// `slow_flow`, `fast_flow`.
   final String ruleId;
 
   /// Consecutive recent cups that agree with the diagnosis.
@@ -236,6 +299,12 @@ class Reason {
 
   /// Directions left out because they made this bag worse before.
   final List<({Variable variable, int direction})> avoided;
+
+  /// What missed the recipe, on deviation options.
+  final Deviation? deviation;
+
+  /// The tasting diagnosis, when it agrees with a deviation option.
+  final String? taste;
 }
 
 /// One suggested change for the next cup: always a single variable.

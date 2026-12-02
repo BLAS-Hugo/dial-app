@@ -1,6 +1,7 @@
 import 'package:coffee_engine/coffee_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/format/duration.dart';
 import '../../domain/catalog/seed_catalog.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/dial_tokens.dart';
@@ -78,6 +79,7 @@ String optionTitle(AppLocalizations l10n, EngineOption o, OptionFormat f) {
       return up ? l10n.suggestDoseHigher(g) : l10n.suggestDoseLower(g);
     case Variable.yieldG:
       final g = _g(o.to! as num);
+      if (o.towards == 'target') return l10n.suggestYieldTarget(g);
       return up ? l10n.suggestYieldLonger(g) : l10n.suggestYieldShorter(g);
     case Variable.temperature:
       final to = o.to;
@@ -97,7 +99,8 @@ String optionTitle(AppLocalizations l10n, EngineOption o, OptionFormat f) {
   }
 }
 
-/// Why: the cups behind it, the age, a past worse direction.
+/// Why: the recipe it missed, the cups behind it, the age, a past worse
+/// direction.
 String optionReason(
   AppLocalizations l10n,
   EngineOption o,
@@ -105,13 +108,22 @@ String optionReason(
   Locale locale,
 ) {
   final r = o.reason;
+  final d = r.deviation;
   final parts = <String>[
     switch (r.ruleId) {
+      'yield_over_target' || 'yield_under_target' when d != null =>
+        l10n.reasonYieldOff(_g(d.actualOutG ?? 0), _g(d.targetOutG ?? 0)),
+      'slow_flow' || 'fast_flow' when d != null => l10n.reasonFlowOff(
+        formatSeconds(d.actualTimeS ?? 0),
+        formatSeconds(d.expectedTimeS ?? 0),
+      ),
       'keep' => l10n.reasonKeep(r.cups),
       'rest' => l10n.reasonRest(r.ageDays ?? 0),
       'back_to_best' => l10n.reasonBackToBest,
       final id => l10n.reasonCups(r.cups, _signal(l10n, id, catalog, locale)),
     },
+    if (r.taste case final t?)
+      l10n.reasonTasteAgrees(_signal(l10n, t, catalog, locale)),
     if (r.ageDays != null && r.ruleId != 'rest')
       o.variable == Variable.rest
           ? l10n.reasonRest(r.ageDays!)
