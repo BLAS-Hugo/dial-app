@@ -43,7 +43,7 @@ void main() {
     final version = await getIt<AppDatabase>()
         .customSelect('PRAGMA user_version')
         .getSingle();
-    expect(version.read<int>('user_version'), 2);
+    expect(version.read<int>('user_version'), 3);
   });
 
   testWidgets('first launch seeds methods and recipes, once', (tester) async {
@@ -334,7 +334,7 @@ void main() {
     expect(find.text('Water temperature'), findsNothing);
 
     await show('espresso', {});
-    expect(find.text('Target yield'), findsOneWidget);
+    expect(find.text('Yield'), findsOneWidget);
     expect(find.text('Ratio 1:2.0'), findsOneWidget);
 
     await (getIt<AppDatabase>().delete(
