@@ -98,7 +98,9 @@ Freezing and splits (B5): a bag's menu has Freeze / Thaw and Split. Split moves 
 
 Milk drinks (B6): espresso cups have a Drink field (espresso by default); Milk, Milk amount and, with a frother, Frother appear only once the drink has milk. The journal line adds the drink when it isn't a plain shot (`Flat white, oat 150 g`). The engine skips milk drinks without a flag; "Advice on milk drinks" in Gear makes it read them too.
 
-Next: `FlavourWheel` (radial), `StatTile`.
+Insights (C1, Insights tab): `StatTile`s for cups (home and café), coffee brewed (doses of home cups), beans tried (and roasters) and the average rating; "What you like best" ranks roasters, processes, varieties, countries and roast steps by mean rating once a group has 3 rated cups (a blend counts for each of its countries); "Recipes to brew again" lists the best recipe of each bean on each method with "Brew it"; the last 12 months as bars with this month's cups and grams. Left-out and deleted cups count nowhere. Logic in `lib/domain/insights/insights.dart`, read by `InsightsService`.
+
+Next: `FlavourWheel` (radial).
 
 ## Platform behaviours
 

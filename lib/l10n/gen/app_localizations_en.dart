@@ -934,4 +934,97 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adviseMilkDrinksHint =>
       'Read milk drinks without flags when suggesting the next shot';
+
+  @override
+  String get statCups => 'Cups';
+
+  @override
+  String statCupsSplit(int home, int cafe) {
+    return '$home at home, $cafe café';
+  }
+
+  @override
+  String get statGrams => 'Coffee brewed';
+
+  @override
+  String get statBeans => 'Beans tried';
+
+  @override
+  String statRoasters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'from $count roasters',
+      one: 'from 1 roaster',
+      zero: 'no roaster yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statGrade => 'Average rating';
+
+  @override
+  String statGradeCaption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'over $count rated cups',
+      one: 'over 1 rated cup',
+      zero: 'no rated cup yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rankingsTitle => 'What you like best';
+
+  @override
+  String get rankRoaster => 'Roaster';
+
+  @override
+  String get rankProcess => 'Process';
+
+  @override
+  String get rankVariety => 'Variety';
+
+  @override
+  String get rankCountry => 'Country';
+
+  @override
+  String get rankRoastStep => 'Roast';
+
+  @override
+  String rankCups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cups',
+      one: '1 cup',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rankEmpty(int count) {
+    return 'Rate at least $count cups in a group to rank it.';
+  }
+
+  @override
+  String get remakeTitle => 'Recipes to brew again';
+
+  @override
+  String get monthsTitle => 'Last 12 months';
+
+  @override
+  String monthLine(int count, String grams) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cups',
+      one: '1 cup',
+      zero: 'No cup',
+    );
+    return '$_temp0 · $grams';
+  }
 }
