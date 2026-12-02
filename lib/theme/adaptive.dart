@@ -55,8 +55,7 @@ class DialSheetSafeArea extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottom = math.max(
       0.0,
-      MediaQuery.paddingOf(context).bottom -
-          MediaQuery.viewInsetsOf(context).bottom,
+      MediaQuery.paddingOf(context).bottom - keyboardInset(context),
     );
     return Padding(
       padding: EdgeInsets.only(bottom: bottom),
@@ -82,3 +81,11 @@ EdgeInsets pagePadding(BuildContext context, {double bottom = DialSpace.l}) =>
       DialSpace.l,
       bottom + MediaQuery.paddingOf(context).bottom,
     );
+
+/// Height the keyboard covers at the bottom, never negative.
+///
+/// The iOS simulator can report a negative bottom inset for a frame while
+/// the keyboard hides; fed to a `Padding`, that trips its non-negative
+/// assertion.
+double keyboardInset(BuildContext context) =>
+    math.max(0.0, MediaQuery.viewInsetsOf(context).bottom);

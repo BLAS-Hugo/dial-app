@@ -142,6 +142,45 @@ void main() {
     });
   });
 
+  group('keyboardInset', () {
+    // The iOS simulator can report a negative bottom inset for a frame
+    // while the keyboard hides (CI run 96 on develop).
+    testWidgets('is never negative', (t) async {
+      late double inset;
+      await t.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(viewInsets: EdgeInsets.only(bottom: -20)),
+          child: Builder(
+            builder: (context) {
+              inset = keyboardInset(context);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      expect(inset, 0);
+    });
+
+    testWidgets('a negative inset does not break the keyboard sheets', (
+      t,
+    ) async {
+      simulateNavBar(t, keyboard: -20);
+      await pumpOpener(
+        t,
+        (context) =>
+            showFieldEditor(context, draft: const CustomVariableDraft()),
+      );
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const ValueKey('field-save')), findsOneWidget);
+      Navigator.of(t.element(find.byType(FieldEditorSheet))).pop();
+      await t.pumpAndSettle();
+
+      await pumpOpener(t, (context) => showAddBag(context, beanId: 'b'));
+      expect(t.takeException(), isNull);
+      expect(find.widgetWithText(FilledButton, 'Save'), findsOneWidget);
+    });
+  });
+
   group('sheets clear the navigation bar', () {
     testWidgets('number sheet: the Done button (reported overlap)', (t) async {
       simulateNavBar(t);
