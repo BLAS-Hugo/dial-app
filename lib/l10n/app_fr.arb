@@ -8,6 +8,8 @@
   "logCup": "Noter une tasse",
   "emptyJournalTitle": "Votre première tasse commence par un paquet",
   "emptyJournalBody": "Ajoutez les cafés que vous avez ouverts. Torréfacteur, nom et date de torréfaction suffisent, le reste peut attendre.",
+  "shelfTitle": "Vos paquets",
+  "shelfNoCups": "Pas encore de tasse. Touchez un paquet pour noter la première.",
   "addBag": "Ajouter un paquet",
   "logCafeCup": "Noter une tasse au café",
   "importBackup": "Importer une sauvegarde",

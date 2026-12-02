@@ -12,11 +12,16 @@ import 'package:dial/data/seed/seed_importer.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
 import 'package:dial/domain/gear/gear_capabilities.dart';
 import 'package:dial/ui/components/suggestion_card.dart';
+import 'package:dial/ui/screens/log/log_cup_sheet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fixtures/hit_rates.dart';
 import '../../helpers.dart';
+
+/// [f] inside the log sheet, not on the home screen behind it.
+Finder inSheet(Finder f) =>
+    find.descendant(of: find.byType(LogCupSheet), matching: f);
 
 void main() {
   setUp(setupTestLocator);
@@ -97,7 +102,7 @@ void main() {
 
       await tap(t, find.byTooltip('Log a cup'));
       expect(find.text('What are you brewing?'), findsOneWidget);
-      expect(find.text('Kenya'), findsOneWidget);
+      expect(inSheet(find.text('Kenya')), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('method-v60')));
       // Prefilled from the default recipe and the K6's filter setting.
       expect(find.text('Ratio 1:16.7'), findsOneWidget);
@@ -198,10 +203,10 @@ void main() {
     await openApp(t);
     await tap(t, find.byTooltip('Log a cup'));
     // Newest sealed bag first.
-    expect(find.text('Ethiopia'), findsOneWidget);
+    expect(inSheet(find.text('Ethiopia')), findsOneWidget);
     await tap(t, find.byKey(const ValueKey('log-bag')));
     await tap(t, find.textContaining('Kenya ·'));
-    expect(find.text('Kenya'), findsOneWidget);
+    expect(inSheet(find.text('Kenya')), findsOneWidget);
 
     await tap(t, find.byKey(const ValueKey('method-espresso')));
     expect(find.text('Target yield'), findsOneWidget);

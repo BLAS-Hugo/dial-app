@@ -35,6 +35,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add the beans you have open. Roaster, name and roast date are enough, the rest can wait.';
 
   @override
+  String get shelfTitle => 'Your bags';
+
+  @override
+  String get shelfNoCups => 'No cups yet. Tap a bag to log your first.';
+
+  @override
   String get addBag => 'Add a bag';
 
   @override

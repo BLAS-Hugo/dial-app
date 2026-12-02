@@ -146,6 +146,18 @@ abstract class AppLocalizations {
   /// **'Add the beans you have open. Roaster, name and roast date are enough, the rest can wait.'**
   String get emptyJournalBody;
 
+  /// No description provided for @shelfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bags'**
+  String get shelfTitle;
+
+  /// No description provided for @shelfNoCups.
+  ///
+  /// In en, this message translates to:
+  /// **'No cups yet. Tap a bag to log your first.'**
+  String get shelfNoCups;
+
   /// No description provided for @addBag.
   ///
   /// In en, this message translates to:

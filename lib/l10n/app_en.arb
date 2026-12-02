@@ -8,6 +8,8 @@
   "logCup": "Log a cup",
   "emptyJournalTitle": "Your first cup starts with a bag",
   "emptyJournalBody": "Add the beans you have open. Roaster, name and roast date are enough, the rest can wait.",
+  "shelfTitle": "Your bags",
+  "shelfNoCups": "No cups yet. Tap a bag to log your first.",
   "addBag": "Add a bag",
   "logCafeCup": "Log a café cup",
   "importBackup": "Import a backup",

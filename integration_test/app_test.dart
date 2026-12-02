@@ -17,6 +17,8 @@ import 'package:dial/l10n/gen/app_localizations.dart';
 import 'package:dial/theme/dial_theme.dart';
 import 'package:dial/ui/components/cup_card.dart';
 import 'package:dial/ui/components/method_form/method_form_view.dart';
+import 'package:dial/ui/components/shelf_bag_tile.dart';
+import 'package:dial/ui/screens/log/log_cup_sheet.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
 import 'package:drift/drift.dart' show BooleanExpressionOperators;
 import 'package:flutter_test/flutter_test.dart';
@@ -243,8 +245,8 @@ void main() {
     await tester.tap(find.text('Add a bag'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
-    expect(find.text('250 g left of 250 g'), findsOneWidget);
+    // Real I/O: home and the quick actions now also re-read on a new bag.
+    await waitFor(tester, find.text('250 g left of 250 g'));
 
     await tester.tap(find.byType(PopupMenuButton<VoidCallback>));
     await tester.pumpAndSettle();
@@ -405,7 +407,14 @@ void main() {
     // V60: log button, method chip, save.
     await tester.tap(find.byTooltip('Log a cup'));
     await tester.pumpAndSettle();
-    expect(find.text('Integration bean'), findsOneWidget);
+    // In the sheet: home behind it lists the same bag before any cup.
+    expect(
+      find.descendant(
+        of: find.byType(LogCupSheet),
+        matching: find.text('Integration bean'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('method-v60')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
@@ -755,6 +764,41 @@ void main() {
     await tester.tap(find.text('Français'));
     await tester.pumpAndSettle();
     expect(find.text('Matériel'), findsWidgets);
+  });
+
+  testWidgets('a bag added from Beans shows up on home before any cup', (
+    tester,
+  ) async {
+    // From an empty journal, as on a first install.
+    await getIt<BackupService>().wipe();
+    await getIt<SeedImporter>().run(getIt<SeedCatalog>());
+    final r = await getIt<RoastersRepository>().create(name: 'Home Roasters');
+    await getIt<BeansRepository>().insert(
+      BeansCompanion.insert(roasterId: r.id, name: 'Home Kenya'),
+    );
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+    expect(find.text('Your first cup starts with a bag'), findsOneWidget);
+
+    await tester.tap(find.text('Beans').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Home Kenya'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add a bag'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await waitFor(tester, find.text('250 g left of 250 g'));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Journal').last);
+    await tester.pumpAndSettle();
+
+    await waitFor(tester, find.byType(ShelfBagTile));
+    expect(find.text('Your first cup starts with a bag'), findsNothing);
+    expect(find.text('Home Kenya'), findsOneWidget);
+
+    await tester.tap(find.byType(ShelfBagTile));
+    await waitFor(tester, find.byType(LogCupSheet));
   });
 
   testWidgets('log button opens the log sheet', (tester) async {

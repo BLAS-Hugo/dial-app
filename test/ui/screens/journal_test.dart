@@ -135,7 +135,8 @@ void main() {
     await t.tap(find.byKey(const ValueKey('confirm-delete')));
     await t.pumpAndSettle();
     expect(find.text('Cup deleted'), findsOneWidget);
-    expect(find.text('Your first cup starts with a bag'), findsOneWidget);
+    // The bag is still there, so home lists it rather than asking for one.
+    expect(find.text('No cups yet. Tap a bag to log your first.'), findsOne);
     expect(await db(t, () => getIt<StockRepository>().remainingG(bag.id)), 250);
   });
 
@@ -235,7 +236,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('confirm-delete')));
     await t.pumpAndSettle();
-    expect(find.text('Your first cup starts with a bag'), findsOneWidget);
+    expect(find.text('No cups yet. Tap a bag to log your first.'), findsOne);
   });
 
   testDialWidgets('the detail scrolls clear of the Android nav bar', (t) async {

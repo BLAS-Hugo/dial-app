@@ -35,6 +35,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ajoutez les cafés que vous avez ouverts. Torréfacteur, nom et date de torréfaction suffisent, le reste peut attendre.';
 
   @override
+  String get shelfTitle => 'Vos paquets';
+
+  @override
+  String get shelfNoCups =>
+      'Pas encore de tasse. Touchez un paquet pour noter la première.';
+
+  @override
   String get addBag => 'Ajouter un paquet';
 
   @override
