@@ -11,6 +11,7 @@ import '../../domain/catalog/seed_catalog.dart';
 import '../../domain/insights/insights.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/dial_text.dart';
+import '../../theme/adaptive.dart';
 import '../../theme/dial_tokens.dart';
 import '../components/bean_rating.dart';
 import '../components/best_recipe_tile.dart';
@@ -67,7 +68,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
         final t = i.totals;
         return ListView(
           key: const ValueKey('insights'),
-          padding: const EdgeInsets.all(DialSpace.l),
+          padding: pagePadding(context),
           children: [
             Text(l10n.navInsights, style: theme.textTheme.displaySmall),
             const SizedBox(height: DialSpace.m),

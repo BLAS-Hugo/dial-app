@@ -986,6 +986,12 @@ abstract class AppLocalizations {
   /// **'Leave out of suggestions'**
   String get excludeCup;
 
+  /// No description provided for @includeCup.
+  ///
+  /// In en, this message translates to:
+  /// **'Use in suggestions again'**
+  String get includeCup;
+
   /// No description provided for @excludedBadge.
   ///
   /// In en, this message translates to:

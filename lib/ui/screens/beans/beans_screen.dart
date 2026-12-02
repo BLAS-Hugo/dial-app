@@ -5,6 +5,7 @@ import '../../../core/di.dart';
 import '../../../data/repositories/beans_repository.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../components/empty_state.dart';
 import 'bean_detail_screen.dart';
@@ -48,7 +49,7 @@ class _BeansScreenState extends State<BeansScreen> {
           );
         }
         return ListView(
-          padding: const EdgeInsets.all(DialSpace.l),
+          padding: pagePadding(context),
           children: [
             Row(
               children: [

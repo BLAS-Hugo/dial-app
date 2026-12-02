@@ -8,6 +8,7 @@ import '../../../data/repositories/catalog_repositories.dart';
 import '../../../data/services/method_editor_service.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../log/log_cup_sheet.dart';
 import 'method_editor_screen.dart';
@@ -59,12 +60,11 @@ class _MethodsScreenState extends State<MethodsScreen> {
         label: Text(l10n.newMethod),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          DialSpace.l,
-          DialSpace.s,
-          DialSpace.l,
-          DialSpace.xxl * 2,
-        ),
+        // Room for the FAB, plus the system navigation bar.
+        padding: pagePadding(
+          context,
+          bottom: DialSpace.xxl * 2,
+        ).copyWith(top: DialSpace.s),
         children: [
           for (final m in _methods)
             ListTile(

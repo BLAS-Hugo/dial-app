@@ -130,6 +130,11 @@ void main() {
           matching: find.byType(Scrollable),
         ),
       );
+      // Settle the fling, then bring the whole row in: the list now ends
+      // above the navigation bar, so a row at the very edge can be clipped.
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(name));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(name));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Save'));

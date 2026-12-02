@@ -6,6 +6,7 @@ import '../../../data/repositories/catalog_repositories.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../domain/gear/gear_capabilities.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 
 /// Opens the gear form. With [id] it edits that row, otherwise it adds.
@@ -125,7 +126,7 @@ class _GearFormScreenState extends State<GearFormScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(DialSpace.l),
+        padding: pagePadding(context),
         children: [
           TextField(
             controller: _name,

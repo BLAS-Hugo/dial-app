@@ -192,14 +192,27 @@ void main() {
 
     await t.tap(find.byKey(const ValueKey('cup-menu')));
     await t.pumpAndSettle();
-    await t.tap(
-      find.widgetWithText(
-        CheckedPopupMenuItem<String>,
+    // Every menu label starts at the same x: no check-mark indent.
+    final lefts = {
+      for (final label in [
+        'Log the same again',
         'Leave out of suggestions',
-      ),
-    );
+        'Delete',
+      ])
+        t.getTopLeft(find.text(label)).dx,
+    };
+    expect(lefts, hasLength(1));
+    await t.tap(find.text('Leave out of suggestions'));
     await t.pumpAndSettle();
     expect(find.text('Left out'), findsOneWidget);
+
+    // Once left out, the same item puts the cup back.
+    await t.tap(find.byKey(const ValueKey('cup-menu')));
+    await t.pumpAndSettle();
+    expect(find.text('Leave out of suggestions'), findsNothing);
+    await t.tap(find.text('Use in suggestions again'));
+    await t.pumpAndSettle();
+    expect(find.text('Left out'), findsNothing);
 
     await t.tap(find.byKey(const ValueKey('cup-menu')));
     await t.pumpAndSettle();
@@ -208,6 +221,22 @@ void main() {
     await t.tap(find.byKey(const ValueKey('confirm-delete')));
     await t.pumpAndSettle();
     expect(find.text('Your first cup starts with a bag'), findsOneWidget);
+  });
+
+  testDialWidgets('the detail scrolls clear of the Android nav bar', (t) async {
+    // Edge-to-edge phone with a 48 dp 3-button bar.
+    t.view.physicalSize = const Size(1080, 2340);
+    t.view.devicePixelRatio = 2.625;
+    const insets = FakeViewPadding(top: 63, bottom: 126);
+    t.view.padding = insets;
+    t.view.viewPadding = insets;
+    addTearDown(t.view.reset);
+    await seed(t);
+    await openApp(t);
+    await t.tap(find.text('Kenya'));
+    await t.pumpAndSettle();
+    final list = t.widget<ListView>(find.byType(ListView).last);
+    expect(list.padding?.resolve(TextDirection.ltr).bottom, 16 + 48);
   });
 
   testDialWidgets('empty journal: add a bag goes to Beans', (t) async {

@@ -527,6 +527,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get excludeCup => 'Exclure des suggestions';
 
   @override
+  String get includeCup => 'Réintégrer aux suggestions';
+
+  @override
   String get excludedBadge => 'Exclue';
 
   @override

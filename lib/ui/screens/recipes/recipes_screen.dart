@@ -9,6 +9,7 @@ import '../../../data/repositories/catalog_repositories.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../domain/recipes/pour_guide.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../components/inputs/chips.dart';
 import '../log/log_cup_sheet.dart';
@@ -70,7 +71,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.recipesTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(DialSpace.l),
+        padding: pagePadding(context),
         children: [
           Wrap(
             spacing: DialSpace.s,

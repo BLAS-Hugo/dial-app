@@ -8,6 +8,7 @@ import '../../../data/repositories/catalog_repositories.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../domain/gear/gear_capabilities.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import 'add_gear_sheet.dart';
 import 'gear_form_screen.dart';
@@ -25,7 +26,7 @@ class GearScreen extends StatelessWidget {
     final text = Theme.of(context).textTheme;
 
     return ListView(
-      padding: const EdgeInsets.all(DialSpace.l),
+      padding: pagePadding(context),
       children: [
         Text(l10n.navGear, style: text.displaySmall),
         const SizedBox(height: DialSpace.l),

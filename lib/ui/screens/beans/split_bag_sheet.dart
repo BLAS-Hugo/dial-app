@@ -4,6 +4,7 @@ import '../../../core/di.dart';
 import '../../../data/repositories/bags_repository.dart';
 import '../../../domain/bags/bag_stock.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../components/inputs/quick_number_sheet.dart';
 import '../../components/inputs/step_math.dart';
@@ -14,10 +15,8 @@ Future<void> showSplitBag(
   BuildContext context, {
   required String bagId,
   required BagStock stock,
-}) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
+}) => showDialSheet<void>(
+  context,
   builder: (_) => SplitBagSheet(bagId: bagId, stock: stock),
 );
 
@@ -107,6 +106,7 @@ class _SplitBagSheetState extends State<SplitBagSheet> {
             helper: l10n.gramsLeft(g(left), widget.stock.initialG.round()),
             onTap: _pickGrams,
           ),
+          const SizedBox(height: DialSpace.s),
           SwitchListTile(
             key: const ValueKey('split-freeze'),
             contentPadding: EdgeInsets.zero,

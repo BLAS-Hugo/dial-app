@@ -12,6 +12,7 @@ import '../../../domain/methods/method_form.dart';
 import '../../../domain/methods/variable_def.dart';
 import '../../../domain/tasting/tasting.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../components/bean_rating.dart';
 import '../../components/cup_card.dart';
@@ -93,10 +94,13 @@ class _CupDetailScreenState extends State<CupDetailScreen> {
                 onSelected: (action) => unawaited(_act(context, e, action)),
                 itemBuilder: (context) => [
                   PopupMenuItem(value: 'again', child: Text(l10n.logSameAgain)),
-                  CheckedPopupMenuItem(
+                  // A plain item: CheckedPopupMenuItem reserves room for its
+                  // check mark, which indented this label against the others.
+                  PopupMenuItem(
                     value: 'exclude',
-                    checked: e.cup.excluded,
-                    child: Text(l10n.excludeCup),
+                    child: Text(
+                      e.cup.excluded ? l10n.includeCup : l10n.excludeCup,
+                    ),
                   ),
                   PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
                 ],
@@ -180,7 +184,7 @@ class _Body extends StatelessWidget {
     );
 
     return ListView(
-      padding: const EdgeInsets.all(DialSpace.l),
+      padding: pagePadding(context),
       children: [
         Text(entryTitle(context, entry), style: theme.textTheme.headlineMedium),
         const SizedBox(height: DialSpace.xs),
@@ -199,6 +203,7 @@ class _Body extends StatelessWidget {
           const SizedBox(height: DialSpace.s),
           Wrap(
             spacing: DialSpace.s,
+            runSpacing: DialSpace.xs,
             children: [
               for (final f in catalog.quickFlags)
                 if (tasting.flags.any((x) => x.code == f.code))
@@ -238,11 +243,12 @@ class _Body extends StatelessWidget {
             mine: tasting.flavours,
           ),
         ],
+        if (tasting.attributes.isNotEmpty) const SizedBox(height: DialSpace.m),
         for (final a in catalog.attributes)
           if (tasting.attributes[a.column] case final v?)
             row(a.label.of(locale), v.toStringAsFixed(1)),
         if (tasting.notes != null) ...[
-          const SizedBox(height: DialSpace.s),
+          const SizedBox(height: DialSpace.l),
           Text(tasting.notes!, style: theme.textTheme.bodyLarge),
         ],
         if (rows.isNotEmpty) ...[

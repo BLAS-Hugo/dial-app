@@ -514,6 +514,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get excludeCup => 'Leave out of suggestions';
 
   @override
+  String get includeCup => 'Use in suggestions again';
+
+  @override
   String get excludedBadge => 'Left out';
 
   @override

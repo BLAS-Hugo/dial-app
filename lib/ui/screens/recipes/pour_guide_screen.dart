@@ -9,6 +9,7 @@ import '../../../core/format/duration.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../domain/recipes/pour_guide.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../components/inputs/quick_number_sheet.dart';
 import '../../components/inputs/step_math.dart';
@@ -131,7 +132,7 @@ class _PourGuideScreenState extends State<PourGuideScreen> {
         builder: (context) {
           final g = c.guide.value;
           return ListView(
-            padding: const EdgeInsets.all(DialSpace.l),
+            padding: pagePadding(context),
             children: [
               if (description != null) ...[
                 Text(
