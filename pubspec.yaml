@@ -51,6 +51,7 @@ dependencies:
   share_plus: ^13.3.1
   file_picker: ^13.4.1
   coffee_engine: any
+  quick_actions: ^1.1.1
 
 dev_dependencies:
   flutter_test:

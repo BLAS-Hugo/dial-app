@@ -1,4 +1,11 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+
+import '../../core/di.dart';
+import '../../core/links.dart';
+import '../../core/quick_actions_gateway.dart';
+import '../../data/repositories/bags_repository.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 import '../screens/beans/beans_screen.dart';
@@ -19,6 +26,36 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    unawaited(getIt<QuickActionsGateway>().start(_onQuickAction));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Also on a language change: the actions' titles follow it.
+    unawaited(_refreshQuickActions());
+  }
+
+  void _onQuickAction(String type) {
+    final link = LogLink.fromShortcut(type);
+    if (link == null || !mounted) return;
+    unawaited(Navigator.of(context).pushNamed(link.route));
+  }
+
+  /// "Log a cup", then one action per open bag (the newest two).
+  Future<void> _refreshQuickActions() async {
+    final l10n = AppLocalizations.of(context);
+    final bags = await getIt<BagsRepository>().forLogging();
+    await getIt<QuickActionsGateway>().setActions([
+      (type: const LogLink().shortcut, title: l10n.logCup),
+      for (final (bag, bean, _) in bags.take(2))
+        (type: LogLink(bag.id).shortcut, title: l10n.quickLogBag(bean.name)),
+    ]);
+  }
+
   Future<void> _openLog() async {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context);
@@ -26,6 +63,7 @@ class _AppShellState extends State<AppShell> {
     if (cup != null) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.cupLogged)));
     }
+    if (mounted) await _refreshQuickActions();
   }
 
   @override

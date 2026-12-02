@@ -1176,4 +1176,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String quickLogBag(String bean) {
+    return 'Noter $bean';
+  }
 }

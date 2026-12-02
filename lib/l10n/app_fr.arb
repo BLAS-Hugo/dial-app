@@ -301,5 +301,6 @@
   "migrateTitle": "Effacer des valeurs enregistrées ?",
   "migrateBody": "{count, plural, =1{1 tasse a une valeur que vous avez retirée. Elle sera effacée.} other{{count} tasses ont des valeurs que vous avez retirées. Elles seront effacées.}}",
   "migrateConfirm": "Effacer et enregistrer",
-  "yourFieldCount": "{count, plural, =0{Champs intégrés seulement} =1{1 champ à vous} other{{count} champs à vous}}"
+  "yourFieldCount": "{count, plural, =0{Champs intégrés seulement} =1{1 champ à vous} other{{count} champs à vous}}",
+  "quickLogBag": "Noter {bean}"
 }

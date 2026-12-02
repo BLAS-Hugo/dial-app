@@ -1158,4 +1158,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String quickLogBag(String bean) {
+    return 'Log $bean';
+  }
 }
