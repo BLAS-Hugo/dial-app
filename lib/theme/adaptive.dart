@@ -55,7 +55,12 @@ class DialSheetSafeArea extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottom = math.max(
       0.0,
+<<<<<<< HEAD
       MediaQuery.paddingOf(context).bottom - keyboardInset(context),
+=======
+      MediaQuery.paddingOf(context).bottom -
+          MediaQuery.viewInsetsOf(context).bottom,
+>>>>>>> origin/claude/project-thread-tw3g9j
     );
     return Padding(
       padding: EdgeInsets.only(bottom: bottom),
@@ -81,6 +86,7 @@ EdgeInsets pagePadding(BuildContext context, {double bottom = DialSpace.l}) =>
       DialSpace.l,
       bottom + MediaQuery.paddingOf(context).bottom,
     );
+<<<<<<< HEAD
 
 /// Height the keyboard covers at the bottom, never negative.
 ///
@@ -89,3 +95,5 @@ EdgeInsets pagePadding(BuildContext context, {double bottom = DialSpace.l}) =>
 /// assertion.
 double keyboardInset(BuildContext context) =>
     math.max(0.0, MediaQuery.viewInsetsOf(context).bottom);
+=======
+>>>>>>> origin/claude/project-thread-tw3g9j
