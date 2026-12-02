@@ -1711,6 +1711,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'worked {better} of {followed} times for you'**
   String hitRateLine(int better, int followed);
+
+  /// No description provided for @methodsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Methods'**
+  String get methodsTitle;
+
+  /// No description provided for @methodsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own fields, or a new brewer'**
+  String get methodsHint;
+
+  /// No description provided for @newMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'New method'**
+  String get newMethod;
+
+  /// No description provided for @editMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit method'**
+  String get editMethod;
+
+  /// No description provided for @methodName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get methodName;
+
+  /// No description provided for @methodBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts from'**
+  String get methodBase;
+
+  /// No description provided for @baseFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get baseFilter;
+
+  /// No description provided for @baseEspresso.
+  ///
+  /// In en, this message translates to:
+  /// **'Espresso'**
+  String get baseEspresso;
+
+  /// No description provided for @builtInFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in fields'**
+  String get builtInFields;
+
+  /// No description provided for @yourFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fields'**
+  String get yourFields;
+
+  /// No description provided for @noCustomFields.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get noCustomFields;
+
+  /// No description provided for @addField.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a field'**
+  String get addField;
+
+  /// No description provided for @editField.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit field'**
+  String get editField;
+
+  /// No description provided for @removeField.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeField;
+
+  /// No description provided for @fieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get fieldLabel;
+
+  /// No description provided for @fieldTypeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get fieldTypeNumber;
+
+  /// No description provided for @fieldTypeChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice'**
+  String get fieldTypeChoice;
+
+  /// No description provided for @fieldTypeYesNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes / no'**
+  String get fieldTypeYesNo;
+
+  /// No description provided for @fieldUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit (optional)'**
+  String get fieldUnit;
+
+  /// No description provided for @fieldMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min (optional)'**
+  String get fieldMin;
+
+  /// No description provided for @fieldMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max (optional)'**
+  String get fieldMax;
+
+  /// No description provided for @fieldStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision'**
+  String get fieldStep;
+
+  /// No description provided for @fieldOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get fieldOptions;
+
+  /// No description provided for @addOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an option'**
+  String get addOption;
+
+  /// No description provided for @optionN.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {n}'**
+  String optionN(int n);
+
+  /// No description provided for @labelTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Another field has this name'**
+  String get labelTaken;
+
+  /// No description provided for @rangeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Min must be below max'**
+  String get rangeInvalid;
+
+  /// No description provided for @optionsFew.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 2 options'**
+  String get optionsFew;
+
+  /// No description provided for @optionsDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Two options have the same name'**
+  String get optionsDuplicate;
+
+  /// No description provided for @migrateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove logged values?'**
+  String get migrateTitle;
+
+  /// No description provided for @migrateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cup has a value you removed. It will be cleared.} other{{count} cups have values you removed. They will be cleared.}}'**
+  String migrateBody(int count);
+
+  /// No description provided for @migrateConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear and save'**
+  String get migrateConfirm;
+
+  /// No description provided for @yourFieldCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Built-in fields only} =1{1 field of yours} other{{count} fields of yours}}'**
+  String yourFieldCount(int count);
 }
 
 class _AppLocalizationsDelegate

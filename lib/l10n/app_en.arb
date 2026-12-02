@@ -737,5 +737,59 @@
         "type": "int"
       }
     }
+  },
+  "methodsTitle": "Methods",
+  "methodsHint": "Add your own fields, or a new brewer",
+  "newMethod": "New method",
+  "editMethod": "Edit method",
+  "methodName": "Name",
+  "methodBase": "Starts from",
+  "baseFilter": "Filter",
+  "baseEspresso": "Espresso",
+  "builtInFields": "Built-in fields",
+  "yourFields": "Your fields",
+  "noCustomFields": "None yet",
+  "addField": "Add a field",
+  "editField": "Edit field",
+  "removeField": "Remove",
+  "fieldLabel": "Label",
+  "fieldTypeNumber": "Number",
+  "fieldTypeChoice": "Choice",
+  "fieldTypeYesNo": "Yes / no",
+  "fieldUnit": "Unit (optional)",
+  "fieldMin": "Min (optional)",
+  "fieldMax": "Max (optional)",
+  "fieldStep": "Precision",
+  "fieldOptions": "Options",
+  "addOption": "Add an option",
+  "optionN": "Option {n}",
+  "@optionN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "labelTaken": "Another field has this name",
+  "rangeInvalid": "Min must be below max",
+  "optionsFew": "At least 2 options",
+  "optionsDuplicate": "Two options have the same name",
+  "migrateTitle": "Remove logged values?",
+  "migrateBody": "{count, plural, =1{1 cup has a value you removed. It will be cleared.} other{{count} cups have values you removed. They will be cleared.}}",
+  "@migrateBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "migrateConfirm": "Clear and save",
+  "yourFieldCount": "{count, plural, =0{Built-in fields only} =1{1 field of yours} other{{count} fields of yours}}",
+  "@yourFieldCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

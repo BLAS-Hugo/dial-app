@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../../core/db/app_database.dart';
 import '../../domain/catalog/seed_catalog.dart';
+import '../../domain/methods/custom_variables.dart';
 import '../repositories/settings_repository.dart';
 
 /// Copies the built-in methods and recipe templates from the catalog into
@@ -68,8 +69,20 @@ class SeedImporter {
         await (db.update(
           db.methodDefinitions,
         )..where((t) => t.id.equals(existing.id))).write(
-          // A built-in you removed stays removed.
-          fields.copyWith(updatedAt: Value(DateTime.now())),
+          // A built-in you removed stays removed; the variables you added
+          // to it stay too.
+          fields.copyWith(
+            variablesJson: Value(
+              jsonEncode(
+                mergeSeedVariables(
+                  m.variables,
+                  (jsonDecode(existing.variablesJson) as List)
+                      .cast<Map<String, dynamic>>(),
+                ),
+              ),
+            ),
+            updatedAt: Value(DateTime.now()),
+          ),
         );
       }
     }

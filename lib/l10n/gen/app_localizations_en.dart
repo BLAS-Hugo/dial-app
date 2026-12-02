@@ -1040,4 +1040,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String hitRateLine(int better, int followed) {
     return 'worked $better of $followed times for you';
   }
+
+  @override
+  String get methodsTitle => 'Methods';
+
+  @override
+  String get methodsHint => 'Add your own fields, or a new brewer';
+
+  @override
+  String get newMethod => 'New method';
+
+  @override
+  String get editMethod => 'Edit method';
+
+  @override
+  String get methodName => 'Name';
+
+  @override
+  String get methodBase => 'Starts from';
+
+  @override
+  String get baseFilter => 'Filter';
+
+  @override
+  String get baseEspresso => 'Espresso';
+
+  @override
+  String get builtInFields => 'Built-in fields';
+
+  @override
+  String get yourFields => 'Your fields';
+
+  @override
+  String get noCustomFields => 'None yet';
+
+  @override
+  String get addField => 'Add a field';
+
+  @override
+  String get editField => 'Edit field';
+
+  @override
+  String get removeField => 'Remove';
+
+  @override
+  String get fieldLabel => 'Label';
+
+  @override
+  String get fieldTypeNumber => 'Number';
+
+  @override
+  String get fieldTypeChoice => 'Choice';
+
+  @override
+  String get fieldTypeYesNo => 'Yes / no';
+
+  @override
+  String get fieldUnit => 'Unit (optional)';
+
+  @override
+  String get fieldMin => 'Min (optional)';
+
+  @override
+  String get fieldMax => 'Max (optional)';
+
+  @override
+  String get fieldStep => 'Precision';
+
+  @override
+  String get fieldOptions => 'Options';
+
+  @override
+  String get addOption => 'Add an option';
+
+  @override
+  String optionN(int n) {
+    return 'Option $n';
+  }
+
+  @override
+  String get labelTaken => 'Another field has this name';
+
+  @override
+  String get rangeInvalid => 'Min must be below max';
+
+  @override
+  String get optionsFew => 'At least 2 options';
+
+  @override
+  String get optionsDuplicate => 'Two options have the same name';
+
+  @override
+  String get migrateTitle => 'Remove logged values?';
+
+  @override
+  String migrateBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cups have values you removed. They will be cleared.',
+      one: '1 cup has a value you removed. It will be cleared.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migrateConfirm => 'Clear and save';
+
+  @override
+  String yourFieldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fields of yours',
+      one: '1 field of yours',
+      zero: 'Built-in fields only',
+    );
+    return '$_temp0';
+  }
 }

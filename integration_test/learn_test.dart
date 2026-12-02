@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dial/app.dart';
 import 'package:dial/core/db/app_database.dart';
 import 'package:dial/core/di.dart';
@@ -103,5 +105,77 @@ void main() {
     expect(cup.startKind, StartKind.similar);
     expect(cup.doseG, 15.4);
     expect(cup.waterOrYieldG, 252);
+  });
+
+  testWidgets('add a yes/no to the V60, log a cup with it', (tester) async {
+    await getIt<BackupService>().wipe();
+    await getIt<SeedImporter>().run(getIt<SeedCatalog>());
+    await seedPriorBeans();
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    Future<void> tapKey(String key) async {
+      final f = find.byKey(ValueKey(key));
+      await waitFor(tester, f);
+      await tester.ensureVisible(f);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    /// Scrolls the log sheet's lazy list to [f].
+    Future<void> reveal(Finder f) async {
+      final sheet = find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(Scrollable),
+      );
+      await waitFor(tester, sheet);
+      await tester.scrollUntilVisible(f, 150, scrollable: sheet.first);
+      await Scrollable.ensureVisible(tester.element(f), alignment: 0.5);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.text('Gear').last);
+    await tester.pumpAndSettle();
+    await tapKey('open-methods');
+    await tapKey('method-v60');
+    await tapKey('add-field');
+    await tester.enterText(
+      find.byKey(const ValueKey('field-label')),
+      'Rinsed paper',
+    );
+    await tapKey('field-type-yesNo');
+    await tapKey('field-save');
+    await tapKey('method-save');
+    await waitFor(tester, find.text('1 field of yours'));
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    await tapKey('method-v60');
+    final more = find.textContaining('More');
+    await reveal(more);
+    await tester.tap(more);
+    await tester.pumpAndSettle();
+    final rinsed = find.descendant(
+      of: find.byKey(const ValueKey('field-my_rinsed_paper')),
+      matching: find.byType(Switch),
+    );
+    await reveal(rinsed);
+    await tester.tap(rinsed);
+    await tester.pumpAndSettle();
+    for (final key in ['log-next', 'log-save']) {
+      final f = find.byKey(ValueKey(key));
+      await reveal(f);
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+    await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
+
+    final cup = (await getIt<CupsRepository>().all()).singleWhere(
+      (c) => c.valuesJson?.contains('my_rinsed_paper') ?? false,
+    );
+    expect(jsonDecode(cup.valuesJson!), containsPair('my_rinsed_paper', true));
   });
 }

@@ -11,6 +11,7 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/dial_tokens.dart';
 import 'add_gear_sheet.dart';
 import 'gear_form_screen.dart';
+import '../methods/methods_screen.dart';
 import '../recipes/recipes_screen.dart';
 import '../settings/data_actions.dart';
 
@@ -44,6 +45,15 @@ class GearScreen extends StatelessWidget {
           subtitle: Text(l10n.recipesHint),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => openRecipes(context),
+        ),
+        ListTile(
+          key: const ValueKey('open-methods'),
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.tune),
+          title: Text(l10n.methodsTitle),
+          subtitle: Text(l10n.methodsHint),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openMethods(context),
         ),
         const SizedBox(height: DialSpace.xxl),
         Text(l10n.settingsTitle, style: text.headlineSmall),
