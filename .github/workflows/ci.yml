@@ -1,9 +1,11 @@
 name: CI
 
+# Git Flow: every PR (features into develop, releases and hotfixes into main),
+# the two long-lived branches, and release/hotfix branches as soon as they are pushed.
 on:
   pull_request:
   push:
-    branches: [develop]
+    branches: [develop, main, 'release/**', 'hotfix/**']
   workflow_dispatch:
 
 concurrency:
