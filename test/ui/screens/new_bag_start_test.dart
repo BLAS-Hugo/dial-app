@@ -66,6 +66,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('start-similar')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('log-next')));
+    await passResult(t);
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('log-save')));
     await t.pumpAndSettle();

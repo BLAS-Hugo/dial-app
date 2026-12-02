@@ -334,7 +334,7 @@ void main() {
     expect(find.text('Water temperature'), findsNothing);
 
     await show('espresso', {});
-    expect(find.text('Yield'), findsOneWidget);
+    expect(find.text('Target yield'), findsOneWidget);
     expect(find.text('Ratio 1:2.0'), findsOneWidget);
 
     await (getIt<AppDatabase>().delete(
@@ -404,6 +404,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('method-v60')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
+    await passResult(tester);
     await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tester.tap(find.byKey(const ValueKey('log-save')));
     await waitFor(tester, find.text('Cup logged'));
@@ -428,6 +429,7 @@ void main() {
     await tester.tap(find.text('Flat white'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
+    await passResult(tester);
     await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tester.tap(find.byKey(const ValueKey('log-save')));
     await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
@@ -512,6 +514,7 @@ void main() {
     await tapIn(find.byTooltip('Log a cup'));
     await tapIn(find.byKey(const ValueKey('method-v60')));
     await tapIn(find.byKey(const ValueKey('log-next')));
+    await passResult(tester);
     await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tapIn(find.byKey(const ValueKey('flag-sour')));
     await tapIn(find.byKey(const ValueKey('flag-light')));
@@ -588,6 +591,7 @@ void main() {
     // Next and Save hit the on-device database: wait for their outcome.
     Future<void> logIt() async {
       await tapKey('log-next');
+      await passResult(tester);
       await waitFor(tester, find.byKey(const ValueKey('log-save')));
       await tapKey('log-save');
       await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
@@ -664,6 +668,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('method-v60')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
+    await passResult(tester);
     await waitFor(tester, find.byKey(const ValueKey('log-save')));
     await tester.tap(find.byKey(const ValueKey('log-save')));
     await waitFor(tester, find.byType(CupCard));

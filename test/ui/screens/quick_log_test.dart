@@ -102,7 +102,7 @@ void main() {
 
   /// On the brew step of [method] (the method chips are on step 1).
   void expectBrewing(String method) {
-    expect(find.text('Step 2 of 3'), findsOneWidget);
+    expect(find.text('Step 2 of 4'), findsOneWidget);
     expect(find.text(method), findsWidgets);
     expect(find.byType(MethodChip), findsNothing);
   }
@@ -126,7 +126,7 @@ void main() {
 
     expect(find.byType(BottomSheet), findsOneWidget);
     expectBrewing('Espresso');
-    expect(find.text('Yield'), findsOneWidget);
+    expect(find.text('Target yield'), findsOneWidget);
     expect(find.text('Brazil'), findsNothing);
   });
 
@@ -168,7 +168,7 @@ void main() {
     final save = find.byKey(const ValueKey('log-next'));
     await t.ensureVisible(save);
     await t.tap(save);
-    await t.pumpAndSettle();
+    await passResult(t);
     await t.tap(find.byKey(const ValueKey('log-save')));
     await t.pumpAndSettle();
     expect(find.byType(BottomSheet), findsNothing);

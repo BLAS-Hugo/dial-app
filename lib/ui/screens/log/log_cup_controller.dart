@@ -68,7 +68,9 @@ class BagChoice {
 }
 
 /// State of the log-a-cup flow. Step 1 picks the bag and method, step 2
-/// edits the brew (or the café details) and saves.
+/// sets the recipe (or the café details) with its targets, step 3 records
+/// what the brew actually did (yield, time), step 4 the tasting. Methods
+/// without result variables, and café cups, skip step 3.
 class LogCupController {
   LogCupController({DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
@@ -82,25 +84,67 @@ class LogCupController {
   final methods = signal<List<MethodDefinition>>(const []);
   final method = signal<MethodDefinition?>(null);
   final form = signal<MethodForm?>(null);
+
+  /// The recipe: every variable, with targets for the result ones.
   final values = signal<Map<String, Object?>>(const {});
   final errors = signal<Map<String, String>>(const {});
+
+  /// Step 3: what the brew actually did, as you entered it, by result
+  /// variable key. Never written back into [values]: a 45 g shot does not
+  /// make a 1:2 recipe a 1:2.5 one. What you leave alone is the target
+  /// ([measured]).
+  final actuals = signal<Map<String, Object?>>(const {});
+  final actualErrors = signal<Map<String, String>>(const {});
   final venueName = signal<String>('');
   final venues = signal<List<Venue>>(const []);
   final saving = signal<bool>(false);
 
-  /// Step 3.
+  /// Step 4.
   final tasting = signal<Tasting>(const Tasting());
   final roasterNotes = signal<Set<String>>(const {});
   final recentFlavours = signal<List<String>>(const []);
 
   /// After saving: the saved cup, the engine's options for the next one
-  /// and the option you picked (step 4, shown only when there are options).
+  /// and the option you picked (step 5, shown only when there are options).
   final saved = signal<Cup?>(null);
   final options = signal<List<EngineOption>>(const []);
   final chosen = signal<int?>(null);
 
-  static const totalSteps = 3;
-  static const savedStep = 4;
+  static const whatStep = 1;
+  static const recipeStep = 2;
+  static const resultStep = 3;
+  static const tasteStep = 4;
+  static const savedStep = 5;
+
+  /// The result variables of the method on screen ([isResult]): espresso
+  /// yield and time, filter time.
+  late final results = computed(() {
+    final f = form.value;
+    if (f == null || isCafe.value) return const <VariableDef>[];
+    return [
+      for (final v in f.visible(values.value))
+        if (isResult(v)) v,
+    ];
+  });
+
+  /// The result as saved: what you entered, else the target.
+  late final measured = computed(
+    () => {
+      for (final v in results.value)
+        v.key: actuals.value[v.key] ?? values.value[v.key],
+    },
+  );
+
+  /// Café cups and methods without results have no result step.
+  late final hasResultStep = computed(() => results.value.isNotEmpty);
+
+  /// Steps shown in the header: 4 with a result step, 3 without.
+  late final totalSteps = computed(() => hasResultStep.value ? 4 : 3);
+
+  /// Position of the current step in the header.
+  late final stepNumber = computed(
+    () => step.value == tasteStep && !hasResultStep.value ? 3 : step.value,
+  );
 
   /// Step 2: where the brew can start from, the one in use, and what the
   /// brew changed since.
@@ -223,6 +267,9 @@ class LogCupController {
           )
         : const Tasting();
     final start = {...f.defaults(), ...valuesFromCup(cup, f.variables)};
+    final measured = edit
+        ? actualsFromCup(cup, f.variables)
+        : const <String, Object?>{};
     _prefill = edit
         ? Prefill(
             start,
@@ -236,6 +283,7 @@ class LogCupController {
       method.value = m;
       form.value = f;
       values.value = start;
+      actuals.value = measured;
       this.start.value = StartOption(
         _prefill!.start,
         start,
@@ -344,7 +392,9 @@ class LogCupController {
       start.value = first;
       values.value = first.values;
       errors.value = const {};
-      step.value = 2;
+      actuals.value = const {};
+      actualErrors.value = const {};
+      step.value = recipeStep;
     });
   }
 
@@ -522,17 +572,53 @@ class LogCupController {
     }
   }
 
-  void back() => step.value = step.value - 1;
+  /// Records what the brew did for result variable [key].
+  void setActual(String key, Object? value) {
+    actuals.value = {...actuals.value, key: value};
+    if (actualErrors.value.containsKey(key)) {
+      actualErrors.value = {...actualErrors.value}..remove(key);
+    }
+  }
 
-  /// Validates the brew and moves to the taste step. False when invalid.
+  void back() => step.value = switch (step.value) {
+    tasteStep when !hasResultStep.value => recipeStep,
+    final s => s - 1,
+  };
+
+  /// Problems with the results as they will be saved: within range.
+  Map<String, String> _validateActuals() {
+    final f = form.value;
+    if (f == null) return const {};
+    final ranges = f.validate({...values.value, ...measured.value});
+    return {for (final v in results.value) v.key: ?ranges[v.key]};
+  }
+
+  /// Validates the current step and moves on: recipe → result → taste.
+  /// False when invalid.
   Future<bool> next() async {
     final f = form.value;
     if (f == null) return false;
+    if (step.value == resultStep) {
+      final problems = _validateActuals();
+      if (problems.isNotEmpty) {
+        actualErrors.value = problems;
+        return false;
+      }
+      return _toTaste();
+    }
     final problems = f.validate(values.value);
     if (problems.isNotEmpty) {
       errors.value = problems;
       return false;
     }
+    if (hasResultStep.value) {
+      step.value = resultStep;
+      return true;
+    }
+    return _toTaste();
+  }
+
+  Future<bool> _toTaste() async {
     final bag = method.value?.kind == MethodKind.cafe ? null : selectedBag;
     final notes = bag == null
         ? const <String>{}
@@ -541,7 +627,7 @@ class LogCupController {
     batch(() {
       roasterNotes.value = notes;
       recentFlavours.value = recent;
-      step.value = 3;
+      step.value = tasteStep;
     });
     return true;
   }
@@ -559,7 +645,15 @@ class LogCupController {
     if (problems.isNotEmpty) {
       batch(() {
         errors.value = problems;
-        step.value = 2;
+        step.value = recipeStep;
+      });
+      return null;
+    }
+    final missing = cafe ? const <String, String>{} : _validateActuals();
+    if (missing.isNotEmpty) {
+      batch(() {
+        actualErrors.value = missing;
+        step.value = resultStep;
       });
       return null;
     }
@@ -585,6 +679,7 @@ class LogCupController {
         startKind: _prefill?.start,
         startRefId: _prefill?.startRefId,
         values: kept,
+        actuals: cafe ? const {} : measured.value,
         variables: f.variables,
         tasting: tasting.value,
       );
@@ -635,6 +730,8 @@ class LogCupController {
       form,
       values,
       errors,
+      actuals,
+      actualErrors,
       venueName,
       venues,
       saving,
@@ -645,6 +742,11 @@ class LogCupController {
       s.dispose();
     }
     changeCount.dispose();
+    stepNumber.dispose();
+    measured.dispose();
+    totalSteps.dispose();
+    hasResultStep.dispose();
+    results.dispose();
     changed.dispose();
     starts.dispose();
     start.dispose();

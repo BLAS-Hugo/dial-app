@@ -21,3 +21,15 @@ void testDialWidgets(
   await tester.pumpWidget(const SizedBox());
   await tester.pump(const Duration(seconds: 1));
 });
+
+/// Steps over the log flow's result step, keeping the recipe's targets,
+/// when the method has one (filter and espresso do; café cups don't).
+Future<void> passResult(WidgetTester t) async {
+  await t.pumpAndSettle();
+  if (find.byKey(const ValueKey('result-hint')).evaluate().isEmpty) return;
+  final next = find.byKey(const ValueKey('log-next'));
+  await t.ensureVisible(next);
+  await t.pumpAndSettle();
+  await t.tap(next);
+  await t.pumpAndSettle();
+}

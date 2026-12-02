@@ -59,6 +59,7 @@ void main() {
           'grind_setting': 100,
           'total_time_s': 195,
         },
+        actuals: {'total_time_s': 230},
         tasting: const Tasting(
           grade: 4.25,
           flags: {CupFlag.sour},
@@ -102,11 +103,23 @@ void main() {
       ('Ratio', '1:16.7'),
       ('Grinder', 'KINGrinder K6'),
       ('Grind', '1.40'),
-      ('Total time', '3:15'),
+      ('Target time', '3:15'),
     ]) {
       await t.scrollUntilVisible(find.text(value), 100);
       expect(find.text(label), findsOneWidget, reason: label);
     }
+    // What the brew did, apart from the recipe, and how far off it ran.
+    await t.scrollUntilVisible(find.text('Result'), 100);
+    await t.scrollUntilVisible(find.text('3:50'), 100);
+    expect(find.text('Actual time'), findsOneWidget);
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('detail-result-off')),
+      100,
+    );
+    expect(
+      find.text('Ran slow: 3:50 where about 3:15 was expected for this yield'),
+      findsOneWidget,
+    );
   });
 
   testDialWidgets('swipe left deletes after confirming; stock comes back', (
@@ -145,6 +158,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Ratio 1:16.7'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('log-next')));
+    await passResult(t);
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('log-save')));
     await t.pumpAndSettle();
@@ -183,6 +197,7 @@ void main() {
     await t.tap(find.text('Done'));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('log-next')));
+    await passResult(t);
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('log-save')));
     await t.pumpAndSettle();

@@ -21,7 +21,7 @@ void main() {
     expect(find.text('Journal'), findsOneWidget);
   });
 
-  testDialWidgets('boots on schema v2 with every repository wired', (
+  testDialWidgets('boots on schema v3 with every repository wired', (
     tester,
   ) async {
     await tester.pumpWidget(const DialApp());
@@ -30,8 +30,8 @@ void main() {
       () =>
           getIt<AppDatabase>().customSelect('PRAGMA user_version').getSingle(),
     );
-    expect(version!.read<int>('user_version'), 2);
-    expect(getIt<AppDatabase>().schemaVersion, 2);
+    expect(version!.read<int>('user_version'), 3);
+    expect(getIt<AppDatabase>().schemaVersion, 3);
 
     final roaster = await tester.runAsync(
       () => getIt<RoastersRepository>().create(name: 'Belleville'),

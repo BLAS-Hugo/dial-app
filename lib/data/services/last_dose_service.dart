@@ -49,9 +49,8 @@ class LastDoseService {
     final dose = byRole(vars, 'dose');
     final remaining = await stock.remainingG(bag.id);
     final usual = typicalDose(await bags.recentDoses(bag.id));
-    final ratio = last.doseG != null && last.waterOrYieldG != null
-        ? last.waterOrYieldG! / last.doseG!
-        : 16.0;
+    final out = last.targetOutG ?? last.waterOrYieldG;
+    final ratio = last.doseG != null && out != null ? out / last.doseG! : 16.0;
     final options = lastDoses(
       remainingG: remaining,
       usualDoseG: method.kind == MethodKind.espresso && last.doseG != null

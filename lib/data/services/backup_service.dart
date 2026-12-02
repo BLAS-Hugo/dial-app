@@ -33,7 +33,7 @@ class RestoreException implements Exception {
 /// included, so sync history survives), keyed by table name:
 ///
 /// ```json
-/// {"format": "dial-backup", "version": 1, "schemaVersion": 2,
+/// {"format": "dial-backup", "version": 1, "schemaVersion": 3,
 ///  "exportedAt": "...", "tables": {"cups": [{"id": "...", ...}], ...}}
 /// ```
 ///
@@ -179,11 +179,13 @@ const cupCsvColumns = [
   'method',
   'dose_g',
   'water_or_yield_g',
+  'target_out_g',
   'grinder',
   'grind_setting',
   'temp_c',
   'temp_level',
   'total_time_s',
+  'target_time_s',
   'drink_type',
   'milk_type',
   'milk_g',
@@ -229,11 +231,13 @@ String cupsCsv(
       e.method?.code ?? e.method?.customName,
       c.doseG,
       c.waterOrYieldG,
+      c.targetOutG,
       c.grinderId == null ? null : gearNames[c.grinderId] ?? c.grinderId,
       c.grindSetting,
       c.tempC,
       c.tempLevel,
       c.totalTimeS,
+      c.targetTimeS,
       c.drinkType,
       c.milkType,
       c.milkG,

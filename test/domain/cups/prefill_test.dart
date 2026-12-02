@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dial/core/db/app_database.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:dial/data/services/cup_log_service.dart';
 import 'package:dial/domain/cups/cup_values.dart';
 import 'package:dial/domain/cups/prefill.dart';
@@ -40,6 +41,8 @@ Cup cupFrom(CupDraft d, {String id = 'c1'}) {
     brewedAt: d.brewedAt,
     doseG: c.doseG.value,
     waterOrYieldG: c.waterOrYieldG.value,
+    targetOutG: c.targetOutG.value,
+    targetTimeS: c.targetTimeS.value,
     grinderId: c.grinderId.value,
     grindSetting: c.grindSetting.value,
     tempC: c.tempC.value,
@@ -86,6 +89,99 @@ void main() {
     );
     expect(cup.grinderId, k6.id);
     expect(valuesFromCup(cup, form.variables), values);
+  });
+
+  group('recipe and result', () {
+    final form = formFor(catalog, 'espresso', gear: [k6]);
+    const recipe = {
+      'dose_g': 18.0,
+      'yield_g': 36.0,
+      'time_s': 29,
+      'grind_setting': 32,
+      'drink_type': 'espresso',
+    };
+
+    test('result variables: espresso yield and time, filter time', () {
+      expect(
+        {
+          for (final v in form.variables)
+            if (isResult(v)) v.key,
+        },
+        {'yield_g', 'time_s'},
+      );
+      expect(
+        {
+          for (final v in formFor(catalog, 'v60', gear: [k6]).variables)
+            if (isResult(v)) v.key,
+        },
+        {'total_time_s'},
+      );
+    });
+
+    test('targets and actuals land in their own columns', () {
+      final cup = cupFrom(
+        CupDraft(
+          kind: CupKind.home,
+          brewedAt: DateTime(2026),
+          values: recipe,
+          actuals: const {'yield_g': 45.0, 'time_s': 36},
+          variables: form.variables,
+        ),
+      );
+      expect(cup.targetOutG, 36);
+      expect(cup.waterOrYieldG, 45);
+      expect(cup.targetTimeS, 29);
+      expect(cup.totalTimeS, 36);
+      // The recipe comes back with its targets, never the 45 g.
+      expect(valuesFromCup(cup, form.variables), recipe);
+      expect(actualsFromCup(cup, form.variables), {
+        'yield_g': 45.0,
+        'time_s': 36,
+      });
+    });
+
+    test('no result recorded: the brew is taken as on target', () {
+      final cup = cupFrom(
+        CupDraft(
+          kind: CupKind.home,
+          brewedAt: DateTime(2026),
+          values: recipe,
+          variables: form.variables,
+        ),
+      );
+      expect(cup.waterOrYieldG, 36);
+      expect(cup.targetOutG, 36);
+      expect(cup.totalTimeS, 29);
+    });
+
+    test('filter water is the recipe: no target column', () {
+      final v60 = formFor(catalog, 'v60', gear: [k6]);
+      final cup = cupFrom(
+        CupDraft(
+          kind: CupKind.home,
+          brewedAt: DateTime(2026),
+          values: const {'dose_g': 15.0, 'water_g': 250.0, 'total_time_s': 210},
+          actuals: const {'total_time_s': 240},
+          variables: v60.variables,
+        ),
+      );
+      expect(cup.waterOrYieldG, 250);
+      expect(cup.targetOutG, isNull);
+      expect(cup.targetTimeS, 210);
+      expect(cup.totalTimeS, 240);
+    });
+
+    test('cups from before targets read back as they were', () {
+      final legacy = cupFrom(
+        CupDraft(
+          kind: CupKind.home,
+          brewedAt: DateTime(2026),
+          values: recipe,
+          variables: form.variables,
+        ),
+      ).copyWith(targetOutG: const Value(null), targetTimeS: const Value(null));
+      expect(valuesFromCup(legacy, form.variables)['yield_g'], 36.0);
+    });
   });
 
   group('prefill', () {

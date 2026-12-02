@@ -209,7 +209,17 @@ class Cups extends Table with Syncable {
 
   // Core recipe, typed so stats and the engine can query it.
   RealColumn get doseG => real().nullable()();
+
+  /// Filter: the water poured (the recipe). Espresso: the yield actually
+  /// pulled; the recipe's is [targetOutG].
   RealColumn get waterOrYieldG => real().nullable()();
+
+  /// Espresso: the yield the recipe asked for. Null on filter and on cups
+  /// logged before targets existed (schema 2).
+  RealColumn get targetOutG => real().nullable()();
+
+  /// The time the recipe asked for; [totalTimeS] is what the brew did.
+  IntColumn get targetTimeS => integer().nullable()();
   @ReferenceName('groundCups')
   TextColumn get grinderId => text().nullable().references(Gear, #id)();
 
@@ -221,6 +231,8 @@ class Cups extends Table with Syncable {
 
   /// Level-based machines only.
   TextColumn get tempLevel => text().nullable()();
+
+  /// The time the brew actually took.
   IntColumn get totalTimeS => integer().nullable()();
   @ReferenceName('paperCups')
   TextColumn get paperId => text().nullable().references(Gear, #id)();

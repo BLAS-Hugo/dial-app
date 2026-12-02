@@ -86,6 +86,7 @@ void main() {
 
     await tapKey(tester, 'guide-brew');
     await tapKey(tester, 'log-next');
+    await passResult(tester);
     await tapKey(tester, 'log-save');
     await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
 
@@ -120,6 +121,7 @@ void main() {
       await tester.pumpAndSettle();
       await tapKey(tester, 'method-v60');
       await tapKey(tester, 'log-next');
+      await passResult(tester);
       await tapKey(tester, 'flag-sour');
       await tapKey(tester, 'log-save');
       await waitFor(tester, find.byKey(const ValueKey('log-done')));
@@ -161,6 +163,7 @@ void main() {
       await tester.pumpAndSettle();
       await tapKey(tester, 'method-v60');
       await tapKey(tester, 'log-next');
+      await passResult(tester);
       await tapKey(tester, 'flag-sour');
       await tapKey(tester, 'log-save');
       await waitFor(tester, find.byKey(const ValueKey('log-done')));
@@ -204,6 +207,7 @@ void main() {
     await tester.pumpAndSettle();
     await tapKey(tester, 'method-v60');
     await tapKey(tester, 'log-next');
+    await passResult(tester);
     await grade(high: false);
     await tapKey(tester, 'flag-sour');
     await tapKey(tester, 'log-save');
@@ -221,6 +225,7 @@ void main() {
     );
     expect(chip.selected, isTrue);
     await tapKey(tester, 'log-next');
+    await passResult(tester);
     await grade(high: true);
     await tapKey(tester, 'log-save');
     await waitFor(tester, find.text('Cup logged'));
@@ -276,6 +281,7 @@ void main() {
       await tester.tap(option);
       await tester.pumpAndSettle();
       await tapKey(tester, 'log-next');
+      await passResult(tester);
       await tapKey(tester, 'log-save');
       await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
       // An ungraded cup may still get options; close them.
@@ -417,6 +423,7 @@ void main() {
     await number('Milk amount', '150');
     await number('Grind', '12');
     await tapKey(tester, 'log-next');
+    await passResult(tester);
     await tapKey(tester, 'log-save');
     await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
     if (find.byKey(const ValueKey('log-done')).evaluate().isNotEmpty) {
@@ -430,5 +437,50 @@ void main() {
     expect(cup.milkType, 'oat');
     expect(cup.milkG, 150);
     await waitFor(tester, find.textContaining('Flat white, oat 150 g'));
+  });
+
+  testWidgets('espresso run long: the result stays apart from the recipe, '
+      'and the first suggestion is to stop at the target', (tester) async {
+    final bag = await seedBag();
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    Future<void> enter(String tile, String digits) async {
+      await tapKey(tester, tile);
+      await tapKey(tester, 'quick-number-value');
+      for (final k in digits.split('')) {
+        await tester.tap(find.byKey(ValueKey('numpad-$k')));
+      }
+      await tester.pump();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'method-espresso');
+    await waitFor(tester, find.text('Target yield'));
+    await tapKey(tester, 'log-next');
+    await waitFor(tester, find.byKey(const ValueKey('result-hint')));
+    await enter('actual-yield_g', '45');
+    await enter('actual-time_s', '36');
+    await waitFor(tester, find.byKey(const ValueKey('result-off')));
+    await tapKey(tester, 'log-next');
+    await tapKey(tester, 'flag-bitter');
+    await tapKey(tester, 'flag-heavy');
+    await tapKey(tester, 'log-save');
+    await waitFor(tester, find.byKey(const ValueKey('log-done')));
+
+    expect(find.text("Stop at the recipe's 36 g"), findsOneWidget);
+    expect(find.textContaining('Longer shot'), findsNothing);
+
+    final db = getIt<AppDatabase>();
+    final cup = await (db.select(
+      db.cups,
+    )..where((c) => c.bagId.equals(bag.id))).getSingle();
+    expect(cup.targetOutG, 36);
+    expect(cup.waterOrYieldG, 45);
+    expect(cup.totalTimeS, 36);
+    await tapKey(tester, 'log-done');
   });
 }

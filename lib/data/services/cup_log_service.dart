@@ -24,6 +24,7 @@ class CupDraft {
     this.startKind,
     this.startRefId,
     this.values = const {},
+    this.actuals = const {},
     this.variables = const [],
     this.tasting = const Tasting(),
   });
@@ -36,13 +37,18 @@ class CupDraft {
   final DateTime brewedAt;
   final StartKind? startKind;
   final String? startRefId;
+
+  /// The recipe, with targets for the result variables.
   final Map<String, Object?> values;
+
+  /// What the brew did: actual yield and time, by variable key.
+  final Map<String, Object?> actuals;
   final List<VariableDef> variables;
   final Tasting tasting;
 
   CupsCompanion toCompanion() =>
       _merge(
-        cupRecipeColumns(values, variables),
+        cupRecipeColumns(values, variables, actuals: actuals),
         tasting.toCompanion(),
       ).copyWith(
         kind: Value(kind),

@@ -30,6 +30,7 @@ class MethodFormView extends StatelessWidget {
     required this.onChanged,
     this.errors = const {},
     this.changed = const {},
+    this.labelFor,
   });
 
   final MethodForm form;
@@ -41,6 +42,9 @@ class MethodFormView extends StatelessWidget {
 
   /// Keys changed from the start point: their tiles are highlighted.
   final Set<String> changed;
+
+  /// Overrides a variable's label (e.g. "Target yield"); null keeps it.
+  final String? Function(VariableDef v)? labelFor;
 
   /// Shown above "More": the 2x2 tiles, temperature and required fields.
   static bool isPrimary(VariableDef v) =>
@@ -85,6 +89,7 @@ class MethodFormView extends StatelessWidget {
         values: values,
         error: errors[v.key],
         highlighted: changed.contains(v.key),
+        label: labelFor?.call(v),
         onChanged: (value) => onChanged(v.key, value),
       ),
     );
@@ -189,6 +194,8 @@ class VariableField extends StatelessWidget {
     this.value,
     this.error,
     this.highlighted = false,
+    this.label,
+    this.note,
   });
 
   final VariableDef def;
@@ -203,15 +210,21 @@ class VariableField extends StatelessWidget {
   /// Changed from the start point.
   final bool highlighted;
 
+  /// Replaces the variable's own label.
+  final String? label;
+
+  /// Helper line when there is no error (e.g. "Target 36 g").
+  final String? note;
+
   Object? get _value => value ?? values[def.key];
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
-    final label = def.label.of(locale);
+    final label = this.label ?? def.label.of(locale);
     final helper = error == null
-        ? null
+        ? note
         : (error == 'required' ? l10n.fieldRequired : l10n.fieldOutOfRange);
     return switch (def.type) {
       VarType.number ||

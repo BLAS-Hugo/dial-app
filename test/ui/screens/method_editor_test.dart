@@ -146,6 +146,7 @@ void main() {
     await t.tap(stovetop);
     await t.pumpAndSettle();
     await key(t, 'log-next');
+    await passResult(t);
     await key(t, 'log-save');
     final cup = (await db(t, getIt<CupsRepository>().all)).single;
     expect(jsonDecode(cup.valuesJson!), containsPair('my_kettle', 'stovetop'));
@@ -260,6 +261,7 @@ void main() {
     await t.tap(find.text('Done'));
     await t.pumpAndSettle();
     await key(t, 'log-next');
+    await passResult(t);
     await key(t, 'log-save');
     final cup = (await db(t, getIt<CupsRepository>().all)).single;
     expect(cup.methodId, orea.id);

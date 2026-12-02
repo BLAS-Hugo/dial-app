@@ -4,7 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:signals/signals_flutter.dart';
 
+import 'package:coffee_engine/coffee_engine.dart' show Brew, BrewFamily;
+
 import '../../../core/db/app_database.dart';
+import '../../../core/format/duration.dart';
+import '../../../data/services/suggestion_service.dart';
+import '../../../domain/methods/variable_def.dart';
 import '../../../core/di.dart';
 import '../../../core/settings/settings_store.dart';
 import '../../../domain/catalog/catalog_item.dart';
@@ -169,9 +174,10 @@ class _LogCupSheetState extends State<LogCupSheet> {
       builder: (context) => c.loading.value
           ? const Center(child: CircularProgressIndicator.adaptive())
           : switch (c.step.value) {
-              1 => _WhatStep(c: c),
-              2 => _BrewStep(c: c),
-              3 => _TasteStep(c: c, onSave: _save),
+              LogCupController.whatStep => _WhatStep(c: c),
+              LogCupController.recipeStep => _BrewStep(c: c),
+              LogCupController.resultStep => _ResultStep(c: c),
+              LogCupController.tasteStep => _TasteStep(c: c, onSave: _save),
               _ => _SavedStep(c: c),
             },
     ),
@@ -204,7 +210,7 @@ class _WhatStep extends StatelessWidget {
       children: [
         StepHeader(
           current: 1,
-          total: LogCupController.totalSteps,
+          total: c.totalSteps.value,
           title: l10n.logStepWhat,
         ),
         const SizedBox(height: DialSpace.l),
@@ -280,7 +286,7 @@ class _WhatStep extends StatelessWidget {
   }
 }
 
-/// Steps 2 and 3: back, header, scrolling body, one button at the bottom.
+/// Steps 2 to 4: back, header, scrolling body, one button at the bottom.
 class _StepScaffold extends StatelessWidget {
   const _StepScaffold({
     required this.c,
@@ -317,8 +323,8 @@ class _StepScaffold extends StatelessWidget {
                 const SizedBox(width: DialSpace.s),
                 Expanded(
                   child: StepHeader(
-                    current: c.step.value,
-                    total: LogCupController.totalSteps,
+                    current: c.stepNumber.value,
+                    total: c.totalSteps.value,
                     title: title,
                   ),
                 ),
@@ -381,10 +387,170 @@ class _BrewStep extends StatelessWidget {
           errors: c.errors.value,
           changed: c.changed.value,
           onChanged: c.setValue,
+          // The recipe step sets targets; the result step records actuals.
+          labelFor: (v) => !isResult(v)
+              ? null
+              : (v.role == 'yield' ? l10n.targetYield : l10n.targetTime),
         ),
       ],
     );
   }
+}
+
+/// Step 3: what the brew actually did, against the recipe's targets. The
+/// live line under the tiles says how far off it ran.
+class _ResultStep extends StatelessWidget {
+  const _ResultStep({required this.c});
+
+  final LogCupController c;
+
+  @override
+  Widget build(BuildContext context) =>
+      SignalBuilder(builder: (context) => _build(context));
+
+  Widget _build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final form = c.form.value!;
+    final values = c.values.value;
+    final actuals = c.measured.value;
+    final entered = c.actuals.value;
+    final results = c.results.value;
+    String target(VariableDef v) => switch (values[v.key]) {
+      null => '—',
+      final num t when v.type == VarType.duration => formatSeconds(t.round()),
+      final num t => '${_grams(t)} ${v.unit ?? ''}'.trim(),
+      final other => '$other',
+    };
+    final lines = resultLines(
+      l10n,
+      results: results,
+      targets: values,
+      actuals: actuals,
+      doseG: (values[byRole(form.variables, 'dose')?.key] as num?)?.toDouble(),
+      family: c.method.value?.kind == MethodKind.espresso
+          ? BrewFamily.espresso
+          : BrewFamily.filter,
+    );
+    return _StepScaffold(
+      c: c,
+      title: l10n.logStepResult,
+      button: FilledButton(
+        key: const ValueKey('log-next'),
+        onPressed: () => unawaited(c.next()),
+        child: Text(l10n.next),
+      ),
+      children: [
+        Text(
+          l10n.logResultHint,
+          key: const ValueKey('result-hint'),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: DialSpace.l),
+        for (final (i, v) in results.indexed) ...[
+          if (i > 0) const SizedBox(height: DialSpace.m),
+          KeyedSubtree(
+            key: ValueKey('actual-${v.key}'),
+            child: VariableField(
+              def: v,
+              form: form,
+              values: {...values, ...actuals},
+              value: actuals[v.key],
+              label: v.role == 'yield' ? l10n.actualYield : l10n.actualTime,
+              note: l10n.targetNote(target(v)),
+              highlighted:
+                  entered[v.key] != null && entered[v.key] != values[v.key],
+              error: c.actualErrors.value[v.key],
+              onChanged: (x) => c.setActual(v.key, x),
+            ),
+          ),
+        ],
+        if (lines.isNotEmpty) ...[
+          const SizedBox(height: DialSpace.l),
+          for (final (text, off) in lines)
+            Padding(
+              padding: const EdgeInsets.only(bottom: DialSpace.s),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    off ? Icons.warning_amber_rounded : Icons.check_circle,
+                    size: 18,
+                    color: off
+                        ? theme.colorScheme.tertiary
+                        : theme.colorScheme.secondary,
+                  ),
+                  const SizedBox(width: DialSpace.s),
+                  Expanded(
+                    child: Text(
+                      text,
+                      key: ValueKey(off ? 'result-off' : 'result-on'),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+String _grams(num v) =>
+    v == v.roundToDouble() ? v.round().toString() : v.toStringAsFixed(1);
+
+/// How the actual result compares with the recipe, as short lines with
+/// whether each is off target. Empty until something is measured. The
+/// same tolerances as the suggestion engine.
+List<(String, bool)> resultLines(
+  AppLocalizations l10n, {
+  required List<VariableDef> results,
+  required Map<String, Object?> targets,
+  required Map<String, Object?> actuals,
+  required BrewFamily family,
+  double? doseG,
+}) {
+  num? of(Map<String, Object?> m, String role) {
+    final v = results.where((v) => v.role == role).firstOrNull;
+    return v == null ? null : m[v.key] as num?;
+  }
+
+  final out = of(actuals, 'yield');
+  final time = of(actuals, 'time');
+  if (out == null && time == null) return const [];
+  final brew = Brew(
+    doseG: doseG,
+    outG: out?.toDouble() ?? of(targets, 'yield')?.toDouble(),
+    timeS: time?.round(),
+    targetOutG: of(targets, 'yield')?.toDouble(),
+    targetTimeS: of(targets, 'time')?.round(),
+  );
+  final d = getIt<SuggestionService>().engine.deviationOf(brew, family);
+  if (d == null) return [(l10n.resultOnTarget, false)];
+  String ratio(double g) =>
+      doseG == null || doseG == 0 ? '?' : (g / doseG).toStringAsFixed(1);
+  return [
+    if (d.yieldOff != 0)
+      (
+        (d.yieldOff > 0 ? l10n.resultYieldOver : l10n.resultYieldUnder)(
+          _grams((d.actualOutG! - d.targetOutG!).abs()),
+          ratio(d.actualOutG!),
+          ratio(d.targetOutG!),
+        ),
+        true,
+      ),
+    if (d.flowOff != 0)
+      (
+        (d.flowOff > 0 ? l10n.resultSlow : l10n.resultFast)(
+          formatSeconds(d.actualTimeS!),
+          formatSeconds(d.expectedTimeS!),
+        ),
+        true,
+      ),
+  ];
 }
 
 class _TasteStep extends StatelessWidget {

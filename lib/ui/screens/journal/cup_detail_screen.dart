@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:coffee_engine/coffee_engine.dart' show BrewFamily;
+
 import '../../../core/db/app_database.dart';
 import '../../../core/di.dart';
 import '../../../data/repositories/catalog_repositories.dart';
@@ -154,16 +156,71 @@ class _Body extends StatelessWidget {
             catalog: catalog,
             gear: gear,
           );
+    // The recipe holds targets; cups logged before targets existed only
+    // know what happened, which goes under the result.
+    final hasTarget = {
+      'yield': cup.targetOutG != null,
+      'time': cup.targetTimeS != null,
+    };
+    final variables = form?.variables ?? const <VariableDef>[];
     final values = form == null
         ? const <String, Object?>{}
-        : valuesFromCup(cup, form.variables);
+        : {
+            for (final MapEntry(:key, :value) in valuesFromCup(
+              cup,
+              variables,
+            ).entries)
+              if (variables
+                  .where((v) => v.key == key && isResult(v))
+                  .every((v) => hasTarget[v.role] ?? false))
+                key: value,
+          };
+    final actuals = form == null
+        ? const <String, Object?>{}
+        : actualsFromCup(cup, variables);
     final rows = <(String, String)>[
       if (form != null)
         for (final v in form.visible(values))
           if (v.type != VarType.phaseList || values[v.key] != null)
             if (displayVariable(context, form, v, values) case final text?)
-              (v.label.of(locale), text),
+              (
+                !isResult(v)
+                    ? v.label.of(locale)
+                    : (v.role == 'yield' ? l10n.targetYield : l10n.targetTime),
+                text,
+              ),
     ];
+    final results = [
+      for (final v in variables)
+        if (isResult(v) && actuals[v.key] != null) v,
+    ];
+    final dose = (values[byRole(variables, 'dose')?.key] as num?)?.toDouble();
+    final resultRows = <(String, String)>[
+      if (form != null)
+        for (final v in results) ...[
+          (
+            v.role == 'yield' ? l10n.actualYield : l10n.actualTime,
+            displayVariable(context, form, v, actuals) ?? '—',
+          ),
+          if (v.role == 'yield' && dose != null && dose > 0)
+            (
+              l10n.actualRatio,
+              '1:${((actuals[v.key]! as num) / dose).toStringAsFixed(1)}',
+            ),
+        ],
+    ];
+    final lines = results.isEmpty || entry.method == null
+        ? const <(String, bool)>[]
+        : resultLines(
+            l10n,
+            results: results,
+            targets: values,
+            actuals: actuals,
+            doseG: dose,
+            family: entry.method!.kind == MethodKind.espresso
+                ? BrewFamily.espresso
+                : BrewFamily.filter,
+          );
 
     Widget section(String title) => Padding(
       padding: const EdgeInsets.only(top: DialSpace.xl, bottom: DialSpace.s),
@@ -248,6 +305,23 @@ class _Body extends StatelessWidget {
         if (rows.isNotEmpty) ...[
           section(l10n.cupRecipe),
           for (final (label, value) in rows) row(label, value),
+        ],
+        if (resultRows.isNotEmpty) ...[
+          section(l10n.cupResult),
+          for (final (label, value) in resultRows) row(label, value),
+          // "On target" only says something when there was a target.
+          for (final (text, off) in lines)
+            if (off || hasTarget.values.any((t) => t))
+              Padding(
+                padding: const EdgeInsets.only(top: DialSpace.s),
+                child: Text(
+                  text,
+                  key: ValueKey(off ? 'detail-result-off' : 'detail-result-on'),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: off ? theme.colorScheme.tertiary : null,
+                  ),
+                ),
+              ),
         ],
       ],
     );
