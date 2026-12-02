@@ -240,8 +240,8 @@ void main() {
     await tester.tap(find.text('Add a bag'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
-    expect(find.text('250 g left of 250 g'), findsOneWidget);
+    // Real I/O: home and the quick actions now also re-read on a new bag.
+    await waitFor(tester, find.text('250 g left of 250 g'));
 
     await tester.tap(find.byType(PopupMenuButton<VoidCallback>));
     await tester.pumpAndSettle();
@@ -402,7 +402,14 @@ void main() {
     // V60: log button, method chip, save.
     await tester.tap(find.byTooltip('Log a cup'));
     await tester.pumpAndSettle();
-    expect(find.text('Integration bean'), findsOneWidget);
+    // In the sheet: home behind it lists the same bag before any cup.
+    expect(
+      find.descendant(
+        of: find.byType(LogCupSheet),
+        matching: find.text('Integration bean'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('method-v60')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('log-next')));
