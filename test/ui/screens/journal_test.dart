@@ -192,14 +192,27 @@ void main() {
 
     await t.tap(find.byKey(const ValueKey('cup-menu')));
     await t.pumpAndSettle();
-    await t.tap(
-      find.widgetWithText(
-        CheckedPopupMenuItem<String>,
+    // Every menu label starts at the same x: no check-mark indent.
+    final lefts = {
+      for (final label in [
+        'Log the same again',
         'Leave out of suggestions',
-      ),
-    );
+        'Delete',
+      ])
+        t.getTopLeft(find.text(label)).dx,
+    };
+    expect(lefts, hasLength(1));
+    await t.tap(find.text('Leave out of suggestions'));
     await t.pumpAndSettle();
     expect(find.text('Left out'), findsOneWidget);
+
+    // Once left out, the same item puts the cup back.
+    await t.tap(find.byKey(const ValueKey('cup-menu')));
+    await t.pumpAndSettle();
+    expect(find.text('Leave out of suggestions'), findsNothing);
+    await t.tap(find.text('Use in suggestions again'));
+    await t.pumpAndSettle();
+    expect(find.text('Left out'), findsNothing);
 
     await t.tap(find.byKey(const ValueKey('cup-menu')));
     await t.pumpAndSettle();

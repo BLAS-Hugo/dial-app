@@ -11,6 +11,7 @@ import '../../../data/repositories/beans_repository.dart';
 import '../../../data/repositories/roasters_repository.dart';
 import '../../../domain/bags/bag_stock.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../../data/repositories/catalog_repositories.dart';
 import '../../../data/repositories/cups_repository.dart';
@@ -144,7 +145,7 @@ class BeanDetailScreen extends StatelessWidget {
                 (b) => b.bag.status != BagStatus.finished,
               );
               return ListView(
-                padding: const EdgeInsets.all(DialSpace.l),
+                padding: pagePadding(context),
                 children: [
                   Text(bean.name, style: theme.textTheme.headlineMedium),
                   FutureBuilder<Roaster?>(

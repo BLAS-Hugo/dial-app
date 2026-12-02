@@ -6,15 +6,14 @@ import '../../../data/repositories/roasters_repository.dart';
 import '../../../domain/beans/bean_draft.dart';
 import '../../../domain/catalog/catalog_item.dart' show foldForSearch;
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 
 /// Search your roasters; when the name is new, one tap adds it (created
 /// for real when the bean is saved).
 Future<RoasterChoice?> showRoasterPicker(BuildContext context) =>
-    showModalBottomSheet<RoasterChoice>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
+    showDialSheet<RoasterChoice>(
+      context,
       builder: (_) => const RoasterPickerSheet(),
     );
 

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/methods/custom_variables.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 
 /// Edits one of your fields; returns it, or null when dismissed.
@@ -9,10 +10,8 @@ Future<CustomVariableDraft?> showFieldEditor(
   BuildContext context, {
   required CustomVariableDraft draft,
   Iterable<String> takenLabels = const [],
-}) => showModalBottomSheet<CustomVariableDraft>(
-  context: context,
-  isScrollControlled: true,
-  showDragHandle: true,
+}) => showDialSheet<CustomVariableDraft>(
+  context,
   builder: (_) => FieldEditorSheet(draft: draft, takenLabels: takenLabels),
 );
 
@@ -130,9 +129,10 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
             ),
             const SizedBox(height: DialSpace.l),
             // The type is fixed once saved: logged values stay readable.
-            if (widget.draft.key == null)
+            if (widget.draft.key == null) ...[
               Wrap(
                 spacing: DialSpace.s,
+                runSpacing: DialSpace.s,
                 children: [
                   for (final (t, label) in [
                     (CustomVarType.number, l10n.fieldTypeNumber),
@@ -150,13 +150,17 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
                     ),
                 ],
               ),
+              const SizedBox(height: DialSpace.l),
+            ],
             if (type == CustomVarType.number) ...[
               TextField(
                 key: const ValueKey('field-unit'),
                 controller: _unit,
                 decoration: InputDecoration(labelText: l10n.fieldUnit),
               ),
+              const SizedBox(height: DialSpace.m),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final (key, c, label) in [
                     ('field-min', _min, l10n.fieldMin),
@@ -188,6 +192,7 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
               const SizedBox(height: DialSpace.s),
               Wrap(
                 spacing: DialSpace.s,
+                runSpacing: DialSpace.s,
                 children: [
                   for (final s in const [1.0, 0.5, 0.1])
                     ChoiceChip(
@@ -202,13 +207,15 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
             ],
             if (type == CustomVarType.choice) ...[
               Text(l10n.fieldOptions, style: theme.textTheme.labelMedium),
-              for (final (i, c) in _options.indexed)
+              for (final (i, c) in _options.indexed) ...[
+                const SizedBox(height: DialSpace.m),
                 TextField(
                   key: ValueKey('field-option-$i'),
                   controller: c,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: InputDecoration(labelText: l10n.optionN(i + 1)),
                 ),
+              ],
               if (optionsError() case final e?)
                 Padding(
                   padding: const EdgeInsets.only(top: DialSpace.s),

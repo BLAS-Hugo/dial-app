@@ -8,6 +8,7 @@ import '../../../data/services/method_editor_service.dart';
 import '../../../domain/methods/custom_variables.dart';
 import '../../../domain/methods/variable_def.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../log/log_cup_sheet.dart';
 import 'field_editor_sheet.dart';
@@ -149,7 +150,7 @@ class _MethodEditorScreenState extends State<MethodEditorScreen> {
       ),
       body: ListView(
         key: const ValueKey('method-editor'),
-        padding: const EdgeInsets.all(DialSpace.l),
+        padding: pagePadding(context),
         children: [
           if (_named)
             TextField(

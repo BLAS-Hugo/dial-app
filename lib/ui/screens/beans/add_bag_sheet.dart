@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/di.dart';
 import '../../../data/repositories/bags_repository.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../components/inputs/adaptive_date_picker.dart';
 import '../../components/inputs/quick_number_sheet.dart';
@@ -13,10 +14,8 @@ Future<void> showAddBag(
   BuildContext context, {
   required String beanId,
   int initialWeightG = 250,
-}) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
+}) => showDialSheet<void>(
+  context,
   builder: (_) => AddBagSheet(beanId: beanId, initialWeightG: initialWeightG),
 );
 
@@ -106,7 +105,7 @@ class _AddBagSheetState extends State<AddBagSheet> {
               ),
             ],
           ),
-          const SizedBox(height: DialSpace.m),
+          const SizedBox(height: DialSpace.l),
           AdaptiveDateField(
             label: l10n.roastDate,
             value: _roastDate,

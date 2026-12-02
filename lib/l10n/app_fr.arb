@@ -148,6 +148,7 @@
   "cupNotes": "Notes",
   "logSameAgain": "Refaire la même",
   "excludeCup": "Exclure des suggestions",
+  "includeCup": "Réintégrer aux suggestions",
   "excludedBadge": "Exclue",
   "deleteCupTitle": "Supprimer cette tasse ?",
   "deleteCupBody": "Sa dose retourne dans le paquet.",

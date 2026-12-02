@@ -6,6 +6,7 @@ import 'core/di.dart';
 import 'core/links.dart';
 import 'core/settings/settings_store.dart';
 import 'l10n/gen/app_localizations.dart';
+import 'theme/adaptive.dart';
 import 'theme/dial_theme.dart';
 import 'ui/screens/log/log_cup_sheet.dart';
 import 'ui/shell/app_shell.dart';
@@ -66,7 +67,7 @@ Route<Cup>? dialRoute(RouteSettings settings) {
     settings: settings,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (_) => LogCupSheet(bagId: link.bagId),
+    builder: (_) => DialSheetSafeArea(child: LogCupSheet(bagId: link.bagId)),
   );
   route.popped.then((cup) {
     final context = dialMessengerKey.currentContext;

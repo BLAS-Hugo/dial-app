@@ -289,6 +289,7 @@
   "cupNotes": "Notes",
   "logSameAgain": "Log the same again",
   "excludeCup": "Leave out of suggestions",
+  "includeCup": "Use in suggestions again",
   "excludedBadge": "Left out",
   "deleteCupTitle": "Delete this cup?",
   "deleteCupBody": "Its dose goes back into the bag.",

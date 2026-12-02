@@ -6,6 +6,7 @@ import '../../core/di.dart';
 import '../../data/repositories/cups_repository.dart';
 import '../../data/services/cup_log_service.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../theme/adaptive.dart';
 import '../../theme/dial_tokens.dart';
 import '../components/cup_card.dart';
 import '../components/empty_state.dart';
@@ -48,7 +49,7 @@ class JournalScreen extends StatelessWidget {
           );
         }
         return ListView(
-          padding: const EdgeInsets.all(DialSpace.l),
+          padding: pagePadding(context),
           children: [
             Text(l10n.navJournal, style: theme.textTheme.displaySmall),
             const SizedBox(height: DialSpace.m),

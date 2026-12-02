@@ -9,6 +9,7 @@ import '../../../domain/beans/bean_draft.dart';
 import '../../../domain/catalog/catalog_item.dart';
 import '../../../domain/catalog/seed_catalog.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../../theme/adaptive.dart';
 import '../../../theme/dial_tokens.dart';
 import '../../components/catalog_picker.dart';
 import '../../components/inputs/more_section.dart';
@@ -152,7 +153,7 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(DialSpace.l),
+        padding: pagePadding(context),
         children: [
           _PickTile(
             key: const ValueKey('bean-roaster'),
@@ -210,6 +211,7 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
                     if (picked != null) _set(_d.copyWith(countries: picked));
                   },
                 ),
+                const SizedBox(height: DialSpace.m),
                 _LearnedField(
                   key: const ValueKey('bean-region'),
                   label: l10n.region,
@@ -217,7 +219,7 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
                   options: _regionOptions(),
                   onChanged: (v) => _d = _d.copyWith(region: Value(v)),
                 ),
-                const SizedBox(height: DialSpace.s),
+                const SizedBox(height: DialSpace.m),
                 _LearnedField(
                   key: const ValueKey('bean-farm'),
                   label: l10n.farm,
@@ -242,6 +244,7 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
                     if (picked != null) _set(_d.copyWith(varieties: picked));
                   },
                 ),
+                const SizedBox(height: DialSpace.m),
                 _PickTile(
                   label: l10n.process,
                   value: _d.process == null
@@ -267,8 +270,10 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
                 ),
                 heading(l10n.roast),
                 Text(l10n.roastIntent, style: theme.textTheme.bodySmall),
+                const SizedBox(height: DialSpace.xs),
                 Wrap(
                   spacing: DialSpace.s,
+                  runSpacing: DialSpace.s,
                   children: [
                     for (final intent in RoastIntent.values)
                       ChoiceChip(
@@ -286,8 +291,9 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
                       ),
                   ],
                 ),
-                const SizedBox(height: DialSpace.s),
+                const SizedBox(height: DialSpace.m),
                 Text(l10n.roastStep, style: theme.textTheme.bodySmall),
+                const SizedBox(height: DialSpace.xs),
                 Wrap(
                   spacing: DialSpace.s,
                   runSpacing: DialSpace.s,
@@ -311,7 +317,7 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
                       ),
                   ],
                 ),
-                const SizedBox(height: DialSpace.s),
+                const SizedBox(height: DialSpace.l),
                 TextField(
                   key: const ValueKey('bean-agtron'),
                   controller: _agtron,
@@ -340,6 +346,7 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
                 if (_d.decaf)
                   Wrap(
                     spacing: DialSpace.s,
+                    runSpacing: DialSpace.s,
                     children: [
                       for (final m in catalog.decafMethods)
                         ChoiceChip(
@@ -351,6 +358,7 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
                         ),
                     ],
                   ),
+                if (_d.decaf) const SizedBox(height: DialSpace.s),
                 SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
                   title: Text(l10n.staple),
@@ -358,6 +366,7 @@ class _BeanFormScreenState extends State<BeanFormScreen> {
                   value: _d.staple,
                   onChanged: (v) => _set(_d.copyWith(staple: v)),
                 ),
+                const SizedBox(height: DialSpace.m),
                 _PickTile(
                   label: l10n.roasterNotes,
                   value: _d.roasterNotes.isEmpty

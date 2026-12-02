@@ -3,6 +3,7 @@ import 'package:signals/signals_flutter.dart';
 
 import '../../domain/catalog/catalog_item.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../theme/adaptive.dart';
 import '../../theme/dial_tokens.dart';
 
 /// Searchable single-choice list over seed picklist items, labelled in the
@@ -99,10 +100,8 @@ Future<Set<String>?> showCatalogPicker(
   required List<CatalogItem> items,
   Set<String> selected = const {},
   bool multi = false,
-}) => showModalBottomSheet<Set<String>>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
+}) => showDialSheet<Set<String>>(
+  context,
   builder: (context) =>
       _PickerSheet(title: title, items: items, initial: selected, multi: multi),
 );
