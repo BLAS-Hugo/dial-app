@@ -100,7 +100,7 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
       _ => null,
     };
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(bottom: keyboardInset(context)),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           DialSpace.l,

@@ -77,7 +77,7 @@ class _AddBagSheetState extends State<AddBagSheet> {
         DialSpace.l,
         DialSpace.s,
         DialSpace.l,
-        DialSpace.l + MediaQuery.viewInsetsOf(context).bottom,
+        DialSpace.l + keyboardInset(context),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
