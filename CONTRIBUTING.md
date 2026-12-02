@@ -69,7 +69,7 @@ Rows in synced tables are never hard-deleted: repositories soft-delete through `
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every pull request, on pushes to `develop` and `main`, and on every push to a `release/*` or `hotfix/*` branch:
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `develop` and `main` (merges). Release and hotfix branches are checked through their PR only, so open the PR right after pushing the branch:
 
 1. **Checks** (Ubuntu): `dart format` check, generated code up to date (drift + l10n), `flutter analyze --fatal-infos`, `flutter test --coverage`.
 2. **Integration, Android** (Ubuntu + KVM emulator, API 35) and **Integration, iOS** (macOS + iPhone simulator), in parallel once checks pass.

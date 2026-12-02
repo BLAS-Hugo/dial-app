@@ -259,7 +259,9 @@ void main() {
       await tester.pump();
     }
     await tester.tap(find.text('Done'));
-    await tester.pumpAndSettle();
+    // Real I/O: the weighing is written, then the bag re-read; pumpAndSettle
+    // does not wait for either, so the old stock can still be on screen.
+    await waitFor(tester, find.text('238 g left of 250 g'));
     expect(find.text('238 g left of 250 g'), findsOneWidget);
 
     // Leave the device database as it was.
