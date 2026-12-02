@@ -32,6 +32,28 @@ Rows in synced tables are never hard-deleted: repositories soft-delete through `
 
 All jobs must be green before merging.
 
+### Android APK
+
+`.github/workflows/android-apk.yml` builds a release APK on every push to `develop`, on manual runs (Actions → Android APK → Run workflow), and on PRs that touch the Android build. Download it from the run's **Artifacts** (`dial-apk-<run>`) and sideload it. The versionCode is the workflow run number, so each build is an upgrade of the previous one.
+
+Signing: with these repository secrets set, the APK is signed with a stable release key; without them it falls back to a per-runner debug key, and each update needs an uninstall first.
+
+| Secret | Value |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 dial-release.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | keystore password |
+| `ANDROID_KEY_ALIAS` | key alias (e.g. `dial`) |
+| `ANDROID_KEY_PASSWORD` | key password |
+
+Create the keystore once (keep it and its passwords somewhere safe, losing it means uninstalling to update):
+
+```sh
+keytool -genkeypair -v -keystore dial-release.jks -alias dial \
+  -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Locally, `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; git-ignored) is picked up the same way.
+
 ## Running locally
 
 ```sh
