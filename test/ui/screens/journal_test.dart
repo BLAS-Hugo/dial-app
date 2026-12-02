@@ -223,6 +223,22 @@ void main() {
     expect(find.text('Your first cup starts with a bag'), findsOneWidget);
   });
 
+  testDialWidgets('the detail scrolls clear of the Android nav bar', (t) async {
+    // Edge-to-edge phone with a 48 dp 3-button bar.
+    t.view.physicalSize = const Size(1080, 2340);
+    t.view.devicePixelRatio = 2.625;
+    const insets = FakeViewPadding(top: 63, bottom: 126);
+    t.view.padding = insets;
+    t.view.viewPadding = insets;
+    addTearDown(t.view.reset);
+    await seed(t);
+    await openApp(t);
+    await t.tap(find.text('Kenya'));
+    await t.pumpAndSettle();
+    final list = t.widget<ListView>(find.byType(ListView).last);
+    expect(list.padding?.resolve(TextDirection.ltr).bottom, 16 + 48);
+  });
+
   testDialWidgets('empty journal: add a bag goes to Beans', (t) async {
     await openApp(t);
     await t.tap(find.text('Add a bag'));

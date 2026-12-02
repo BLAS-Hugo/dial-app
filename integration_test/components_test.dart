@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// Input components on a real device: real touch timing and haptics.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  insetsTests();
 
   testWidgets('QuickNumberSheet: holding + repeats on device', (tester) async {
     double? result;
@@ -59,5 +60,50 @@ void main() {
     expect(result, isNotNull);
     expect(result!, greaterThanOrEqualTo(19));
     expect(result! <= 40, isTrue);
+  });
+}
+
+/// The device's real system insets (Android 15+ always runs edge-to-edge).
+void insetsTests() {
+  testWidgets('sheet buttons sit above the system navigation bar', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        theme: DialTheme.dark,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => Center(
+              child: TextButton(
+                onPressed: () => showQuickNumberSheet(
+                  context,
+                  value: 35,
+                  spec: const QuickNumberSpec(
+                    label: 'Extraction time',
+                    range: StepRange(min: 0, max: 600, step: 1),
+                    steps: [1, 10],
+                  ),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    final view = tester.view;
+    final height = view.physicalSize.height / view.devicePixelRatio;
+    final inset = view.padding.bottom / view.devicePixelRatio;
+    final done = tester.getRect(find.widgetWithText(FilledButton, 'Done'));
+    expect(done.bottom, lessThanOrEqualTo(height - inset));
   });
 }
