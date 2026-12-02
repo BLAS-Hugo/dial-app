@@ -118,6 +118,8 @@ class SuggestionService {
         tempLevel: c.tempLevel,
         agitation: extra['agitation'] as String?,
         timeS: c.totalTimeS,
+        targetOutG: c.targetOutG,
+        targetTimeS: c.targetTimeS,
       ),
     );
   }

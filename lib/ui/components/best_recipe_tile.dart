@@ -35,9 +35,10 @@ class BestRecipeTile extends StatelessWidget {
     return [
       if (cup.grindSetting case final s?) notation?.format(s) ?? '$s',
       if (cup.doseG case final d?)
-        cup.waterOrYieldG == null
-            ? '${g(d)} g'
-            : '${g(d)} g → ${g(cup.waterOrYieldG!)} g',
+        switch (cup.targetOutG ?? cup.waterOrYieldG) {
+          null => '${g(d)} g',
+          final out => '${g(d)} g → ${g(out)} g',
+        },
     ].join(' · ');
   }
 

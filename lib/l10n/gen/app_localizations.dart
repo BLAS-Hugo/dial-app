@@ -1921,6 +1921,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log {bean}'**
   String quickLogBag(String bean);
+
+  /// No description provided for @logStepResult.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you get?'**
+  String get logStepResult;
+
+  /// No description provided for @logResultHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on the recipe\'s targets: change what came out different.'**
+  String get logResultHint;
+
+  /// No description provided for @targetYield.
+  ///
+  /// In en, this message translates to:
+  /// **'Target yield'**
+  String get targetYield;
+
+  /// No description provided for @targetTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Target time'**
+  String get targetTime;
+
+  /// No description provided for @actualYield.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual yield'**
+  String get actualYield;
+
+  /// No description provided for @actualTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual time'**
+  String get actualTime;
+
+  /// No description provided for @actualRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual ratio'**
+  String get actualRatio;
+
+  /// No description provided for @targetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Target {value}'**
+  String targetNote(String value);
+
+  /// No description provided for @resultOnTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'On target'**
+  String get resultOnTarget;
+
+  /// No description provided for @resultYieldOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g past the target: ratio 1:{ratio} instead of 1:{target}'**
+  String resultYieldOver(String grams, String ratio, String target);
+
+  /// No description provided for @resultYieldUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g short of the target: ratio 1:{ratio} instead of 1:{target}'**
+  String resultYieldUnder(String grams, String ratio, String target);
+
+  /// No description provided for @resultSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ran slow: {actual} where about {expected} was expected for this yield'**
+  String resultSlow(String actual, String expected);
+
+  /// No description provided for @resultFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Ran fast: {actual} where about {expected} was expected for this yield'**
+  String resultFast(String actual, String expected);
+
+  /// No description provided for @cupResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get cupResult;
+
+  /// No description provided for @suggestYieldTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop at the recipe\'s {grams} g'**
+  String suggestYieldTarget(String grams);
+
+  /// No description provided for @reasonYieldOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{actual} g pulled for a {target} g target'**
+  String reasonYieldOff(String actual, String target);
+
+  /// No description provided for @reasonFlowOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{actual} where about {expected} was expected for that yield'**
+  String reasonFlowOff(String actual, String expected);
+
+  /// No description provided for @reasonTasteAgrees.
+  ///
+  /// In en, this message translates to:
+  /// **'The taste agrees ({signal})'**
+  String reasonTasteAgrees(String signal);
 }
 
 class _AppLocalizationsDelegate

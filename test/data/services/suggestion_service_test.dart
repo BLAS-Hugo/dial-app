@@ -61,6 +61,8 @@ void main() {
     Map<String, Object?> values, {
     Set<CupFlag> flags = const {},
     double? grade,
+    Map<String, Object?> actuals = const {},
+    Map<String, double> attributes = const {},
   }) => getIt<CupLogService>().log(
     CupDraft(
       kind: CupKind.home,
@@ -68,8 +70,9 @@ void main() {
       methodId: method.id,
       brewedAt: DateTime(2026, 11, 20, 8, minute++),
       values: values,
+      actuals: actuals,
       variables: parseVariables(jsonDecode(method.variablesJson) as List),
-      tasting: Tasting(flags: flags, grade: grade),
+      tasting: Tasting(flags: flags, grade: grade, attributes: attributes),
     ),
   );
 
@@ -433,5 +436,72 @@ void main() {
         expect(options.first.reason.multiChange, isTrue);
       },
     );
+  });
+
+  group('regression: 2 December, Classic 1:2 run long on the K6', () {
+    // Recipe 18 g → 36 g in 25–32 s; pulled 45 g in 36 s at 0.32. Tasted
+    // bitter 4.5, body 2, astringency 3, flagged heavy. The app used to
+    // store 45 g as the recipe and say "longer shot".
+    Future<Cup> morning() async {
+      await addPreset('ninja_luxe_cafe');
+      return log(
+        espresso,
+        {
+          'dose_g': 18.0,
+          'yield_g': 36.0,
+          'time_s': 29,
+          'grinder': k6.id,
+          'grind_setting': 32,
+          'temp_level': 'medium',
+          'drink_type': 'espresso',
+        },
+        actuals: const {'yield_g': 45.0, 'time_s': 36},
+        flags: {CupFlag.heavy},
+        grade: 2.5,
+        attributes: const {
+          'sweetness': 2,
+          'acidity': 1.5,
+          'bitterness': 4.5,
+          'body': 2,
+          'astringency': 3,
+        },
+      );
+    }
+
+    test('the recipe and the result are stored apart', () async {
+      final cup = await morning();
+      expect(cup.doseG, 18);
+      expect(cup.targetOutG, 36);
+      expect(cup.waterOrYieldG, 45);
+      expect(cup.targetTimeS, 29);
+      expect(cup.totalTimeS, 36);
+    });
+
+    test('the engine sees target and actual', () async {
+      final input = (await service.inputFor(await morning()))!;
+      final brew = input.cups.single.brew;
+      expect(brew.outG, 45);
+      expect(brew.targetOutG, 36);
+      expect(brew.ratio, 2);
+      expect(brew.actualRatio, 2.5);
+    });
+
+    test('first: stop at 36 g; never a longer shot', () async {
+      final options = await service.forCup(await morning());
+      expect(options.first.variable, Variable.yieldG);
+      expect(options.first.towards, 'target');
+      expect(options.first.to, 36);
+      expect(options.first.confidence, Confidence.consistent);
+      expect(
+        options.where((o) => o.variable == Variable.yieldG && o.direction > 0),
+        isEmpty,
+      );
+      expect(
+        options.any(
+          (o) => o.variable == Variable.grind && o.towards == 'coarser',
+        ),
+        isTrue,
+      );
+    });
   });
 }

@@ -54,3 +54,24 @@ Future<void> eventually(Future<bool> Function() check) async {
     await Future<void>.delayed(const Duration(milliseconds: 100));
   }
 }
+
+/// Steps over the log flow's result step, keeping the recipe's targets,
+/// when the method has one. Waits for the step after the recipe first: the
+/// result step, else the taste step (café cups) or a validation error.
+Future<void> passResult(WidgetTester t) async {
+  final result = find.byKey(const ValueKey('result-hint'));
+  final save = find.byKey(const ValueKey('log-save'));
+  final end = DateTime.now().add(const Duration(seconds: 5));
+  while (result.evaluate().isEmpty && save.evaluate().isEmpty) {
+    if (DateTime.now().isAfter(end)) return;
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await t.pump();
+  }
+  await t.pumpAndSettle();
+  if (result.evaluate().isEmpty) return;
+  final next = find.byKey(const ValueKey('log-next'));
+  await t.ensureVisible(next);
+  await t.pumpAndSettle();
+  await t.tap(next);
+  await t.pumpAndSettle();
+}

@@ -121,4 +121,125 @@ void main() {
     await getIt<CupLogService>().delete(first.id);
     expect(await cups.watchEntry(first.id).first, isNull);
   });
+
+  group('recipe, then result', () {
+    late MethodDefinition espresso;
+    setUp(() async {
+      espresso = (await getIt<MethodsRepository>().byCode('espresso'))!;
+    });
+
+    test('a 45 g shot is recorded as the result, not the recipe', () async {
+      final c = LogCupController(clock: () => now);
+      await c.load();
+      await c.pickMethod(espresso);
+      c.setValue('grind_setting', 32);
+      expect(c.step.value, LogCupController.recipeStep);
+      expect(c.totalSteps.value, 4);
+      // Classic 1:2 by default: 18 g → 36 g in 25–32 s.
+      expect(c.values.value['yield_g'], 36.0);
+      expect(c.values.value['time_s'], 29);
+
+      expect(await c.next(), isTrue, reason: '${c.errors.value}');
+      expect(c.step.value, LogCupController.resultStep);
+      expect(c.results.value.map((v) => v.key), ['yield_g', 'time_s']);
+      // Untouched results are the targets.
+      expect(c.measured.value, {'yield_g': 36.0, 'time_s': 29});
+
+      c
+        ..setActual('yield_g', 45.0)
+        ..setActual('time_s', 36);
+      expect(c.values.value['yield_g'], 36.0, reason: 'recipe untouched');
+      expect(await c.next(), isTrue);
+      expect(c.step.value, LogCupController.tasteStep);
+      expect(c.stepNumber.value, 4);
+
+      final cup = (await c.save())!;
+      expect(cup.targetOutG, 36);
+      expect(cup.waterOrYieldG, 45);
+      expect(cup.targetTimeS, 29);
+      expect(cup.totalTimeS, 36);
+      // Even untasted, the missed target is worth a suggestion.
+      expect(c.step.value, LogCupController.savedStep);
+      expect(c.options.value.first.towards, 'target');
+      expect(c.options.value.first.to, 36);
+      c.dispose();
+    });
+
+    test('back from the result keeps what you entered', () async {
+      final c = LogCupController(clock: () => now);
+      await c.load();
+      await c.pickMethod(espresso);
+      c.setValue('grind_setting', 32);
+      await c.next();
+      c.setActual('yield_g', 40.0);
+      c.back();
+      expect(c.step.value, LogCupController.recipeStep);
+      c.setValue('yield_g', 38.0);
+      await c.next();
+      // What you entered stays; what you didn't follows the new target.
+      expect(c.measured.value['yield_g'], 40.0);
+      c.back();
+      c.setValue('time_s', 27);
+      await c.next();
+      expect(c.measured.value['time_s'], 27);
+      c.dispose();
+    });
+
+    test('an impossible result is refused on the result step', () async {
+      final c = LogCupController(clock: () => now);
+      await c.load();
+      await c.pickMethod(espresso);
+      c.setValue('grind_setting', 32);
+      await c.next();
+      c.setActual('time_s', 300);
+      expect(await c.next(), isFalse);
+      expect(c.actualErrors.value, {'time_s': 'range'});
+      expect(c.step.value, LogCupController.resultStep);
+      c.setActual('time_s', 36);
+      expect(c.actualErrors.value, isEmpty);
+      c.dispose();
+    });
+
+    test(
+      'edit reads target and actual apart; a duplicate starts fresh',
+      () async {
+        final c = LogCupController(clock: () => now);
+        await c.load();
+        await c.pickMethod(espresso);
+        c.setValue('grind_setting', 32);
+        await c.next();
+        c.setActual('yield_g', 45.0);
+        await c.next();
+        final cup = (await c.save())!;
+        c.dispose();
+
+        final edit = LogCupController(clock: () => now);
+        await edit.startFrom(cup, edit: true);
+        expect(edit.values.value['yield_g'], 36.0);
+        expect(edit.actuals.value['yield_g'], 45.0);
+        edit.dispose();
+
+        final again = LogCupController(clock: () => now);
+        await again.startFrom(cup, edit: false);
+        expect(again.values.value['yield_g'], 36.0);
+        expect(again.actuals.value, isEmpty);
+        again.dispose();
+      },
+    );
+
+    test('café cups have no result step', () async {
+      final c = LogCupController(clock: () => now);
+      await c.load();
+      await c.pickMethod(c.cafeMethod!);
+      expect(c.hasResultStep.value, isFalse);
+      expect(c.totalSteps.value, 3);
+      c.setValue('drink_type', 'espresso');
+      expect(await c.next(), isTrue);
+      expect(c.step.value, LogCupController.tasteStep);
+      expect(c.stepNumber.value, 3);
+      c.back();
+      expect(c.step.value, LogCupController.recipeStep);
+      c.dispose();
+    });
+  });
 }

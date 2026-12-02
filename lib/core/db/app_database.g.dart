@@ -5366,6 +5366,28 @@ class $CupsTable extends Cups with TableInfo<$CupsTable, Cup> {
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _targetOutGMeta = const VerificationMeta(
+    'targetOutG',
+  );
+  @override
+  late final GeneratedColumn<double> targetOutG = GeneratedColumn<double>(
+    'target_out_g',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetTimeSMeta = const VerificationMeta(
+    'targetTimeS',
+  );
+  @override
+  late final GeneratedColumn<int> targetTimeS = GeneratedColumn<int>(
+    'target_time_s',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _grinderIdMeta = const VerificationMeta(
     'grinderId',
   );
@@ -5636,6 +5658,8 @@ class $CupsTable extends Cups with TableInfo<$CupsTable, Cup> {
     startRefId,
     doseG,
     waterOrYieldG,
+    targetOutG,
+    targetTimeS,
     grinderId,
     grindSetting,
     tempC,
@@ -5752,6 +5776,24 @@ class $CupsTable extends Cups with TableInfo<$CupsTable, Cup> {
         waterOrYieldG.isAcceptableOrUnknown(
           data['water_or_yield_g']!,
           _waterOrYieldGMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_out_g')) {
+      context.handle(
+        _targetOutGMeta,
+        targetOutG.isAcceptableOrUnknown(
+          data['target_out_g']!,
+          _targetOutGMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_time_s')) {
+      context.handle(
+        _targetTimeSMeta,
+        targetTimeS.isAcceptableOrUnknown(
+          data['target_time_s']!,
+          _targetTimeSMeta,
         ),
       );
     }
@@ -5975,6 +6017,14 @@ class $CupsTable extends Cups with TableInfo<$CupsTable, Cup> {
         DriftSqlType.double,
         data['${effectivePrefix}water_or_yield_g'],
       ),
+      targetOutG: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}target_out_g'],
+      ),
+      targetTimeS: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_time_s'],
+      ),
       grinderId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}grinder_id'],
@@ -6105,7 +6155,17 @@ class Cup extends DataClass implements Insertable<Cup> {
   final StartKind? startKind;
   final String? startRefId;
   final double? doseG;
+
+  /// Filter: the water poured (the recipe). Espresso: the yield actually
+  /// pulled; the recipe's is [targetOutG].
   final double? waterOrYieldG;
+
+  /// Espresso: the yield the recipe asked for. Null on filter and on cups
+  /// logged before targets existed (schema 2).
+  final double? targetOutG;
+
+  /// The time the recipe asked for; [totalTimeS] is what the brew did.
+  final int? targetTimeS;
   final String? grinderId;
 
   /// Total clicks for stepped grinders, or the machine's own setting.
@@ -6116,6 +6176,8 @@ class Cup extends DataClass implements Insertable<Cup> {
 
   /// Level-based machines only.
   final String? tempLevel;
+
+  /// The time the brew actually took.
   final int? totalTimeS;
   final String? paperId;
   final String? waterId;
@@ -6157,6 +6219,8 @@ class Cup extends DataClass implements Insertable<Cup> {
     this.startRefId,
     this.doseG,
     this.waterOrYieldG,
+    this.targetOutG,
+    this.targetTimeS,
     this.grinderId,
     this.grindSetting,
     this.tempC,
@@ -6222,6 +6286,12 @@ class Cup extends DataClass implements Insertable<Cup> {
     }
     if (!nullToAbsent || waterOrYieldG != null) {
       map['water_or_yield_g'] = Variable<double>(waterOrYieldG);
+    }
+    if (!nullToAbsent || targetOutG != null) {
+      map['target_out_g'] = Variable<double>(targetOutG);
+    }
+    if (!nullToAbsent || targetTimeS != null) {
+      map['target_time_s'] = Variable<int>(targetTimeS);
     }
     if (!nullToAbsent || grinderId != null) {
       map['grinder_id'] = Variable<String>(grinderId);
@@ -6328,6 +6398,12 @@ class Cup extends DataClass implements Insertable<Cup> {
       waterOrYieldG: waterOrYieldG == null && nullToAbsent
           ? const Value.absent()
           : Value(waterOrYieldG),
+      targetOutG: targetOutG == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetOutG),
+      targetTimeS: targetTimeS == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetTimeS),
       grinderId: grinderId == null && nullToAbsent
           ? const Value.absent()
           : Value(grinderId),
@@ -6415,6 +6491,8 @@ class Cup extends DataClass implements Insertable<Cup> {
       startRefId: serializer.fromJson<String?>(json['startRefId']),
       doseG: serializer.fromJson<double?>(json['doseG']),
       waterOrYieldG: serializer.fromJson<double?>(json['waterOrYieldG']),
+      targetOutG: serializer.fromJson<double?>(json['targetOutG']),
+      targetTimeS: serializer.fromJson<int?>(json['targetTimeS']),
       grinderId: serializer.fromJson<String?>(json['grinderId']),
       grindSetting: serializer.fromJson<int?>(json['grindSetting']),
       tempC: serializer.fromJson<double?>(json['tempC']),
@@ -6459,6 +6537,8 @@ class Cup extends DataClass implements Insertable<Cup> {
       'startRefId': serializer.toJson<String?>(startRefId),
       'doseG': serializer.toJson<double?>(doseG),
       'waterOrYieldG': serializer.toJson<double?>(waterOrYieldG),
+      'targetOutG': serializer.toJson<double?>(targetOutG),
+      'targetTimeS': serializer.toJson<int?>(targetTimeS),
       'grinderId': serializer.toJson<String?>(grinderId),
       'grindSetting': serializer.toJson<int?>(grindSetting),
       'tempC': serializer.toJson<double?>(tempC),
@@ -6501,6 +6581,8 @@ class Cup extends DataClass implements Insertable<Cup> {
     Value<String?> startRefId = const Value.absent(),
     Value<double?> doseG = const Value.absent(),
     Value<double?> waterOrYieldG = const Value.absent(),
+    Value<double?> targetOutG = const Value.absent(),
+    Value<int?> targetTimeS = const Value.absent(),
     Value<String?> grinderId = const Value.absent(),
     Value<int?> grindSetting = const Value.absent(),
     Value<double?> tempC = const Value.absent(),
@@ -6542,6 +6624,8 @@ class Cup extends DataClass implements Insertable<Cup> {
     waterOrYieldG: waterOrYieldG.present
         ? waterOrYieldG.value
         : this.waterOrYieldG,
+    targetOutG: targetOutG.present ? targetOutG.value : this.targetOutG,
+    targetTimeS: targetTimeS.present ? targetTimeS.value : this.targetTimeS,
     grinderId: grinderId.present ? grinderId.value : this.grinderId,
     grindSetting: grindSetting.present ? grindSetting.value : this.grindSetting,
     tempC: tempC.present ? tempC.value : this.tempC,
@@ -6587,6 +6671,12 @@ class Cup extends DataClass implements Insertable<Cup> {
       waterOrYieldG: data.waterOrYieldG.present
           ? data.waterOrYieldG.value
           : this.waterOrYieldG,
+      targetOutG: data.targetOutG.present
+          ? data.targetOutG.value
+          : this.targetOutG,
+      targetTimeS: data.targetTimeS.present
+          ? data.targetTimeS.value
+          : this.targetTimeS,
       grinderId: data.grinderId.present ? data.grinderId.value : this.grinderId,
       grindSetting: data.grindSetting.present
           ? data.grindSetting.value
@@ -6641,6 +6731,8 @@ class Cup extends DataClass implements Insertable<Cup> {
           ..write('startRefId: $startRefId, ')
           ..write('doseG: $doseG, ')
           ..write('waterOrYieldG: $waterOrYieldG, ')
+          ..write('targetOutG: $targetOutG, ')
+          ..write('targetTimeS: $targetTimeS, ')
           ..write('grinderId: $grinderId, ')
           ..write('grindSetting: $grindSetting, ')
           ..write('tempC: $tempC, ')
@@ -6685,6 +6777,8 @@ class Cup extends DataClass implements Insertable<Cup> {
     startRefId,
     doseG,
     waterOrYieldG,
+    targetOutG,
+    targetTimeS,
     grinderId,
     grindSetting,
     tempC,
@@ -6728,6 +6822,8 @@ class Cup extends DataClass implements Insertable<Cup> {
           other.startRefId == this.startRefId &&
           other.doseG == this.doseG &&
           other.waterOrYieldG == this.waterOrYieldG &&
+          other.targetOutG == this.targetOutG &&
+          other.targetTimeS == this.targetTimeS &&
           other.grinderId == this.grinderId &&
           other.grindSetting == this.grindSetting &&
           other.tempC == this.tempC &&
@@ -6769,6 +6865,8 @@ class CupsCompanion extends UpdateCompanion<Cup> {
   final Value<String?> startRefId;
   final Value<double?> doseG;
   final Value<double?> waterOrYieldG;
+  final Value<double?> targetOutG;
+  final Value<int?> targetTimeS;
   final Value<String?> grinderId;
   final Value<int?> grindSetting;
   final Value<double?> tempC;
@@ -6809,6 +6907,8 @@ class CupsCompanion extends UpdateCompanion<Cup> {
     this.startRefId = const Value.absent(),
     this.doseG = const Value.absent(),
     this.waterOrYieldG = const Value.absent(),
+    this.targetOutG = const Value.absent(),
+    this.targetTimeS = const Value.absent(),
     this.grinderId = const Value.absent(),
     this.grindSetting = const Value.absent(),
     this.tempC = const Value.absent(),
@@ -6850,6 +6950,8 @@ class CupsCompanion extends UpdateCompanion<Cup> {
     this.startRefId = const Value.absent(),
     this.doseG = const Value.absent(),
     this.waterOrYieldG = const Value.absent(),
+    this.targetOutG = const Value.absent(),
+    this.targetTimeS = const Value.absent(),
     this.grinderId = const Value.absent(),
     this.grindSetting = const Value.absent(),
     this.tempC = const Value.absent(),
@@ -6892,6 +6994,8 @@ class CupsCompanion extends UpdateCompanion<Cup> {
     Expression<String>? startRefId,
     Expression<double>? doseG,
     Expression<double>? waterOrYieldG,
+    Expression<double>? targetOutG,
+    Expression<int>? targetTimeS,
     Expression<String>? grinderId,
     Expression<int>? grindSetting,
     Expression<double>? tempC,
@@ -6933,6 +7037,8 @@ class CupsCompanion extends UpdateCompanion<Cup> {
       if (startRefId != null) 'start_ref_id': startRefId,
       if (doseG != null) 'dose_g': doseG,
       if (waterOrYieldG != null) 'water_or_yield_g': waterOrYieldG,
+      if (targetOutG != null) 'target_out_g': targetOutG,
+      if (targetTimeS != null) 'target_time_s': targetTimeS,
       if (grinderId != null) 'grinder_id': grinderId,
       if (grindSetting != null) 'grind_setting': grindSetting,
       if (tempC != null) 'temp_c': tempC,
@@ -6976,6 +7082,8 @@ class CupsCompanion extends UpdateCompanion<Cup> {
     Value<String?>? startRefId,
     Value<double?>? doseG,
     Value<double?>? waterOrYieldG,
+    Value<double?>? targetOutG,
+    Value<int?>? targetTimeS,
     Value<String?>? grinderId,
     Value<int?>? grindSetting,
     Value<double?>? tempC,
@@ -7017,6 +7125,8 @@ class CupsCompanion extends UpdateCompanion<Cup> {
       startRefId: startRefId ?? this.startRefId,
       doseG: doseG ?? this.doseG,
       waterOrYieldG: waterOrYieldG ?? this.waterOrYieldG,
+      targetOutG: targetOutG ?? this.targetOutG,
+      targetTimeS: targetTimeS ?? this.targetTimeS,
       grinderId: grinderId ?? this.grinderId,
       grindSetting: grindSetting ?? this.grindSetting,
       tempC: tempC ?? this.tempC,
@@ -7095,6 +7205,12 @@ class CupsCompanion extends UpdateCompanion<Cup> {
     }
     if (waterOrYieldG.present) {
       map['water_or_yield_g'] = Variable<double>(waterOrYieldG.value);
+    }
+    if (targetOutG.present) {
+      map['target_out_g'] = Variable<double>(targetOutG.value);
+    }
+    if (targetTimeS.present) {
+      map['target_time_s'] = Variable<int>(targetTimeS.value);
     }
     if (grinderId.present) {
       map['grinder_id'] = Variable<String>(grinderId.value);
@@ -7189,6 +7305,8 @@ class CupsCompanion extends UpdateCompanion<Cup> {
           ..write('startRefId: $startRefId, ')
           ..write('doseG: $doseG, ')
           ..write('waterOrYieldG: $waterOrYieldG, ')
+          ..write('targetOutG: $targetOutG, ')
+          ..write('targetTimeS: $targetTimeS, ')
           ..write('grinderId: $grinderId, ')
           ..write('grindSetting: $grindSetting, ')
           ..write('tempC: $tempC, ')
@@ -14916,6 +15034,8 @@ typedef $$CupsTableCreateCompanionBuilder = CupsCompanion Function({
   Value<String?> startRefId,
   Value<double?> doseG,
   Value<double?> waterOrYieldG,
+  Value<double?> targetOutG,
+  Value<int?> targetTimeS,
   Value<String?> grinderId,
   Value<int?> grindSetting,
   Value<double?> tempC,
@@ -14957,6 +15077,8 @@ typedef $$CupsTableUpdateCompanionBuilder = CupsCompanion Function({
   Value<String?> startRefId,
   Value<double?> doseG,
   Value<double?> waterOrYieldG,
+  Value<double?> targetOutG,
+  Value<int?> targetTimeS,
   Value<String?> grinderId,
   Value<int?> grindSetting,
   Value<double?> tempC,
@@ -15224,6 +15346,16 @@ class $$CupsTableFilterComposer extends Composer<_$AppDatabase, $CupsTable> {
 
   ColumnFilters<double> get waterOrYieldG => $composableBuilder(
     column: $table.waterOrYieldG,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get targetOutG => $composableBuilder(
+    column: $table.targetOutG,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetTimeS => $composableBuilder(
+    column: $table.targetTimeS,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -15627,6 +15759,16 @@ class $$CupsTableOrderingComposer extends Composer<_$AppDatabase, $CupsTable> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get targetOutG => $composableBuilder(
+    column: $table.targetOutG,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetTimeS => $composableBuilder(
+    column: $table.targetTimeS,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get grindSetting => $composableBuilder(
     column: $table.grindSetting,
     builder: (column) => ColumnOrderings(column),
@@ -15932,6 +16074,16 @@ class $$CupsTableAnnotationComposer
 
   GeneratedColumn<double> get waterOrYieldG => $composableBuilder(
     column: $table.waterOrYieldG,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get targetOutG => $composableBuilder(
+    column: $table.targetOutG,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get targetTimeS => $composableBuilder(
+    column: $table.targetTimeS,
     builder: (column) => column,
   );
 
@@ -16297,6 +16449,8 @@ class $$CupsTableTableManager
                 Value<String?> startRefId = const Value.absent(),
                 Value<double?> doseG = const Value.absent(),
                 Value<double?> waterOrYieldG = const Value.absent(),
+                Value<double?> targetOutG = const Value.absent(),
+                Value<int?> targetTimeS = const Value.absent(),
                 Value<String?> grinderId = const Value.absent(),
                 Value<int?> grindSetting = const Value.absent(),
                 Value<double?> tempC = const Value.absent(),
@@ -16337,6 +16491,8 @@ class $$CupsTableTableManager
                 startRefId: startRefId,
                 doseG: doseG,
                 waterOrYieldG: waterOrYieldG,
+                targetOutG: targetOutG,
+                targetTimeS: targetTimeS,
                 grinderId: grinderId,
                 grindSetting: grindSetting,
                 tempC: tempC,
@@ -16379,6 +16535,8 @@ class $$CupsTableTableManager
                 Value<String?> startRefId = const Value.absent(),
                 Value<double?> doseG = const Value.absent(),
                 Value<double?> waterOrYieldG = const Value.absent(),
+                Value<double?> targetOutG = const Value.absent(),
+                Value<int?> targetTimeS = const Value.absent(),
                 Value<String?> grinderId = const Value.absent(),
                 Value<int?> grindSetting = const Value.absent(),
                 Value<double?> tempC = const Value.absent(),
@@ -16419,6 +16577,8 @@ class $$CupsTableTableManager
                 startRefId: startRefId,
                 doseG: doseG,
                 waterOrYieldG: waterOrYieldG,
+                targetOutG: targetOutG,
+                targetTimeS: targetTimeS,
                 grinderId: grinderId,
                 grindSetting: grindSetting,
                 tempC: tempC,

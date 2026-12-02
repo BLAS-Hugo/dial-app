@@ -42,7 +42,8 @@ String optionKey(String ruleId, String variable, String? towards) =>
 /// [options] with what you've seen of each: confidence one level up for
 /// options that usually worked, one down for those that usually didn't
 /// (once [minHitRateOutcomes] are known), then ranked by rate, best
-/// first. A rest for a very fresh bag stays first and "back to best"
+/// first. Options fixing a recipe deviation stay first (a measured miss
+/// outranks a habit), then a rest for a very fresh bag; "back to best"
 /// stays last; ties keep the engine's order.
 List<EngineOption> applyHitRates(
   List<EngineOption> options,
@@ -67,9 +68,13 @@ List<EngineOption> applyHitRates(
   }
 
   final adjusted = [for (final o in options) adjust(o)];
+  bool pinned(EngineOption o) =>
+      o.reason.deviation != null || o.variable == Variable.rest;
   final head = [
     for (final o in adjusted)
-      if (o.variable == Variable.rest) o,
+      if (o.reason.deviation != null) o,
+    for (final o in adjusted)
+      if (o.reason.deviation == null && o.variable == Variable.rest) o,
   ];
   final tail = [
     for (final o in adjusted)
@@ -78,8 +83,7 @@ List<EngineOption> applyHitRates(
   final middle =
       [
         for (final (i, o) in adjusted.indexed)
-          if (o.variable != Variable.rest && o.variable != Variable.backToBest)
-            (i, o),
+          if (!pinned(o) && o.variable != Variable.backToBest) (i, o),
       ]..sort((a, b) {
         final s = score(b.$2).compareTo(score(a.$2));
         return s != 0 ? s : a.$1.compareTo(b.$1);
