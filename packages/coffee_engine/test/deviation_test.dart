@@ -115,6 +115,45 @@ void main() {
     });
   });
 
+  group('regression, as it really ran: choked, restarted, >40 s', () {
+    // The first pull choked short of the weight; a second pull on the same
+    // puck reached 45 g, over 40 s in all. Tasted bitter and light.
+    final options = engine.suggest(
+      EngineInput(
+        family: BrewFamily.espresso,
+        cups: [
+          shot(
+            out: 45,
+            time: 42,
+            targetTime: 29,
+            flags: {TasteFlag.light},
+            attributes: const {'bitterness': 4.5, 'body': 2},
+          ),
+        ],
+        gear: k6Espresso,
+        effectiveAgeDays: 14,
+      ),
+    );
+
+    test('first: grind coarser, two clicks up on the K6', () {
+      expect(options.first.ruleId, 'slow_flow');
+      expect(options.first.towards, 'coarser');
+      expect(options.first.from, 32);
+      expect(options.first.to, 34);
+      expect(options.first.confidence, Confidence.consistent);
+      expect(options.first.reason.taste, 'bitter+light');
+    });
+
+    test('then: stop at 36 g; never longer, never finer', () {
+      expect(options[1].ruleId, 'yield_over_target');
+      expect(options[1].to, 36);
+      for (final o in options) {
+        expect(o.variable == Variable.yieldG && o.direction > 0, isFalse);
+        expect(o.variable == Variable.grind && o.towards == 'finer', isFalse);
+      }
+    });
+  });
+
   group('deviation from the recipe', () {
     test('on target: the tasting decides as before', () {
       expect(engine.deviationOf(shot().brew, BrewFamily.espresso), isNull);

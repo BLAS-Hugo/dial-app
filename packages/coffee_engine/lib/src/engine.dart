@@ -219,23 +219,9 @@ class CoffeeEngine {
         deviation: deviation,
         taste: agrees ? diagnosis!.ruleId : null,
       );
-      if (deviation.yieldOff != 0) {
-        options.add(
-          EngineOption(
-            variable: Variable.yieldG,
-            direction: -deviation.yieldOff,
-            towards: 'target',
-            from: deviation.actualOutG,
-            to: deviation.targetOutG,
-            reason: reason(
-              deviation.yieldOff > 0
-                  ? 'yield_over_target'
-                  : 'yield_under_target',
-            ),
-            confidence: confidence,
-          ),
-        );
-      }
+      // The flow first: a slow or fast shot is the grind's doing, and it
+      // is often why the yield ran off too (a shot restarted to reach
+      // its weight). Stopping at the target is in your hands either way.
       if (deviation.flowOff != 0) {
         final step = RuleStep(
           Variable.grind,
@@ -262,6 +248,23 @@ class CoffeeEngine {
             );
           }
         }
+      }
+      if (deviation.yieldOff != 0) {
+        options.add(
+          EngineOption(
+            variable: Variable.yieldG,
+            direction: -deviation.yieldOff,
+            towards: 'target',
+            from: deviation.actualOutG,
+            to: deviation.targetOutG,
+            reason: reason(
+              deviation.yieldOff > 0
+                  ? 'yield_over_target'
+                  : 'yield_under_target',
+            ),
+            confidence: confidence,
+          ),
+        );
       }
     }
     final fixes = options.length;
