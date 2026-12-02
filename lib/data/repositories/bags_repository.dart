@@ -4,6 +4,9 @@ import '../../core/db/app_database.dart';
 import 'stock_repository.dart';
 import 'syncable_repository.dart';
 
+/// A bag you can brew from, as home lists it.
+typedef ShelfBag = ({Bag bag, Bean bean, Roaster roaster, double remainingG});
+
 class BagsRepository extends SyncableRepository<$BagsTable, Bag> {
   BagsRepository(AppDatabase db, this._stock) : super(db, db.bags);
 
@@ -144,6 +147,53 @@ class BagsRepository extends SyncableRepository<$BagsTable, Bag> {
       for (final r in rows)
         (r.readTable(db.bags), r.readTable(db.beans), r.readTable(db.roasters)),
     ];
+  }
+
+  /// Live view of the bags you can brew from (open first, most recently
+  /// opened on top, then sealed), with bean, roaster and remaining grams.
+  /// Re-emits on any change to bags, beans, roasters or the stock ledger,
+  /// so home and the app icon's quick actions never go stale.
+  Stream<List<ShelfBag>> watchShelf() {
+    final remaining = db.stockMovements.deltaG.sum();
+    final query =
+        db.select(db.bags).join([
+            innerJoin(db.beans, db.beans.id.equalsExp(db.bags.beanId)),
+            innerJoin(
+              db.roasters,
+              db.roasters.id.equalsExp(db.beans.roasterId),
+            ),
+            leftOuterJoin(
+              db.stockMovements,
+              db.stockMovements.bagId.equalsExp(db.bags.id) &
+                  db.stockMovements.deletedAt.isNull(),
+              useColumns: false,
+            ),
+          ])
+          ..addColumns([remaining])
+          ..where(
+            db.bags.deletedAt.isNull() &
+                db.beans.deletedAt.isNull() &
+                db.bags.status.isIn([
+                  BagStatus.open.code,
+                  BagStatus.sealed.code,
+                ]),
+          )
+          ..groupBy([db.bags.id])
+          ..orderBy([
+            OrderingTerm.desc(db.bags.openedAt),
+            OrderingTerm.desc(db.bags.id),
+          ]);
+    return query.watch().map(
+      (rows) => [
+        for (final r in rows)
+          (
+            bag: r.readTable(db.bags),
+            bean: r.readTable(db.beans),
+            roaster: r.readTable(db.roasters),
+            remainingG: r.read(remaining) ?? 0,
+          ),
+      ],
+    );
   }
 
   Future<List<Bag>> byBean(String beanId) =>

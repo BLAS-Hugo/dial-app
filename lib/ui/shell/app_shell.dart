@@ -26,10 +26,19 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
+  StreamSubscription<List<ShelfBag>>? _shelfSub;
+  List<ShelfBag> _shelf = const [];
+
   @override
   void initState() {
     super.initState();
     unawaited(getIt<QuickActionsGateway>().start(_onQuickAction));
+    // Live, so a bag added, opened or finished anywhere updates the
+    // actions without waiting for the next cup.
+    _shelfSub = getIt<BagsRepository>().watchShelf().listen((shelf) {
+      _shelf = shelf;
+      if (mounted) unawaited(_refreshQuickActions());
+    });
   }
 
   @override
@@ -39,20 +48,29 @@ class _AppShellState extends State<AppShell> {
     unawaited(_refreshQuickActions());
   }
 
+  @override
+  void dispose() {
+    unawaited(_shelfSub?.cancel());
+    super.dispose();
+  }
+
   void _onQuickAction(String type) {
     final link = LogLink.fromShortcut(type);
     if (link == null || !mounted) return;
     unawaited(Navigator.of(context).pushNamed(link.route));
   }
 
-  /// "Log a cup", then one action per open bag (the newest two).
+  /// "Log a cup", then one action per bag you can brew from (the newest
+  /// two).
   Future<void> _refreshQuickActions() async {
     final l10n = AppLocalizations.of(context);
-    final bags = await getIt<BagsRepository>().forLogging();
     await getIt<QuickActionsGateway>().setActions([
       (type: const LogLink().shortcut, title: l10n.logCup),
-      for (final (bag, bean, _) in bags.take(2))
-        (type: LogLink(bag.id).shortcut, title: l10n.quickLogBag(bean.name)),
+      for (final s in _shelf.take(2))
+        (
+          type: LogLink(s.bag.id).shortcut,
+          title: l10n.quickLogBag(s.bean.name),
+        ),
     ]);
   }
 
@@ -63,7 +81,6 @@ class _AppShellState extends State<AppShell> {
     if (cup != null) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.cupLogged)));
     }
-    if (mounted) await _refreshQuickActions();
   }
 
   @override

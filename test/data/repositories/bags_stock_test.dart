@@ -181,4 +181,40 @@ void main() {
       expect(() => bags.split(bag.id, grams: 10), throwsStateError);
     });
   });
+
+  group('watchShelf', () {
+    test('open and sealed bags with bean, roaster and stock', () async {
+      final sealed = await aBag(roast: DateTime(2026, 11, 10));
+      final open = await aBag(roast: DateTime(2026, 11, 20));
+      await bags.openIfSealed(open.id, at: DateTime(2026, 11, 22));
+      await cup(open, 18, DateTime(2026, 11, 23));
+      final finished = await aBag();
+      await bags.finish(finished.id);
+
+      final shelf = await bags.watchShelf().first;
+      expect([for (final s in shelf) s.bag.id], [open.id, sealed.id]);
+      expect(shelf.first.bean.name, 'B');
+      expect(shelf.first.roaster.name, 'R');
+      expect(shelf.first.remainingG, 232);
+      expect(shelf.last.remainingG, 250);
+    });
+
+    test('emits again when a bag is added or a cup is logged', () async {
+      final seen = <List<double>>[];
+      final sub = bags.watchShelf().listen(
+        (s) => seen.add([for (final b in s) b.remainingG]),
+      );
+      await pumpEventQueue();
+      expect(seen.last, isEmpty);
+
+      final bag = await aBag();
+      await pumpEventQueue();
+      expect(seen.last, [250]);
+
+      await cup(bag, 15, DateTime(2026, 11, 25));
+      await pumpEventQueue();
+      expect(seen.last, [235]);
+      await sub.cancel();
+    });
+  });
 }
