@@ -334,6 +334,91 @@ void main() {
       expect(gateMet((followed: 19, better: 19)), isFalse);
     });
 
+    Future<void> followGrind(int times, {required bool better}) async {
+      for (var i = 0; i < times; i++) {
+        final before = await log(
+          v60,
+          v60Values(),
+          flags: {CupFlag.sour},
+          grade: 3,
+        );
+        final grind = (await service.forCup(before))
+            .firstWhere((o) => o.variable == Variable.grind);
+        final s = await service.choose(before, grind);
+        await follow(s, grade: better ? 3.5 : 2.5);
+      }
+    }
+
+    test('hit rates count followed options with an outcome, by kind', () async {
+      final repo = getIt<SuggestionsRepository>();
+      expect(await repo.hitRates(), isEmpty);
+      await followGrind(2, better: true);
+      await followGrind(1, better: false);
+      // Chosen but never followed: not counted.
+      final open = await log(v60, v60Values(), flags: {CupFlag.sour});
+      await service.choose(open, (await service.forCup(open)).first);
+      expect(await repo.hitRates(), {
+        'sour/grind/finer': (followed: 3, better: 2),
+      });
+    });
+
+    test(
+      'an option that kept failing drops a level and down the list',
+      () async {
+        await addPreset('gooseneck_precise');
+        await followGrind(3, better: false);
+        final cup = await log(
+          v60,
+          {...v60Values(), 'temp_c': 92.0},
+          flags: {CupFlag.sour},
+        );
+        final input = (await service.inputFor(cup))!;
+        expect(
+          input.hitRates['sour/grind/finer'],
+          const HitRate(followed: 3, better: 0),
+        );
+        final options = await service.forCup(cup);
+        expect(options.map((o) => o.variable), [
+          Variable.temperature,
+          Variable.grind,
+        ]);
+        final plain = getIt<CoffeeEngine>().suggest(
+          EngineInput(
+            family: input.family,
+            cups: input.cups,
+            gear: input.gear,
+            effectiveAgeDays: input.effectiveAgeDays,
+          ),
+        );
+        expect(plain.map((o) => o.variable), [
+          Variable.grind,
+          Variable.temperature,
+        ]);
+        final grind = options.last;
+        expect(grind.hitRate, const HitRate(followed: 3, better: 0));
+        expect(grind.confidence.index, plain.first.confidence.index - 1);
+      },
+    );
+
+    test('an option that usually works gains a level', () async {
+      await followGrind(3, better: true);
+      // Several things changed: the engine alone says tentative.
+      final cup = await log(v60, v60Values(), flags: {CupFlag.sour});
+      final input = (await service.inputFor(cup, changedVariables: 2))!;
+      final plain = getIt<CoffeeEngine>().suggest(
+        EngineInput(
+          family: input.family,
+          cups: input.cups,
+          gear: input.gear,
+          effectiveAgeDays: input.effectiveAgeDays,
+          changedVariables: 2,
+        ),
+      );
+      final option = (await service.forCup(cup, changedVariables: 2)).first;
+      expect(option.hitRate, const HitRate(followed: 3, better: 3));
+      expect(option.confidence.index, plain.first.confidence.index + 1);
+    });
+
     test(
       'the latest cup changing several things lowers the confidence',
       () async {

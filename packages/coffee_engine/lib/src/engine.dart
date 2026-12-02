@@ -1,4 +1,5 @@
 import 'config.dart';
+import 'hit_rates.dart';
 import 'model.dart';
 
 /// Layer 1 of the dial-in: rules read the latest cups of one bag on one
@@ -101,13 +102,13 @@ class CoffeeEngine {
         cups,
         (c) => c.flags.isEmpty && (c.grade ?? 0) >= config.keepGrade,
       );
-      return [
+      return applyHitRates([
         EngineOption(
           variable: Variable.keep,
           reason: Reason(ruleId: 'keep', cups: streak, multiChange: multi),
           confidence: _confidence(streak, multi),
         ),
-      ];
+      ], input.hitRates);
     }
 
     final streak = _streak(cups, (c) => diagnose(c) == diagnosis);
@@ -188,7 +189,7 @@ class CoffeeEngine {
       );
     }
 
-    return options.take(maxOptions).toList();
+    return applyHitRates(options, input.hitRates).take(maxOptions).toList();
   }
 
   /// Highest-graded cup, the most recent on ties.

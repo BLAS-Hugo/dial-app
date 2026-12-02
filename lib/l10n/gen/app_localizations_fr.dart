@@ -1052,4 +1052,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String startSimilarHint(String beans) {
     return 'Nouveau sachet : part de ce qui a marché pour $beans';
   }
+
+  @override
+  String hitRateLine(int better, int followed) {
+    return 'a marché $better fois sur $followed pour vous';
+  }
 }

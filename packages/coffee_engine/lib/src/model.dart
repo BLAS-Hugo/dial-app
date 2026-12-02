@@ -1,3 +1,5 @@
+import 'hit_rates.dart';
+
 /// Quick tasting flags, by the same codes as the app's `CupFlag`.
 enum TasteFlag {
   sour('sour'),
@@ -185,6 +187,7 @@ class EngineInput {
     this.effectiveAgeDays,
     this.includeMilk = false,
     this.changedVariables = 0,
+    this.hitRates = const {},
   });
 
   final BrewFamily family;
@@ -202,6 +205,9 @@ class EngineInput {
   /// How many variables the latest cup changed from its start point. More
   /// than one lowers the confidence: the effect can't be attributed.
   final int changedVariables;
+
+  /// What following each kind of option did for you, by [optionKey].
+  final Map<String, HitRate> hitRates;
 }
 
 enum Confidence { tentative, likely, consistent }
@@ -243,6 +249,7 @@ class EngineOption {
     this.from,
     this.to,
     this.cupId,
+    this.hitRate,
   });
 
   final Variable variable;
@@ -266,7 +273,25 @@ class EngineOption {
   final Reason reason;
   final Confidence confidence;
 
+  /// What following this kind of option did for you, when known.
+  final HitRate? hitRate;
+
   String get ruleId => reason.ruleId;
+
+  /// The key its outcomes are counted under.
+  String get key => optionKey(ruleId, variable.name, towards);
+
+  EngineOption withHitRate(HitRate hit, Confidence confidence) => EngineOption(
+    variable: variable,
+    reason: reason,
+    confidence: confidence,
+    direction: direction,
+    towards: towards,
+    from: from,
+    to: to,
+    cupId: cupId,
+    hitRate: hit,
+  );
 
   Map<String, Object?> toJson() => {
     'variable': variable.name,
@@ -276,6 +301,8 @@ class EngineOption {
     'to': ?to,
     'cupId': ?cupId,
     'confidence': confidence.name,
+    if (hitRate case final h?)
+      'hitRate': {'followed': h.followed, 'better': h.better},
   };
 
   @override

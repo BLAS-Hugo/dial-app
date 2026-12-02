@@ -705,7 +705,7 @@ class _SavedStep extends StatelessWidget {
                   key: ValueKey('suggestion-$i'),
                   title: optionTitle(l10n, o, format),
                   reason: optionReason(l10n, o, catalog, locale),
-                  confidence: confidenceLabel(l10n, o.confidence),
+                  confidence: optionConfidence(l10n, o),
                   selected: chosen == i,
                   onTap: () => unawaited(c.choose(i)),
                 ),

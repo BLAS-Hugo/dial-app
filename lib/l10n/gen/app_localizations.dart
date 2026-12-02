@@ -1705,6 +1705,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New bag: starts from what worked for {beans}'**
   String startSimilarHint(String beans);
+
+  /// No description provided for @hitRateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'worked {better} of {followed} times for you'**
+  String hitRateLine(int better, int followed);
 }
 
 class _AppLocalizationsDelegate

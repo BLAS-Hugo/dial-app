@@ -4,5 +4,6 @@ library;
 
 export 'src/config.dart';
 export 'src/engine.dart';
+export 'src/hit_rates.dart';
 export 'src/last_doses.dart';
 export 'src/model.dart';

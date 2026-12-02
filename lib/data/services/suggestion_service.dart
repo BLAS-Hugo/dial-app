@@ -79,6 +79,11 @@ class SuggestionService {
       ),
       changedVariables: changedVariables,
       includeMilk: includeMilk(),
+      hitRates: {
+        for (final MapEntry(:key, :value)
+            in (await suggestions.hitRates()).entries)
+          key: HitRate(followed: value.followed, better: value.better),
+      },
     );
   }
 
