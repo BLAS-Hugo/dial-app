@@ -100,6 +100,8 @@ Milk drinks (B6): espresso cups have a Drink field (espresso by default); Milk, 
 
 Insights (C1, Insights tab): `StatTile`s for cups (home and café), coffee brewed (doses of home cups), beans tried (and roasters) and the average rating; "What you like best" ranks roasters, processes, varieties, countries and roast steps by mean rating once a group has 3 rated cups (a blend counts for each of its countries); "Recipes to brew again" lists the best recipe of each bean on each method with "Brew it"; the last 12 months as bars with this month's cups and grams. Left-out and deleted cups count nowhere. Logic in `lib/domain/insights/insights.dart`, read by `InsightsService`.
 
+New-bag priors (C2): a bag's first cup on a method offers a "Similar beans" start (the default when there is no suggestion or last cup). Beans compare on roast step, process (same family scores 0.6), countries and varieties (Jaccard) and roaster, weighted 0.3 / 0.25 / 0.2 / 0.1 / 0.15 and scaled by how much is known; decaf against caf halves it. The 3 most similar past beans from 0.4 up give their reference cup on that method (best recipe, else best cup from 3.5), and the recipe start moves towards their similarity-weighted mean by Σs / (Σs + 1). Grind only reads cups from the same grinder. The hint names the beans. Logic in `lib/domain/beans/similarity.dart`, read by `PriorService`.
+
 Next: `FlavourWheel` (radial).
 
 ## Platform behaviours

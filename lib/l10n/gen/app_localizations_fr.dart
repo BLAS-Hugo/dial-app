@@ -1044,4 +1044,12 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0 · $grams';
   }
+
+  @override
+  String get startSimilar => 'Cafés proches';
+
+  @override
+  String startSimilarHint(String beans) {
+    return 'Nouveau sachet : part de ce qui a marché pour $beans';
+  }
 }

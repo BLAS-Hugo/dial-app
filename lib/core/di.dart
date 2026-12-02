@@ -14,6 +14,7 @@ import '../data/services/backup_service.dart';
 import '../data/services/cup_log_service.dart';
 import '../data/services/file_gateway.dart';
 import '../data/services/insights_service.dart';
+import '../data/services/prior_service.dart';
 import '../data/services/last_dose_service.dart';
 import '../data/services/suggestion_service.dart';
 import '../domain/catalog/seed_catalog.dart';
@@ -61,6 +62,7 @@ void setupLocator({AppDatabase? database, SeedCatalog? catalog}) {
       () => LastDoseService(getIt(), getIt(), getIt(), getIt()),
     )
     ..registerLazySingleton(() => InsightsService(getIt()))
+    ..registerLazySingleton(() => PriorService(getIt(), getIt()))
     ..registerLazySingleton(
       () => SuggestionService(
         engine: getIt(),

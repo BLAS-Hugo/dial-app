@@ -1027,4 +1027,12 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 · $grams';
   }
+
+  @override
+  String get startSimilar => 'Similar beans';
+
+  @override
+  String startSimilarHint(String beans) {
+    return 'New bag: starts from what worked for $beans';
+  }
 }

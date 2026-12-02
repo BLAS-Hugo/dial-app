@@ -1,5 +1,7 @@
 import 'package:dial/app.dart';
+import 'package:dial/core/db/app_database.dart';
 import 'package:dial/core/di.dart';
+import 'package:dial/data/repositories/cups_repository.dart';
 import 'package:dial/data/seed/seed_importer.dart';
 import 'package:dial/data/services/backup_service.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
@@ -9,6 +11,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../test/fixtures/insights_journal.dart';
+import '../test/fixtures/prior_beans.dart';
 import 'support.dart';
 
 /// Phase C flows (learn) on a real device, with the on-device database
@@ -59,5 +62,46 @@ void main() {
       150,
       scrollable: list,
     );
+  });
+
+  testWidgets('a new bag of a similar bean starts from the right recipe', (
+    tester,
+  ) async {
+    await getIt<BackupService>().wipe();
+    await getIt<SeedImporter>().run(getIt<SeedCatalog>());
+    final seed = await seedPriorBeans();
+    await tester.pumpWidget(const DialApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Log a cup'));
+    await tester.pumpAndSettle();
+    final v60 = find.byKey(const ValueKey('method-v60'));
+    await waitFor(tester, v60);
+    await tester.tap(v60);
+    await tester.pumpAndSettle();
+    final chip = find.byKey(const ValueKey('start-similar'));
+    await waitFor(tester, chip);
+    expect(tester.widget<ChoiceChip>(chip).selected, isTrue);
+    expect(
+      find.text('New bag: starts from what worked for Kenya'),
+      findsOneWidget,
+    );
+
+    for (final key in ['log-next', 'log-save']) {
+      final f = find.byKey(ValueKey(key));
+      await waitFor(tester, f);
+      await tester.ensureVisible(f);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+    await waitFor(tester, find.byKey(const ValueKey('log-save')), gone: true);
+
+    final cup = (await getIt<CupsRepository>().all()).singleWhere(
+      (c) => c.bagId == seed.newBag.id,
+    );
+    expect(cup.startKind, StartKind.similar);
+    expect(cup.doseG, 15.4);
+    expect(cup.waterOrYieldG, 252);
   });
 }

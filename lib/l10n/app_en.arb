@@ -717,5 +717,14 @@
         "type": "String"
       }
     }
+  },
+  "startSimilar": "Similar beans",
+  "startSimilarHint": "New bag: starts from what worked for {beans}",
+  "@startSimilarHint": {
+    "placeholders": {
+      "beans": {
+        "type": "String"
+      }
+    }
   }
 }

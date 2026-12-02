@@ -6,6 +6,7 @@ import 'package:signals/signals.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/di.dart';
 import '../../../core/settings/settings_store.dart';
+import '../../../data/services/prior_service.dart';
 import '../../../data/repositories/bags_repository.dart';
 import '../../../data/repositories/beans_repository.dart';
 import '../../../data/repositories/catalog_repositories.dart';
@@ -19,6 +20,7 @@ import '../../../domain/cups/cup_values.dart';
 import '../../../domain/cups/prefill.dart';
 import '../../../domain/cups/start_points.dart';
 import '../../../domain/methods/method_form.dart';
+import '../../../domain/methods/variable_def.dart';
 import '../../../domain/recipes/pour_guide.dart';
 import '../../../domain/tasting/tasting.dart';
 
@@ -31,6 +33,7 @@ class StartOption {
     this.recipe,
     this.best,
     this.payload,
+    this.similarTo = const [],
   });
 
   final StartKind kind;
@@ -43,6 +46,10 @@ class StartOption {
 
   /// The suggestion's stored option.
   final Map<String, dynamic>? payload;
+
+  /// Names of the beans a [StartKind.similar] start came from, most
+  /// similar first.
+  final List<String> similarTo;
 }
 
 /// A bag offered in the "what" step.
@@ -307,6 +314,7 @@ class LogCupController {
         ? pick(StartKind.recipe)!
         : pick(StartKind.suggestion) ??
               pick(StartKind.last) ??
+              pick(StartKind.similar) ??
               pick(StartKind.recipe) ??
               list.last;
     _prefill = Prefill(first.values, first.kind, startRefId: first.refId);
@@ -387,6 +395,9 @@ class LogCupController {
             recipe: theRecipe,
             guide: brew?.recipe.id == theRecipe.id ? brew?.guide : null,
           );
+    final similar = bag == null || bagCups.isNotEmpty
+        ? null
+        : await _similarStart(bag, m, f, (fromRecipe ?? base()).values);
     return [
       if (best != null)
         StartOption(
@@ -405,8 +416,55 @@ class LogCupController {
           recipe: theRecipe,
         ),
       ?suggestion,
+      ?similar,
       StartOption(StartKind.blank, base().values),
     ];
+  }
+
+  /// A new bag's start: [base] (the recipe, else blank) moved towards
+  /// what worked for the most similar past beans on [m].
+  Future<StartOption?> _similarStart(
+    String bagId,
+    MethodDefinition m,
+    MethodForm f,
+    Map<String, Object?> base,
+  ) async {
+    final bag = bags.value.where((b) => b.bag.id == bagId).firstOrNull?.bag;
+    if (bag == null) return null;
+    final dose = byRole(f.variables, 'dose');
+    final out = byRole(f.variables, 'yield') ?? byRole(f.variables, 'water');
+    final grind = byRole(f.variables, 'grind');
+    VariableDef? byKey(String key) =>
+        f.variables.where((v) => v.key == key).firstOrNull;
+    final grinder = byKey('grinder');
+    final temp = byKey('temp_c');
+    double? numOf(VariableDef? v) => (base[v?.key] as num?)?.toDouble();
+    final prior = await getIt<PriorService>().startFor(
+      bag,
+      m.id,
+      defaultDoseG: numOf(dose),
+      defaultOutG: numOf(out),
+      defaultGrind: numOf(grind)?.round(),
+      defaultTempC: numOf(temp),
+      grinderId: base[grinder?.key] as String?,
+    );
+    if (prior == null) return null;
+    final names = [
+      for (final r in prior.refs)
+        (await getIt<BeansRepository>().byId(r.beanId))?.name ?? '',
+    ];
+    return StartOption(
+      StartKind.similar,
+      {
+        ...base,
+        if (dose != null && prior.doseG != null) dose.key: prior.doseG,
+        if (out != null && prior.outG != null) out.key: prior.outG,
+        if (grind != null && prior.grind != null) grind.key: prior.grind,
+        if (temp != null && prior.tempC != null) temp.key: prior.tempC,
+      },
+      refId: prior.refs.first.cupId,
+      similarTo: names,
+    );
   }
 
   /// Starts the brew over from [option]: its values, and the baseline the
