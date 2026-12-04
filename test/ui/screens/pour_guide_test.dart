@@ -67,7 +67,8 @@ void main() {
 
     expect(find.text('Recipes'), findsWidgets);
     expect(find.text('Double bloom + single pour'), findsOneWidget);
-    expect(find.text('4:6 (five pours)'), findsOneWidget);
+    expect(find.text("Tetsu Kasuya's 4:6"), findsOneWidget);
+    expect(find.textContaining('James Hoffmann · 1:16.7'), findsNWidgets(2));
     expect(find.text('Closed steep, then open'), findsNothing);
 
     await t.tap(find.byKey(const ValueKey('recipes-method-switch')));
@@ -125,6 +126,81 @@ void main() {
     await t.scrollUntilVisible(release, 100);
     expect(release, findsOneWidget);
     expect(find.text('Préparer avec cette recette'), findsOneWidget);
+  });
+
+  /// The guide's page scroller (the source links scroll on their own).
+  final page = find
+      .descendant(of: find.byType(ListView), matching: find.byType(Scrollable))
+      .first;
+
+  testDialWidgets('a named recipe opens at its published water, credited', (
+    t,
+  ) async {
+    await seed(t);
+    await openRecipes(t);
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('recipe-v60_hoffmann_ultimate')),
+      100,
+    );
+    await t.tap(find.byKey(const ValueKey('recipe-v60_hoffmann_ultimate')));
+    await t.pumpAndSettle();
+
+    expect(find.text("James Hoffmann's Ultimate V60"), findsWidgets);
+    expect(find.text('By James Hoffmann'), findsOneWidget);
+    expect(
+      find.text('As published: 30 g of coffee, 500 g of water at 100 °C'),
+      findsOneWidget,
+    );
+    expect(find.text('Grind: Medium-fine'), findsOneWidget);
+    expect(
+      find.text('https://www.youtube.com/watch?v=AI4ynXzkSQo'),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('recipe-needs-temp-control')),
+      findsNothing,
+    );
+    // Opens at the published 500 g, not the V60 default of 250 g.
+    expect(find.text('29.9 g of coffee'), findsOneWidget);
+    await t.scrollUntilVisible(find.text('to 300 g'), 100, scrollable: page);
+    expect(find.text('to 300 g'), findsOneWidget);
+  });
+
+  testDialWidgets('a temperature-changing recipe warns, in French', (t) async {
+    await seed(t);
+    await openRecipes(t, locale: const Locale('fr'));
+    await t.tap(find.byKey(const ValueKey('recipes-method-switch')));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('recipe-switch_hedrick_gong_fu')),
+      100,
+    );
+    await t.tap(find.byKey(const ValueKey('recipe-switch_hedrick_gong_fu')));
+    await t.pumpAndSettle();
+
+    expect(find.text('Par Lance Hedrick'), findsOneWidget);
+    expect(
+      find.text('Recette d’origine : 15 g de café, 250 g d’eau à 75 → 90 °C'),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('recipe-needs-temp-control')),
+      findsOneWidget,
+    );
+    await t.scrollUntilVisible(
+      find.text('L’eau d’abord (75 °C)'),
+      100,
+      scrollable: page,
+    );
+    expect(find.text('L’eau d’abord (75 °C)'), findsOneWidget);
+  });
+
+  testDialWidgets('generic templates show no source', (t) async {
+    await seed(t);
+    await openRecipes(t);
+    await t.tap(find.text('Double bloom + single pour'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('recipe-source')), findsNothing);
   });
 
   testDialWidgets('brew with this recipe opens the log with its values', (

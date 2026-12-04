@@ -2113,6 +2113,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{add} g → {to} g'**
   String brewPourTo(String add, String to);
+
+  /// No description provided for @recipeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {author}'**
+  String recipeBy(String author);
+
+  /// No description provided for @recipeAsPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'As published: {dose} g of coffee, {water} g of water at {temp}'**
+  String recipeAsPublished(String dose, String water, String temp);
+
+  /// No description provided for @recipeGrind.
+  ///
+  /// In en, this message translates to:
+  /// **'Grind: {grind}'**
+  String recipeGrind(String grind);
+
+  /// No description provided for @recipeNeedsTempControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes the water temperature mid-brew: needs a temperature-controlled kettle.'**
+  String get recipeNeedsTempControl;
+
+  /// No description provided for @recipeSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get recipeSource;
+
+  /// No description provided for @recipeTranscribedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps from'**
+  String get recipeTranscribedFrom;
 }
 
 class _AppLocalizationsDelegate

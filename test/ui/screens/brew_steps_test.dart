@@ -69,6 +69,30 @@ void main() {
     await tap(t, find.byKey(const ValueKey('log-next')));
   }
 
+  testDialWidgets("a named recipe's steps keep its names: Hoffmann 1 cup", (
+    t,
+  ) async {
+    await seed(t);
+    getIt<SettingsStore>().locale.value = const Locale('en');
+    await t.pumpWidget(const DialApp());
+    await t.pumpAndSettle();
+    await tap(t, find.text('Gear'));
+    await tap(t, find.byKey(const ValueKey('open-recipes')));
+    await tap(t, find.byKey(const ValueKey('recipe-v60_hoffmann_1cup')));
+    expect(find.text('By James Hoffmann'), findsOneWidget);
+    expect(find.text('15 g of coffee'), findsOneWidget);
+    await tap(t, find.byKey(const ValueKey('guide-brew')));
+    await tap(t, find.byKey(const ValueKey('log-next')));
+
+    expect(find.byKey(const ValueKey('brew-steps')), findsOneWidget);
+    expect(find.text('Bloom, then swirl'), findsOneWidget);
+    expect(find.text('+50 g → 50 g'), findsOneWidget);
+    expect(find.text('Pour 4'), findsOneWidget);
+    expect(find.text('+50 g → 250 g'), findsOneWidget);
+    await t.ensureVisible(find.text('Gentle swirl'));
+    expect(find.text('Gentle swirl'), findsOneWidget);
+  });
+
   testDialWidgets('V60: the default recipe as steps, then the result', (
     t,
   ) async {

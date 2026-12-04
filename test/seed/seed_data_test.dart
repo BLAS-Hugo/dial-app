@@ -126,4 +126,39 @@ void main() {
       expect(lastPour, total, reason: '${recipe['code']} must end at 100%');
     }
   });
+
+  test('named recipes credit a source and match their published numbers', () {
+    final named = [
+      for (final r in _items(_load('recipes')['items']))
+        if (r['source'] != null) r,
+    ];
+    expect(named.length, greaterThanOrEqualTo(6));
+    for (final r in named) {
+      final code = r['code'];
+      final source = r['source'] as Map<String, dynamic>;
+      expect(source['author'], isA<String>(), reason: '$code');
+      expect(source['title'], isA<String>(), reason: '$code');
+      for (final key in ['url', 'via']) {
+        if (source[key] == null) continue;
+        final url = Uri.parse(source[key] as String);
+        expect(url.scheme, 'https', reason: '$code $key');
+        expect(url.host, isNotEmpty, reason: '$code $key');
+      }
+      final original = r['original'] as Map<String, dynamic>;
+      final dose = (original['doseG'] as num).toDouble();
+      final water = (original['waterG'] as num).toDouble();
+      expect(
+        water / dose,
+        closeTo((r['ratio'] as num).toDouble(), 0.1),
+        reason: '$code: ratio must match the published dose and water',
+      );
+      final temps = original['tempC'] as List;
+      expect(temps, isNotEmpty, reason: '$code');
+      expect(
+        temps.every((t) => t is num && t >= 60 && t <= 100),
+        isTrue,
+        reason: '$code',
+      );
+    }
+  });
 }
