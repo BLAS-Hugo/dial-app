@@ -93,7 +93,8 @@ void main() {
       findsOneWidget,
     );
 
-    for (final key in ['log-next', 'log-next', 'log-save']) {
+    // Recipe, pour steps, result, then save.
+    for (final key in ['log-next', 'log-next', 'log-next', 'log-save']) {
       final f = find.byKey(ValueKey(key));
       await waitFor(tester, f);
       await tester.ensureVisible(f);
@@ -169,7 +170,8 @@ void main() {
     await reveal(rinsed);
     await tester.tap(rinsed);
     await tester.pumpAndSettle();
-    for (final key in ['log-next', 'log-next', 'log-save']) {
+    // Recipe, pour steps, result, then save.
+    for (final key in ['log-next', 'log-next', 'log-next', 'log-save']) {
       final f = find.byKey(ValueKey(key));
       await reveal(f);
       await tester.tap(f);
@@ -207,7 +209,7 @@ void main() {
       (_) {},
     );
     await tester.pumpAndSettle();
-    await waitFor(tester, find.text('Step 2 of 4'));
+    await waitFor(tester, find.text('Step 2 of 5'));
     // On the Belleville Kenya bag and its V60, from its last cup: 16 g to
     // 256 g (the newest bag would start from 15.4 g, see above).
     expect(find.text('V60'), findsWidgets);

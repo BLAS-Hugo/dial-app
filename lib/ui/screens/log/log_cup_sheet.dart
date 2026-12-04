@@ -11,6 +11,7 @@ import '../../../core/format/duration.dart';
 import '../../../data/services/suggestion_service.dart';
 import '../../../domain/methods/variable_def.dart';
 import '../../../core/di.dart';
+import '../../../core/screen_awake_gateway.dart';
 import '../../../core/settings/settings_store.dart';
 import '../../../domain/catalog/catalog_item.dart';
 import '../../../domain/catalog/localized_text.dart';
@@ -19,7 +20,9 @@ import '../../../domain/cups/cup_values.dart';
 import '../../../domain/recipes/pour_guide.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../../theme/adaptive.dart';
+import '../../../theme/dial_text.dart';
 import '../../../theme/dial_tokens.dart';
+import '../../components/brew_steps_list.dart';
 import '../../components/catalog_picker.dart';
 import '../../components/inputs/bean_rating_input.dart';
 import '../../components/inputs/attribute_scale.dart';
@@ -28,6 +31,7 @@ import '../../components/inputs/more_section.dart';
 import '../../components/inputs/step_header.dart';
 import '../../components/inputs/value_tile.dart';
 import '../../components/method_form/method_form_view.dart';
+import '../../components/method_form/variable_display.dart';
 import '../../components/tasting/compare_panel.dart';
 import '../../components/suggestion_card.dart';
 import '../recipes/pour_guide_screen.dart' show recipeLabel;
@@ -176,6 +180,7 @@ class _LogCupSheetState extends State<LogCupSheet> {
           : switch (c.step.value) {
               LogCupController.whatStep => _WhatStep(c: c),
               LogCupController.recipeStep => _BrewStep(c: c),
+              LogCupController.guideStep => _GuideStep(c: c),
               LogCupController.resultStep => _ResultStep(c: c),
               LogCupController.tasteStep => _TasteStep(c: c, onSave: _save),
               _ => _SavedStep(c: c),
@@ -397,7 +402,89 @@ class _BrewStep extends StatelessWidget {
   }
 }
 
-/// Step 3: what the brew actually did, against the recipe's targets. The
+/// Step 3: the pours of the recipe, to follow on the scale's own timer:
+/// dose and grind, then each step's start time, water to add and scale
+/// reading. Read-only; the screen stays on while it is open.
+class _GuideStep extends StatefulWidget {
+  const _GuideStep({required this.c});
+
+  final LogCupController c;
+
+  @override
+  State<_GuideStep> createState() => _GuideStepState();
+}
+
+class _GuideStepState extends State<_GuideStep> {
+  @override
+  void initState() {
+    super.initState();
+    unawaited(getIt<ScreenAwakeGateway>().keepOn());
+  }
+
+  @override
+  void dispose() {
+    unawaited(getIt<ScreenAwakeGateway>().release());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      SignalBuilder(builder: (context) => _build(context));
+
+  Widget _build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final c = widget.c;
+    final plan = c.brewPlan.value;
+    final form = c.form.value!;
+    final summary = [
+      for (final role in const ['dose', 'water', 'ratio', 'grind'])
+        if (byRole(form.variables, role) case final v?)
+          ?displayVariable(context, form, v, c.values.value),
+    ];
+    return _StepScaffold(
+      c: c,
+      title: l10n.logStepBrew,
+      button: FilledButton(
+        key: const ValueKey('log-next'),
+        onPressed: () => unawaited(c.next()),
+        child: Text(l10n.next),
+      ),
+      children: [
+        if (summary.isNotEmpty) ...[
+          Text(
+            summary.join(' · '),
+            key: const ValueKey('brew-summary'),
+            style: theme.textTheme.bodyMedium?.tabular.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: DialSpace.l),
+        ],
+        if (plan != null)
+          BrewStepsList(key: const ValueKey('brew-steps'), plan: plan),
+        if (plan?.targetS case final target?)
+          Padding(
+            padding: const EdgeInsets.only(top: DialSpace.s),
+            child: Row(
+              children: [
+                Icon(Icons.flag_outlined, size: 18, color: scheme.secondary),
+                const SizedBox(width: DialSpace.s),
+                Text(
+                  l10n.brewFinishBy(formatSeconds(target)),
+                  key: const ValueKey('brew-finish'),
+                  style: theme.textTheme.bodyMedium,
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Step 4: what the brew actually did, against the recipe's targets. The
 /// live line under the tiles says how far off it ran.
 class _ResultStep extends StatelessWidget {
   const _ResultStep({required this.c});

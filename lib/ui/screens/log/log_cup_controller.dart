@@ -21,6 +21,7 @@ import '../../../domain/cups/prefill.dart';
 import '../../../domain/cups/start_points.dart';
 import '../../../domain/methods/method_form.dart';
 import '../../../domain/methods/variable_def.dart';
+import '../../../domain/recipes/brew_plan.dart';
 import '../../../domain/recipes/pour_guide.dart';
 import '../../../domain/tasting/tasting.dart';
 
@@ -68,9 +69,11 @@ class BagChoice {
 }
 
 /// State of the log-a-cup flow. Step 1 picks the bag and method, step 2
-/// sets the recipe (or the café details) with its targets, step 3 records
-/// what the brew actually did (yield, time), step 4 the tasting. Methods
-/// without result variables, and café cups, skip step 3.
+/// sets the recipe (or the café details) with its targets, step 3 guides
+/// the pours (bloom, pours, valve) with a clock, step 4 records what the
+/// brew actually did (yield, time), step 5 the tasting. Methods without
+/// pours to guide skip step 3, and so does editing a cup; methods without
+/// result variables, and café cups, skip step 4.
 class LogCupController {
   LogCupController({DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
@@ -112,9 +115,10 @@ class LogCupController {
 
   static const whatStep = 1;
   static const recipeStep = 2;
-  static const resultStep = 3;
-  static const tasteStep = 4;
-  static const savedStep = 5;
+  static const guideStep = 3;
+  static const resultStep = 4;
+  static const tasteStep = 5;
+  static const savedStep = 6;
 
   /// The result variables of the method on screen ([isResult]): espresso
   /// yield and time, filter time.
@@ -138,13 +142,39 @@ class LogCupController {
   /// Café cups and methods without results have no result step.
   late final hasResultStep = computed(() => results.value.isNotEmpty);
 
-  /// Steps shown in the header: 4 with a result step, 3 without.
-  late final totalSteps = computed(() => hasResultStep.value ? 4 : 3);
+  /// The guided pours of the recipe on screen; null for methods without
+  /// pours to guide, café cups and when editing a logged cup.
+  late final brewPlan = computed(() {
+    final f = form.value;
+    if (f == null || isCafe.value || _editing.value) return null;
+    return brewPlanFor(
+      variables: f.visible(values.value),
+      values: values.value,
+      recipe: start.value?.recipe,
+    );
+  });
+
+  late final hasGuideStep = computed(() => brewPlan.value != null);
+
+  /// The steps of this flow, in order (the saved step is not counted).
+  late final _flow = computed(
+    () => [
+      whatStep,
+      recipeStep,
+      if (hasGuideStep.value) guideStep,
+      if (hasResultStep.value) resultStep,
+      tasteStep,
+    ],
+  );
+
+  /// Steps shown in the header.
+  late final totalSteps = computed(() => _flow.value.length);
 
   /// Position of the current step in the header.
-  late final stepNumber = computed(
-    () => step.value == tasteStep && !hasResultStep.value ? 3 : step.value,
-  );
+  late final stepNumber = computed(() {
+    final i = _flow.value.indexOf(step.value);
+    return i < 0 ? step.value : i + 1;
+  });
 
   /// Step 2: where the brew can start from, the one in use, and what the
   /// brew changed since.
@@ -179,7 +209,14 @@ class LogCupController {
   MethodDefinition? _cafe;
 
   /// The cup being edited; null when logging a new one.
-  Cup? editing;
+  Cup? get editing => _editingCup;
+  set editing(Cup? cup) {
+    _editingCup = cup;
+    _editing.value = cup != null;
+  }
+
+  Cup? _editingCup;
+  final _editing = signal<bool>(false);
 
   /// "Brew with this recipe": the recipe and its resolved guide. Kept
   /// while the flow is open, so picking another bag keeps the recipe.
@@ -291,7 +328,7 @@ class LogCupController {
       );
       venueName.value = venue?.name ?? '';
       tasting.value = taste;
-      step.value = 2;
+      step.value = recipeStep;
       loading.value = false;
     });
   }
@@ -580,10 +617,11 @@ class LogCupController {
     }
   }
 
-  void back() => step.value = switch (step.value) {
-    tasteStep when !hasResultStep.value => recipeStep,
-    final s => s - 1,
-  };
+  void back() {
+    final flow = _flow.value;
+    final i = flow.indexOf(step.value);
+    if (i > 0) step.value = flow[i - 1];
+  }
 
   /// Problems with the results as they will be saved: within range.
   Map<String, String> _validateActuals() {
@@ -593,11 +631,19 @@ class LogCupController {
     return {for (final v in results.value) v.key: ?ranges[v.key]};
   }
 
-  /// Validates the current step and moves on: recipe → result → taste.
+  /// Validates the current step and moves on: recipe → guide → result →
+  /// taste.
   /// False when invalid.
   Future<bool> next() async {
     final f = form.value;
     if (f == null) return false;
+    if (step.value == guideStep) {
+      if (hasResultStep.value) {
+        step.value = resultStep;
+        return true;
+      }
+      return _toTaste();
+    }
     if (step.value == resultStep) {
       final problems = _validateActuals();
       if (problems.isNotEmpty) {
@@ -610,6 +656,10 @@ class LogCupController {
     if (problems.isNotEmpty) {
       errors.value = problems;
       return false;
+    }
+    if (hasGuideStep.value) {
+      step.value = guideStep;
+      return true;
     }
     if (hasResultStep.value) {
       step.value = resultStep;
@@ -743,6 +793,10 @@ class LogCupController {
     }
     changeCount.dispose();
     stepNumber.dispose();
+    _flow.dispose();
+    hasGuideStep.dispose();
+    brewPlan.dispose();
+    _editing.dispose();
     measured.dispose();
     totalSteps.dispose();
     hasResultStep.dispose();

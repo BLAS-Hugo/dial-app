@@ -55,13 +55,30 @@ Future<void> eventually(Future<bool> Function() check) async {
   }
 }
 
-/// Steps over the log flow's result step, keeping the recipe's targets,
-/// when the method has one. Waits for the step after the recipe first: the
-/// result step, else the taste step (café cups) or a validation error.
+/// Steps over the log flow's guided brew step and result step,
+/// keeping the recipe's targets, when the method has them. Waits for the
+/// step after the recipe first: the guide or result step, else the taste
+/// step (café cups) or a validation error.
 Future<void> passResult(WidgetTester t) async {
+  final guide = find.byKey(const ValueKey('brew-steps'));
   final result = find.byKey(const ValueKey('result-hint'));
   final save = find.byKey(const ValueKey('log-save'));
   final end = DateTime.now().add(const Duration(seconds: 5));
+  while (guide.evaluate().isEmpty &&
+      result.evaluate().isEmpty &&
+      save.evaluate().isEmpty) {
+    if (DateTime.now().isAfter(end)) return;
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await t.pump();
+  }
+  await t.pumpAndSettle();
+  if (guide.evaluate().isNotEmpty) {
+    final next = find.byKey(const ValueKey('log-next'));
+    await t.ensureVisible(next);
+    await t.pumpAndSettle();
+    await t.tap(next);
+    await t.pumpAndSettle();
+  }
   while (result.evaluate().isEmpty && save.evaluate().isEmpty) {
     if (DateTime.now().isAfter(end)) return;
     await Future<void>.delayed(const Duration(milliseconds: 100));

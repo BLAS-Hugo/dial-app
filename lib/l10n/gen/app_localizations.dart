@@ -2041,6 +2041,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The taste agrees ({signal})'**
   String reasonTasteAgrees(String signal);
+
+  /// No description provided for @logStepBrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Brew'**
+  String get logStepBrew;
+
+  /// No description provided for @brewFinishBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim to finish by {time}'**
+  String brewFinishBy(String time);
+
+  /// No description provided for @brewStepBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom'**
+  String get brewStepBloom;
+
+  /// No description provided for @brewStepPour.
+  ///
+  /// In en, this message translates to:
+  /// **'Pour {n}'**
+  String brewStepPour(String n);
+
+  /// No description provided for @brewOpenValve.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the valve'**
+  String get brewOpenValve;
+
+  /// No description provided for @brewCloseValve.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the valve'**
+  String get brewCloseValve;
+
+  /// No description provided for @brewStir.
+  ///
+  /// In en, this message translates to:
+  /// **'Stir'**
+  String get brewStir;
+
+  /// No description provided for @brewSwirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Swirl'**
+  String get brewSwirl;
+
+  /// No description provided for @brewSwirlAndStir.
+  ///
+  /// In en, this message translates to:
+  /// **'Swirl and stir'**
+  String get brewSwirlAndStir;
+
+  /// No description provided for @brewValveOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Valve open'**
+  String get brewValveOpen;
+
+  /// No description provided for @brewValveClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Valve closed'**
+  String get brewValveClosed;
+
+  /// No description provided for @brewPourTo.
+  ///
+  /// In en, this message translates to:
+  /// **'+{add} g → {to} g'**
+  String brewPourTo(String add, String to);
 }
 
 class _AppLocalizationsDelegate
