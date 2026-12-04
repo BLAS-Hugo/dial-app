@@ -95,7 +95,7 @@ void main() {
   }
 
   testDialWidgets(
-    'V60 in 5 taps: log, V60, next, next, save; the dose leaves the bag',
+    'V60 in 6 taps: log, V60, next, next, next, save; the dose leaves the bag',
     (t) async {
       final [bag] = await seed(t);
       await openApp(t);
@@ -109,13 +109,16 @@ void main() {
       expect(find.text('1.40'), findsOneWidget);
       expect(find.text('3:30'), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('log-next')));
+      // The pour steps: one tap on.
+      expect(find.byKey(const ValueKey('brew-steps')), findsOneWidget);
+      await tap(t, find.byKey(const ValueKey('log-next')));
       // The result starts on the recipe's targets: one tap when on target.
       expect(find.text('What did you get?'), findsOneWidget);
       expect(find.text('Target 3:30'), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('log-next')));
       await tap(t, find.byKey(const ValueKey('log-save')));
 
-      expect(taps, 5);
+      expect(taps, 6);
       expect(find.text('Cup logged'), findsOneWidget);
       final cup = (await db(t, getIt<CupsRepository>().all)).single;
       expect(cup.bagId, bag.id);

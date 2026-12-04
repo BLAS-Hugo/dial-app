@@ -12,6 +12,7 @@ import 'package:dial/data/seed/seed_importer.dart';
 import 'package:dial/data/services/cup_log_service.dart';
 import 'package:dial/domain/catalog/seed_catalog.dart';
 import 'package:dial/domain/methods/variable_def.dart';
+import 'package:dial/domain/recipes/brew_plan.dart';
 import 'package:dial/domain/tasting/tasting.dart';
 import 'package:dial/ui/screens/log/log_cup_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -239,6 +240,64 @@ void main() {
       expect(c.stepNumber.value, 3);
       c.back();
       expect(c.step.value, LogCupController.recipeStep);
+      c.dispose();
+    });
+  });
+
+  group('pour steps', () {
+    late MethodDefinition v60;
+    setUp(() async {
+      v60 = (await getIt<MethodsRepository>().byCode('v60'))!;
+    });
+
+    test('pour-over goes recipe → steps → result → taste', () async {
+      final c = LogCupController(clock: () => now);
+      await c.load();
+      await c.pickMethod(v60);
+      c.setValue('grind_setting', 90);
+      expect(c.hasGuideStep.value, isTrue);
+      expect(c.totalSteps.value, 5);
+      final plan = c.brewPlan.value!;
+      expect(plan.steps.first.kind, BrewStepKind.bloom);
+      expect(plan.steps.last.toG, c.values.value['water_g']);
+
+      expect(await c.next(), isTrue, reason: '${c.errors.value}');
+      expect(c.step.value, LogCupController.guideStep);
+      expect(c.stepNumber.value, 3);
+      expect(await c.next(), isTrue);
+      expect(c.step.value, LogCupController.resultStep);
+      expect(c.stepNumber.value, 4);
+      c.back();
+      expect(c.step.value, LogCupController.guideStep);
+      c.back();
+      expect(c.step.value, LogCupController.recipeStep);
+      c.dispose();
+    });
+
+    test('the steps follow the recipe page', () async {
+      final c = LogCupController(clock: () => now);
+      await c.load();
+      await c.pickMethod(v60);
+      c.setValue('bloom_water_g', 50.0);
+      expect(c.brewPlan.value!.steps.first.toG, 50);
+      c.dispose();
+    });
+
+    test('editing a logged cup skips the steps', () async {
+      final c = LogCupController(clock: () => now);
+      await c.startFrom(first, edit: true);
+      expect(c.hasGuideStep.value, isFalse);
+      expect(c.totalSteps.value, 4);
+      c.dispose();
+    });
+
+    test('espresso has no pour steps', () async {
+      final c = LogCupController(clock: () => now);
+      await c.load();
+      await c.pickMethod(
+        (await getIt<MethodsRepository>().byCode('espresso'))!,
+      );
+      expect(c.hasGuideStep.value, isFalse);
       c.dispose();
     });
   });

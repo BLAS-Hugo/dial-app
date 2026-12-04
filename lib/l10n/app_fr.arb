@@ -323,5 +323,17 @@
   "suggestYieldTarget": "Arrêter aux {grams} g de la recette",
   "reasonYieldOff": "{actual} g obtenus pour {target} g visés",
   "reasonFlowOff": "{actual} pour environ {expected} attendu à ce rendement",
-  "reasonTasteAgrees": "Le goût confirme ({signal})"
+  "reasonTasteAgrees": "Le goût confirme ({signal})",
+  "logStepBrew": "Infusion",
+  "brewFinishBy": "Visez une fin à {time}",
+  "brewStepBloom": "Bloom",
+  "brewStepPour": "Versement {n}",
+  "brewOpenValve": "Ouvrir la valve",
+  "brewCloseValve": "Fermer la valve",
+  "brewStir": "Remuer",
+  "brewSwirl": "Faire tourner",
+  "brewSwirlAndStir": "Faire tourner et remuer",
+  "brewValveOpen": "Valve ouverte",
+  "brewValveClosed": "Valve fermée",
+  "brewPourTo": "+{add} g → {to} g"
 }

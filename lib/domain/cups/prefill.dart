@@ -31,7 +31,7 @@ double _snap(double value, double? step) {
 ///    water, time, bloom and phases for [recipe];
 /// 2. otherwise the last cup of this bag with this method, as is;
 /// 3. otherwise method defaults shaped by [recipe] (ratio, time,
-///    agitation, Switch phases), the grinder and `rememberLast` values of
+///    agitation, bloom and pour count, Switch phases), the grinder and `rememberLast` values of
 ///    the last cup with this method, the last paper and water, and the
 ///    grinder's seeded setting for the method family.
 Prefill prefill({
@@ -71,9 +71,21 @@ Prefill prefill({
     if (agitation != null && recipe.agitation != null) {
       values[agitation.key] = recipe.agitation;
     }
+    final water = (values[out?.key] as num?)?.toDouble();
     for (final v in vars.where((v) => v.type == VarType.phaseList)) {
-      final water = (values[out?.key] as num?)?.toDouble();
       values[v.key] = resolveValvePhases(recipe.phasesJson, doseG, water);
+    }
+    if (doseG != null && water != null && doseG > 0) {
+      _applyBloom(
+        values,
+        vars,
+        PourGuide.resolve(
+          ratio: water / doseG,
+          waterG: water,
+          doseG: doseG,
+          phases: parsePhases(recipe.phasesJson),
+        ),
+      );
     }
   }
 
@@ -144,14 +156,24 @@ void _applyGuide(
   if (agitation != null && recipe.agitation != null) {
     values[agitation.key] = recipe.agitation;
   }
+  _applyBloom(values, vars, guide);
+  for (final v in vars.where((v) => v.type == VarType.phaseList)) {
+    values[v.key] = guide.valvePhases();
+  }
+}
+
+/// Writes a guide's bloom water and time and its pour count, for the
+/// methods that have those fields (pour-over).
+void _applyBloom(
+  Map<String, Object?> values,
+  List<VariableDef> vars,
+  PourGuide guide,
+) {
   final keys = {for (final v in vars) v.key};
   if (keys.contains('bloom_water_g')) values['bloom_water_g'] = guide.bloomG;
   if (keys.contains('bloom_time_s')) values['bloom_time_s'] = guide.bloomTimeS;
   if (keys.contains('pour_count') && guide.pours.isNotEmpty) {
     values['pour_count'] = guide.pourCountAfterBloom;
-  }
-  for (final v in vars.where((v) => v.type == VarType.phaseList)) {
-    values[v.key] = guide.valvePhases();
   }
 }
 

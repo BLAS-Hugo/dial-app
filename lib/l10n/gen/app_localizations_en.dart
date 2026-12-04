@@ -1245,4 +1245,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String reasonTasteAgrees(String signal) {
     return 'The taste agrees ($signal)';
   }
+
+  @override
+  String get logStepBrew => 'Brew';
+
+  @override
+  String brewFinishBy(String time) {
+    return 'Aim to finish by $time';
+  }
+
+  @override
+  String get brewStepBloom => 'Bloom';
+
+  @override
+  String brewStepPour(String n) {
+    return 'Pour $n';
+  }
+
+  @override
+  String get brewOpenValve => 'Open the valve';
+
+  @override
+  String get brewCloseValve => 'Close the valve';
+
+  @override
+  String get brewStir => 'Stir';
+
+  @override
+  String get brewSwirl => 'Swirl';
+
+  @override
+  String get brewSwirlAndStir => 'Swirl and stir';
+
+  @override
+  String get brewValveOpen => 'Valve open';
+
+  @override
+  String get brewValveClosed => 'Valve closed';
+
+  @override
+  String brewPourTo(String add, String to) {
+    return '+$add g → $to g';
+  }
 }
