@@ -944,5 +944,38 @@
         "type": "String"
       }
     }
+  },
+  "recipeBy": "By {author}",
+  "recipeAsPublished": "As published: {dose} g of coffee, {water} g of water at {temp}",
+  "recipeGrind": "Grind: {grind}",
+  "recipeNeedsTempControl": "Changes the water temperature mid-brew: needs a temperature-controlled kettle.",
+  "recipeSource": "Source",
+  "recipeTranscribedFrom": "Steps from",
+  "@recipeBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@recipeAsPublished": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      },
+      "water": {
+        "type": "String"
+      },
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "@recipeGrind": {
+    "placeholders": {
+      "grind": {
+        "type": "String"
+      }
+    }
   }
 }

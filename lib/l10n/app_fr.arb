@@ -335,5 +335,11 @@
   "brewSwirlAndStir": "Faire tourner et remuer",
   "brewValveOpen": "Valve ouverte",
   "brewValveClosed": "Valve fermée",
-  "brewPourTo": "+{add} g → {to} g"
+  "brewPourTo": "+{add} g → {to} g",
+  "recipeBy": "Par {author}",
+  "recipeAsPublished": "Recette d’origine : {dose} g de café, {water} g d’eau à {temp}",
+  "recipeGrind": "Mouture : {grind}",
+  "recipeNeedsTempControl": "Change la température de l’eau en cours d’infusion : demande une bouilloire à température réglable.",
+  "recipeSource": "Source",
+  "recipeTranscribedFrom": "Étapes tirées de"
 }

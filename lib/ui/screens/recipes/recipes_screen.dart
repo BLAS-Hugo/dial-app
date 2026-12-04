@@ -113,6 +113,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
     final phases = parsePhases(r.phasesJson);
     final pours = phases.where((p) => p.pours).length;
     return [
+      ?recipeSeed(r)?.source?.author,
       '1:${r.ratio.toStringAsFixed(1)}',
       if (r.doseG case final d?) '${d.toStringAsFixed(d % 1 == 0 ? 0 : 1)} g',
       if (pours > 0) l10n.pourCount(pours),

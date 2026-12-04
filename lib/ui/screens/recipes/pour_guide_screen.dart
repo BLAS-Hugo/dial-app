@@ -18,20 +18,30 @@ import '../../components/pour_chart.dart';
 import '../log/log_cup_sheet.dart';
 import 'pour_guide_controller.dart';
 
-/// Label of a recipe: the seed label for templates, its name else.
-String recipeLabel(Recipe r, Locale locale) {
+/// The seed template [r] comes from, null for your own recipes.
+RecipeSeed? recipeSeed(Recipe r) {
+  if (r.code == null) return null;
   for (final s in getIt<SeedCatalog>().recipes) {
-    if (s.code == r.code) return s.label.of(locale);
-  }
-  return r.name;
-}
-
-/// Description of a seeded template, if it has one.
-String? recipeDescription(Recipe r, Locale locale) {
-  for (final s in getIt<SeedCatalog>().recipes) {
-    if (s.code == r.code) return s.description?.of(locale);
+    if (s.code == r.code) return s;
   }
   return null;
+}
+
+/// Label of a recipe: the seed label for templates, its name else.
+String recipeLabel(Recipe r, Locale locale) =>
+    recipeSeed(r)?.label.of(locale) ?? r.name;
+
+/// Description of a seeded template, if it has one.
+String? recipeDescription(Recipe r, Locale locale) =>
+    recipeSeed(r)?.description?.of(locale);
+
+/// "92 °C", or "75 → 90 °C" when the recipe changes temperature.
+String formatTemps(List<double> temps) {
+  final distinct = <double>[];
+  for (final t in temps) {
+    if (distinct.isEmpty || distinct.last != t) distinct.add(t);
+  }
+  return '${distinct.map((t) => t.toStringAsFixed(t % 1 == 0 ? 0 : 1)).join(' → ')} °C';
 }
 
 Future<void> openPourGuide(
@@ -61,7 +71,12 @@ class PourGuideScreen extends StatefulWidget {
 }
 
 class _PourGuideScreenState extends State<PourGuideScreen> {
-  late final c = PourGuideController(widget.recipe, widget.method);
+  late final seed = recipeSeed(widget.recipe);
+  late final c = PourGuideController(
+    widget.recipe,
+    widget.method,
+    waterG: seed?.original?.waterG,
+  );
 
   @override
   void dispose() {
@@ -143,6 +158,10 @@ class _PourGuideScreenState extends State<PourGuideScreen> {
                 ),
                 const SizedBox(height: DialSpace.l),
               ],
+              if (seed case RecipeSeed(:final source?, :final original)) ...[
+                RecipeSourceCard(source: source, original: original),
+                const SizedBox(height: DialSpace.l),
+              ],
               Row(
                 children: [
                   Expanded(
@@ -194,6 +213,80 @@ class _PourGuideScreenState extends State<PourGuideScreen> {
             child: Text(l10n.brewWithRecipe),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Who published a named recipe, the recipe as published (dose, water,
+/// temperature, grind) and where to find it. Warns when the recipe needs
+/// a temperature-controlled kettle.
+class RecipeSourceCard extends StatelessWidget {
+  const RecipeSourceCard({super.key, required this.source, this.original});
+
+  final RecipeSource source;
+  final RecipeOriginal? original;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: scheme.onSurfaceVariant,
+    );
+    final o = original;
+    return Container(
+      key: const ValueKey('recipe-source'),
+      padding: const EdgeInsets.all(DialSpace.m),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(DialRadius.card),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.recipeBy(source.author), style: theme.textTheme.titleSmall),
+          if (o != null) ...[
+            const SizedBox(height: DialSpace.xs),
+            Text(
+              l10n.recipeAsPublished(
+                _grams(o.doseG),
+                _grams(o.waterG),
+                formatTemps(o.tempsC),
+              ),
+              key: const ValueKey('recipe-as-published'),
+              style: theme.textTheme.bodyMedium,
+            ),
+            if (o.grind case final grind?)
+              Text(l10n.recipeGrind(grind.of(locale)), style: muted),
+            if (o.needsTempControl) ...[
+              const SizedBox(height: DialSpace.s),
+              Row(
+                key: const ValueKey('recipe-needs-temp-control'),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.thermostat, size: 18, color: scheme.tertiary),
+                  const SizedBox(width: DialSpace.s),
+                  Expanded(
+                    child: Text(
+                      l10n.recipeNeedsTempControl,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ],
+          const SizedBox(height: DialSpace.s),
+          Text('${l10n.recipeSource} · ${source.title}', style: muted),
+          SelectableText('${source.url}', style: muted),
+          if (source.via case final via?) ...[
+            Text(l10n.recipeTranscribedFrom, style: muted),
+            SelectableText('$via', style: muted),
+          ],
+        ],
       ),
     );
   }

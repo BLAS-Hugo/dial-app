@@ -1306,4 +1306,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String brewPourTo(String add, String to) {
     return '+$add g → $to g';
   }
+
+  @override
+  String recipeBy(String author) {
+    return 'Par $author';
+  }
+
+  @override
+  String recipeAsPublished(String dose, String water, String temp) {
+    return 'Recette d’origine : $dose g de café, $water g d’eau à $temp';
+  }
+
+  @override
+  String recipeGrind(String grind) {
+    return 'Mouture : $grind';
+  }
+
+  @override
+  String get recipeNeedsTempControl =>
+      'Change la température de l’eau en cours d’infusion : demande une bouilloire à température réglable.';
+
+  @override
+  String get recipeSource => 'Source';
+
+  @override
+  String get recipeTranscribedFrom => 'Étapes tirées de';
 }

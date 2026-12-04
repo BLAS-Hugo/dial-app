@@ -66,15 +66,40 @@ void main() {
         values: {
           'dose_g': 20.0,
           'water_g': 300.0,
-          'bloom_water_g': 60.0,
+          'bloom_water_g': 50.0,
           'bloom_time_s': 45,
           'pour_count': 4,
           'total_time_s': 210,
         },
         recipe: recipe('v60_4_6'),
       )!;
-      expect(times(p), [0, 45, 90, 135, 180]);
-      expect(scale(p), [60, 120, 180, 240, 300]);
+      expect(times(p), [0, 45, 90, 130, 160]);
+      expect(scale(p), [50, 120, 180, 240, 300]);
+    });
+
+    test("Hoffmann's ultimate V60 ends on its stir, with its names", () {
+      final p = brewPlanFor(
+        variables: v60,
+        values: {
+          'dose_g': 30.0,
+          'water_g': 500.0,
+          'bloom_water_g': 60.0,
+          'bloom_time_s': 45,
+          'pour_count': 2,
+          'total_time_s': 210,
+          'agitation': 'swirl_and_stir',
+        },
+        recipe: recipe('v60_hoffmann_ultimate'),
+      )!;
+      expect(kinds(p), [
+        BrewStepKind.bloom,
+        BrewStepKind.pour,
+        BrewStepKind.pour,
+        BrewStepKind.stir,
+      ]);
+      expect(scale(p), [60, 300, 500, null]);
+      expect(times(p), [0, 45, 75, 105]);
+      expect(p.steps.last.label?.en, 'Stir once each way, then swirl');
     });
 
     test('a changed pour count drops the recipe for the form', () {
@@ -165,6 +190,38 @@ void main() {
         [Valve.open, Valve.closed, Valve.open],
       );
       expect(p.steps[1].label?.en, isNotNull);
+    });
+
+    test('Gong Fu: three steeps with the recipe names', () {
+      final recipePhases = PourGuide.forRecipe(
+        recipe('switch_hedrick_gong_fu'),
+        waterG: 250,
+      ).valvePhases();
+      final p = brewPlanFor(
+        variables: switchVars,
+        values: {
+          'dose_g': 15.0,
+          'water_g': 250.0,
+          'total_time_s': 340,
+          'phases': recipePhases,
+        },
+        recipe: recipe('switch_hedrick_gong_fu'),
+      )!;
+      expect(kinds(p), [
+        BrewStepKind.pour,
+        BrewStepKind.stir,
+        BrewStepKind.openValve,
+        BrewStepKind.pour,
+        BrewStepKind.stir,
+        BrewStepKind.openValve,
+        BrewStepKind.pour,
+        BrewStepKind.stir,
+        BrewStepKind.openValve,
+      ]);
+      expect(times(p), [0, 15, 90, 110, 125, 190, 210, 225, 290]);
+      expect(p.steps.first.label?.en, 'Water first (75 °C)');
+      expect(p.steps[3].label?.en, 'Close, pour (90 °C)');
+      expect(p.steps[3].valve, Valve.closed);
     });
 
     test(

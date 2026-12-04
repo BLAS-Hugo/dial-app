@@ -1,14 +1,16 @@
 {
   "schema": "recipes",
-  "version": 1,
-  "notes": "Recipe templates. Phases are relative so they rescale with any total: pourTo.doseX = multiple of the dose, pourTo.pct = percentage of total water. atS is the target start time of the phase. Switch phases add a valve state; an 'action' phase changes the valve or agitates without pouring. Times are targets for the guide, not measurements.",
+  "version": 2,
+  "notes": "Recipe templates. Phases are relative so they rescale with any total: pourTo.doseX = multiple of the dose, pourTo.pct = percentage of total water. atS is the target start time of the phase. Switch phases add a valve state; an 'action' phase changes the valve or agitates without pouring. Times are targets for the guide, not measurements. Named recipes carry `source` (who published it and where) and `original` (the dose, water and water temperature as published); several temperatures mean the recipe changes temperature mid-brew and needs a temperature-controlled kettle.",
   "phaseFormat": {
     "key": "stable id within the recipe",
     "label": "{ en, fr }",
     "atS": "target start time in seconds",
     "pourTo": "{ doseX: number } | { pct: number } (cumulative)",
     "valve": "open | closed (Switch only)",
-    "action": "open_valve | close_valve | swirl | stir (optional, no pour)"
+    "action": "open_valve | close_valve | swirl | stir (optional, no pour)",
+    "source": "{ author, title, url, via? } on the item: the original publication (via = the page the steps were transcribed from, when the original is a video)",
+    "original": "{ doseG, waterG, tempC: [°C...], grind?: { en, fr } } on the item: the recipe as published; tempC lists each temperature in pour order"
   },
   "items": [
     {
@@ -142,12 +144,28 @@
       "code": "v60_4_6",
       "method": "v60",
       "label": {
-        "en": "4:6 (five pours)",
-        "fr": "4:6 (cinq versements)"
+        "en": "Tetsu Kasuya's 4:6",
+        "fr": "Le 4:6 de Tetsu Kasuya"
       },
       "description": {
-        "en": "After Tetsu Kasuya's 4:6 method: the first 40% tunes sweetness and acidity, the last 60% tunes strength.",
-        "fr": "D'après la méthode 4:6 de Tetsu Kasuya : les premiers 40 % règlent sucrosité et acidité, les 60 % suivants la force."
+        "en": "World Brewers Cup 2016. Coarse grind, five pours: the first 40% tunes sweetness and acidity (a smaller first pour is sweeter), the last 60% tunes strength. No agitation.",
+        "fr": "World Brewers Cup 2016. Mouture grossière, cinq versements : les premiers 40 % règlent sucrosité et acidité (un premier versement plus petit est plus sucré), les 60 % suivants la force. Sans agitation."
+      },
+      "source": {
+        "author": "Tetsu Kasuya",
+        "title": "Hario V60 recipe interview with Hario ambassador Tetsu Kasuya (Hario UK, 2022)",
+        "url": "https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya"
+      },
+      "original": {
+        "doseG": 20,
+        "waterG": 300,
+        "tempC": [
+          92
+        ],
+        "grind": {
+          "en": "Coarse",
+          "fr": "Grossière"
+        }
       },
       "ratio": 15,
       "targetTotalS": 210,
@@ -161,7 +179,7 @@
           },
           "atS": 0,
           "pourTo": {
-            "pct": 20
+            "pct": 16.67
           }
         },
         {
@@ -192,7 +210,7 @@
             "en": "Pour 4",
             "fr": "Versement 4"
           },
-          "atS": 135,
+          "atS": 130,
           "pourTo": {
             "pct": 80
           }
@@ -203,7 +221,248 @@
             "en": "Pour 5",
             "fr": "Versement 5"
           },
-          "atS": 180,
+          "atS": 160,
+          "pourTo": {
+            "pct": 100
+          }
+        }
+      ]
+    },
+    {
+      "code": "v60_hoffmann_ultimate",
+      "method": "v60",
+      "label": {
+        "en": "James Hoffmann's Ultimate V60",
+        "fr": "Le V60 ultime de James Hoffmann"
+      },
+      "description": {
+        "en": "Two-cup recipe. Bloom with twice the dose and swirl, two steady pours keeping the cone full, then one gentle stir each way and a swirl for a flat bed. Water as hot as possible, especially for light roasts.",
+        "fr": "Recette pour deux tasses. Bloom avec deux fois la dose et un swirl, deux versements réguliers en gardant le cône plein, puis un tour de cuillère dans chaque sens et un swirl pour un lit plat. Eau la plus chaude possible, surtout pour les torréfactions claires."
+      },
+      "source": {
+        "author": "James Hoffmann",
+        "title": "The Ultimate V60 Technique (YouTube)",
+        "url": "https://www.youtube.com/watch?v=AI4ynXzkSQo",
+        "via": "https://www.hario-usa.com/blogs/recipes-and-more-from-friends/james-hoffmann-uitimate-v60-technique"
+      },
+      "original": {
+        "doseG": 30,
+        "waterG": 500,
+        "tempC": [
+          100
+        ],
+        "grind": {
+          "en": "Medium-fine",
+          "fr": "Moyenne-fine"
+        }
+      },
+      "ratio": 16.7,
+      "targetTotalS": 210,
+      "agitation": "swirl_and_stir",
+      "phases": [
+        {
+          "key": "bloom",
+          "label": {
+            "en": "Bloom, then swirl",
+            "fr": "Bloom, puis swirl"
+          },
+          "atS": 0,
+          "pourTo": {
+            "doseX": 2
+          }
+        },
+        {
+          "key": "pour1",
+          "label": {
+            "en": "Pour to 60 %",
+            "fr": "Verser jusqu’à 60 %"
+          },
+          "atS": 45,
+          "pourTo": {
+            "pct": 60
+          }
+        },
+        {
+          "key": "pour2",
+          "label": {
+            "en": "Pour to the total",
+            "fr": "Verser jusqu’au total"
+          },
+          "atS": 75,
+          "pourTo": {
+            "pct": 100
+          }
+        },
+        {
+          "key": "stir",
+          "label": {
+            "en": "Stir once each way, then swirl",
+            "fr": "Un tour de cuillère dans chaque sens, puis swirl"
+          },
+          "atS": 105,
+          "action": "stir"
+        }
+      ]
+    },
+    {
+      "code": "v60_hoffmann_1cup",
+      "method": "v60",
+      "label": {
+        "en": "James Hoffmann's 1 cup V60",
+        "fr": "Le V60 une tasse de James Hoffmann"
+      },
+      "description": {
+        "en": "One-cup recipe in five equal pours of 50 g at 250 g, with short pauses so the small bed keeps its heat. Swirl after the bloom and after the last pour. Boiling water.",
+        "fr": "Recette une tasse en cinq versements égaux de 50 g pour 250 g, avec de courtes pauses pour garder la chaleur d’un petit lit. Swirl après le bloom et après le dernier versement. Eau bouillante."
+      },
+      "source": {
+        "author": "James Hoffmann",
+        "title": "A Better 1 Cup V60 Technique (YouTube)",
+        "url": "https://www.youtube.com/watch?v=1oB1oDrDkHM",
+        "via": "https://aeroprecipe.com/recipes/james-hoffmann-better-1-cup-v60-technique"
+      },
+      "original": {
+        "doseG": 15,
+        "waterG": 250,
+        "tempC": [
+          100
+        ],
+        "grind": {
+          "en": "Medium-fine",
+          "fr": "Moyenne-fine"
+        }
+      },
+      "ratio": 16.7,
+      "targetTotalS": 180,
+      "agitation": "swirl",
+      "phases": [
+        {
+          "key": "bloom",
+          "label": {
+            "en": "Bloom, then swirl",
+            "fr": "Bloom, puis swirl"
+          },
+          "atS": 0,
+          "pourTo": {
+            "pct": 20
+          }
+        },
+        {
+          "key": "pour1",
+          "label": {
+            "en": "Pour 1",
+            "fr": "Versement 1"
+          },
+          "atS": 45,
+          "pourTo": {
+            "pct": 40
+          }
+        },
+        {
+          "key": "pour2",
+          "label": {
+            "en": "Pour 2",
+            "fr": "Versement 2"
+          },
+          "atS": 70,
+          "pourTo": {
+            "pct": 60
+          }
+        },
+        {
+          "key": "pour3",
+          "label": {
+            "en": "Pour 3",
+            "fr": "Versement 3"
+          },
+          "atS": 90,
+          "pourTo": {
+            "pct": 80
+          }
+        },
+        {
+          "key": "pour4",
+          "label": {
+            "en": "Pour 4",
+            "fr": "Versement 4"
+          },
+          "atS": 110,
+          "pourTo": {
+            "pct": 100
+          }
+        },
+        {
+          "key": "swirl",
+          "label": {
+            "en": "Gentle swirl",
+            "fr": "Swirl léger"
+          },
+          "atS": 120,
+          "action": "swirl"
+        }
+      ]
+    },
+    {
+      "code": "v60_hedrick_one_and_done",
+      "method": "v60",
+      "label": {
+        "en": "Lance Hedrick's One and Done",
+        "fr": "Le One and Done de Lance Hedrick"
+      },
+      "description": {
+        "en": "A fast, sweet cup: a small bloom, a second small pour, then fill briskly in the centre. No agitation; grind by drawdown (about 2:30 in total), not by clicks.",
+        "fr": "Une tasse rapide et sucrée : un petit bloom, un deuxième petit versement, puis remplir vivement au centre. Sans agitation ; régler la mouture sur le temps d’écoulement (environ 2:30 au total), pas sur les clics."
+      },
+      "source": {
+        "author": "Lance Hedrick",
+        "title": "One and Done (YouTube)",
+        "url": "https://www.youtube.com/watch?v=PNFVCmxBjQQ",
+        "via": "https://gota.cafe/en/recipes/v60-02/hedrick-one-and-done"
+      },
+      "original": {
+        "doseG": 15,
+        "waterG": 225,
+        "tempC": [
+          93
+        ],
+        "grind": {
+          "en": "Medium-fine",
+          "fr": "Moyenne-fine"
+        }
+      },
+      "ratio": 15,
+      "targetTotalS": 150,
+      "agitation": "none",
+      "phases": [
+        {
+          "key": "bloom",
+          "label": {
+            "en": "Bloom",
+            "fr": "Bloom"
+          },
+          "atS": 0,
+          "pourTo": {
+            "pct": 20
+          }
+        },
+        {
+          "key": "pour1",
+          "label": {
+            "en": "Small pour",
+            "fr": "Petit versement"
+          },
+          "atS": 30,
+          "pourTo": {
+            "pct": 40
+          }
+        },
+        {
+          "key": "fill",
+          "label": {
+            "en": "Fill briskly",
+            "fr": "Remplir vivement"
+          },
+          "atS": 60,
           "pourTo": {
             "pct": 100
           }
@@ -356,6 +615,190 @@
             "fr": "Ouvrir"
           },
           "atS": 120,
+          "valve": "open",
+          "action": "open_valve"
+        }
+      ]
+    },
+    {
+      "code": "switch_fukahori",
+      "method": "switch",
+      "label": {
+        "en": "Emi Fukahori's Switch",
+        "fr": "Le Switch d’Emi Fukahori"
+      },
+      "description": {
+        "en": "By the 2018 World Brewers Cup champion: a closed bloom for an even soak, then open the valve and finish in one continuous pour in the centre.",
+        "fr": "Par la championne du World Brewers Cup 2018 : un bloom valve fermée pour bien saturer, puis ouvrir et finir en un seul versement continu au centre."
+      },
+      "source": {
+        "author": "Emi Fukahori",
+        "title": "Easy Hario Switch Recipe from Emi Fukahori (European Coffee Trip)",
+        "url": "https://europeancoffeetrip.com/easy-hario-switch-recipe-emi-fukahor/"
+      },
+      "original": {
+        "doseG": 14,
+        "waterG": 200,
+        "tempC": [
+          93
+        ]
+      },
+      "ratio": 14.3,
+      "targetTotalS": 140,
+      "agitation": "none",
+      "phases": [
+        {
+          "key": "bloom",
+          "label": {
+            "en": "Bloom (closed)",
+            "fr": "Bloom (fermé)"
+          },
+          "atS": 0,
+          "valve": "closed",
+          "pourTo": {
+            "pct": 25
+          }
+        },
+        {
+          "key": "pour",
+          "label": {
+            "en": "Open and pour to the total",
+            "fr": "Ouvrir et verser jusqu’au total"
+          },
+          "atS": 30,
+          "valve": "open",
+          "pourTo": {
+            "pct": 100
+          }
+        }
+      ]
+    },
+    {
+      "code": "switch_hedrick_gong_fu",
+      "method": "switch",
+      "label": {
+        "en": "Lance Hedrick's Gong Fu Switch",
+        "fr": "Le Switch Gong Fu de Lance Hedrick"
+      },
+      "description": {
+        "en": "Three short steeps, like gong fu tea: water first at 75 °C with the coffee added on top, then two refills at 90 °C, draining between each. Stir the cup at the end. Needs a temperature-controlled kettle.",
+        "fr": "Trois infusions courtes, comme le thé gong fu : l’eau d’abord à 75 °C avec le café ajouté dessus, puis deux remplissages à 90 °C, en vidant entre chaque. Remuer la tasse à la fin. Demande une bouilloire à température réglable."
+      },
+      "source": {
+        "author": "Lance Hedrick",
+        "title": "Hario Switch: The Gong Fu Recipe (YouTube)",
+        "url": "https://www.youtube.com/watch?v=blQsogeBG7M",
+        "via": "https://gota.cafe/en/recipes/hario-switch-02/hedrick-gong-fu"
+      },
+      "original": {
+        "doseG": 15,
+        "waterG": 250,
+        "tempC": [
+          75,
+          90
+        ],
+        "grind": {
+          "en": "Medium",
+          "fr": "Moyenne"
+        }
+      },
+      "ratio": 16.7,
+      "targetTotalS": 340,
+      "agitation": "stir",
+      "phases": [
+        {
+          "key": "water1",
+          "label": {
+            "en": "Water first (75 °C)",
+            "fr": "L’eau d’abord (75 °C)"
+          },
+          "atS": 0,
+          "valve": "closed",
+          "pourTo": {
+            "pct": 20
+          }
+        },
+        {
+          "key": "coffee",
+          "label": {
+            "en": "Add the coffee, push it under",
+            "fr": "Ajouter le café, l’immerger"
+          },
+          "atS": 15,
+          "valve": "closed",
+          "action": "stir"
+        },
+        {
+          "key": "open1",
+          "label": {
+            "en": "Open, let it drop",
+            "fr": "Ouvrir, laisser descendre"
+          },
+          "atS": 90,
+          "valve": "open",
+          "action": "open_valve"
+        },
+        {
+          "key": "water2",
+          "label": {
+            "en": "Close, pour (90 °C)",
+            "fr": "Fermer, verser (90 °C)"
+          },
+          "atS": 110,
+          "valve": "closed",
+          "pourTo": {
+            "pct": 60
+          }
+        },
+        {
+          "key": "dig2",
+          "label": {
+            "en": "Dig gently",
+            "fr": "Remuer doucement"
+          },
+          "atS": 125,
+          "valve": "closed",
+          "action": "stir"
+        },
+        {
+          "key": "open2",
+          "label": {
+            "en": "Open, let it drop",
+            "fr": "Ouvrir, laisser descendre"
+          },
+          "atS": 190,
+          "valve": "open",
+          "action": "open_valve"
+        },
+        {
+          "key": "water3",
+          "label": {
+            "en": "Close, pour (90 °C)",
+            "fr": "Fermer, verser (90 °C)"
+          },
+          "atS": 210,
+          "valve": "closed",
+          "pourTo": {
+            "pct": 100
+          }
+        },
+        {
+          "key": "dig3",
+          "label": {
+            "en": "Dig gently",
+            "fr": "Remuer doucement"
+          },
+          "atS": 225,
+          "valve": "closed",
+          "action": "stir"
+        },
+        {
+          "key": "open3",
+          "label": {
+            "en": "Open, drain",
+            "fr": "Ouvrir, laisser s’écouler"
+          },
+          "atS": 290,
           "valve": "open",
           "action": "open_valve"
         }
