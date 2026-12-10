@@ -1264,4 +1264,71 @@ class AppLocalizationsFr extends AppLocalizations {
   String reasonTasteAgrees(String signal) {
     return 'Le goût confirme ($signal)';
   }
+
+  @override
+  String get logStepBrew => 'Infusion';
+
+  @override
+  String brewFinishBy(String time) {
+    return 'Visez une fin à $time';
+  }
+
+  @override
+  String get brewStepBloom => 'Bloom';
+
+  @override
+  String brewStepPour(String n) {
+    return 'Versement $n';
+  }
+
+  @override
+  String get brewOpenValve => 'Ouvrir la valve';
+
+  @override
+  String get brewCloseValve => 'Fermer la valve';
+
+  @override
+  String get brewStir => 'Remuer';
+
+  @override
+  String get brewSwirl => 'Faire tourner';
+
+  @override
+  String get brewSwirlAndStir => 'Faire tourner et remuer';
+
+  @override
+  String get brewValveOpen => 'Valve ouverte';
+
+  @override
+  String get brewValveClosed => 'Valve fermée';
+
+  @override
+  String brewPourTo(String add, String to) {
+    return '+$add g → $to g';
+  }
+
+  @override
+  String recipeBy(String author) {
+    return 'Par $author';
+  }
+
+  @override
+  String recipeAsPublished(String dose, String water, String temp) {
+    return 'Recette d’origine : $dose g de café, $water g d’eau à $temp';
+  }
+
+  @override
+  String recipeGrind(String grind) {
+    return 'Mouture : $grind';
+  }
+
+  @override
+  String get recipeNeedsTempControl =>
+      'Change la température de l’eau en cours d’infusion : demande une bouilloire à température réglable.';
+
+  @override
+  String get recipeSource => 'Source';
+
+  @override
+  String get recipeTranscribedFrom => 'Étapes tirées de';
 }

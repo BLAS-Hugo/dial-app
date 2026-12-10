@@ -1245,4 +1245,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String reasonTasteAgrees(String signal) {
     return 'The taste agrees ($signal)';
   }
+
+  @override
+  String get logStepBrew => 'Brew';
+
+  @override
+  String brewFinishBy(String time) {
+    return 'Aim to finish by $time';
+  }
+
+  @override
+  String get brewStepBloom => 'Bloom';
+
+  @override
+  String brewStepPour(String n) {
+    return 'Pour $n';
+  }
+
+  @override
+  String get brewOpenValve => 'Open the valve';
+
+  @override
+  String get brewCloseValve => 'Close the valve';
+
+  @override
+  String get brewStir => 'Stir';
+
+  @override
+  String get brewSwirl => 'Swirl';
+
+  @override
+  String get brewSwirlAndStir => 'Swirl and stir';
+
+  @override
+  String get brewValveOpen => 'Valve open';
+
+  @override
+  String get brewValveClosed => 'Valve closed';
+
+  @override
+  String brewPourTo(String add, String to) {
+    return '+$add g → $to g';
+  }
+
+  @override
+  String recipeBy(String author) {
+    return 'By $author';
+  }
+
+  @override
+  String recipeAsPublished(String dose, String water, String temp) {
+    return 'As published: $dose g of coffee, $water g of water at $temp';
+  }
+
+  @override
+  String recipeGrind(String grind) {
+    return 'Grind: $grind';
+  }
+
+  @override
+  String get recipeNeedsTempControl =>
+      'Changes the water temperature mid-brew: needs a temperature-controlled kettle.';
+
+  @override
+  String get recipeSource => 'Source';
+
+  @override
+  String get recipeTranscribedFrom => 'Steps from';
 }

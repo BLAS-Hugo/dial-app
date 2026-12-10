@@ -173,6 +173,12 @@ class RecipeSeed {
         final other => throw FormatException('Bad target time: $other'),
       },
       agitation = json['agitation'] as String?,
+      source = json['source'] == null
+          ? null
+          : RecipeSource.fromJson(json['source'] as Map<String, dynamic>),
+      original = json['original'] == null
+          ? null
+          : RecipeOriginal.fromJson(json['original'] as Map<String, dynamic>),
       phases = [...?(json['phases'] as List?)?.cast<Map<String, dynamic>>()];
 
   final String code;
@@ -191,8 +197,55 @@ class RecipeSeed {
   final ({int min, int max})? targetTime;
   final String? agitation;
 
+  /// Who published the recipe and where; null for generic templates.
+  final RecipeSource? source;
+
+  /// The recipe as published: dose, water, temperature.
+  final RecipeOriginal? original;
+
   /// Empty for espresso templates.
   final List<Map<String, dynamic>> phases;
+}
+
+/// Who published a named recipe, and where.
+class RecipeSource {
+  RecipeSource.fromJson(Map<String, dynamic> json)
+    : author = json['author'] as String,
+      title = json['title'] as String,
+      url = Uri.parse(json['url'] as String),
+      via = json['via'] == null ? null : Uri.parse(json['via'] as String);
+
+  final String author;
+  final String title;
+
+  /// The original publication (often a video).
+  final Uri url;
+
+  /// The page the steps were transcribed from, when it isn't [url].
+  final Uri? via;
+}
+
+/// A named recipe as published, before any rescaling.
+class RecipeOriginal {
+  RecipeOriginal.fromJson(Map<String, dynamic> json)
+    : doseG = (json['doseG'] as num).toDouble(),
+      waterG = (json['waterG'] as num).toDouble(),
+      tempsC = [for (final t in json['tempC'] as List) (t as num).toDouble()],
+      grind = json['grind'] == null
+          ? null
+          : LocalizedText.fromJson(json['grind']);
+
+  final double doseG;
+  final double waterG;
+
+  /// Water temperature of each stage, in pour order; one value when it
+  /// stays the same.
+  final List<double> tempsC;
+  final LocalizedText? grind;
+
+  /// True when the recipe changes water temperature mid-brew, which a
+  /// basic kettle can't do.
+  bool get needsTempControl => tempsC.toSet().length > 1;
 }
 
 /// The flavour taxonomy: family → group → note.

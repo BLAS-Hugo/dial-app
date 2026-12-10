@@ -200,6 +200,10 @@ void main() {
       expect(p.values['water_g'], 250.0);
       expect(p.values['total_time_s'], 210);
       expect(p.values['agitation'], 'swirl');
+      // The recipe's bloom and pours, for the pour steps.
+      expect(p.values['bloom_water_g'], 30.0);
+      expect(p.values['bloom_time_s'], 45);
+      expect(p.values['pour_count'], 2);
       expect(p.values['grinder'], k6.id);
       expect(p.values['grind_setting'], 100);
       expect(p.values['paper'], paper.id);

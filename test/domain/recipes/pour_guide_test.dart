@@ -32,9 +32,63 @@ void main() {
 
     test('percentage pours land on the total (4:6)', () {
       final g = PourGuide.forRecipe(recipe('v60_4_6'), waterG: 300);
-      expect([for (final p in g.phases) p.toG], [60, 120, 180, 240, 300]);
-      expect(g.bloomG, 60);
+      // Kasuya's published 20 g / 300 g: 50, 120, 180, 240, 300.
+      expect([for (final p in g.phases) p.toG], [50, 120, 180, 240, 300]);
+      expect([for (final p in g.phases) p.atS], [0, 45, 90, 130, 160]);
+      expect(g.doseG, 20);
+      expect(g.bloomG, 50);
       expect(g.pourCountAfterBloom, 4);
+    });
+
+    test('named recipes at their published water hit the published pours', () {
+      final hoffmann = PourGuide.forRecipe(
+        recipe('v60_hoffmann_ultimate'),
+        waterG: 500,
+      );
+      expect(hoffmann.doseG, 29.9);
+      expect([for (final p in hoffmann.phases) p.toG], [60, 300, 500, 500]);
+      expect(hoffmann.phases.last.action, 'stir');
+
+      final oneCup = PourGuide.forRecipe(
+        recipe('v60_hoffmann_1cup'),
+        waterG: 250,
+      );
+      expect(
+        [for (final p in oneCup.phases) p.toG],
+        [50, 100, 150, 200, 250, 250],
+      );
+      expect(oneCup.bloomTimeS, 45);
+
+      final hedrick = PourGuide.forRecipe(
+        recipe('v60_hedrick_one_and_done'),
+        waterG: 225,
+      );
+      expect(hedrick.doseG, 15);
+      expect([for (final p in hedrick.phases) p.toG], [45, 90, 225]);
+    });
+
+    test('Switch named recipes keep their valves and steeps', () {
+      final gongFu = PourGuide.forRecipe(
+        recipe('switch_hedrick_gong_fu'),
+        waterG: 250,
+      );
+      expect([for (final p in gongFu.pours) p.toG], [50, 150, 250]);
+      expect(gongFu.valvePhases().first, {
+        'valve': 'closed',
+        'water_to_g': 50.0,
+        'at_s': 0,
+      });
+      expect(gongFu.valvePhases().last, {'valve': 'open', 'at_s': 290});
+
+      final fukahori = PourGuide.forRecipe(
+        recipe('switch_fukahori'),
+        waterG: 200,
+      );
+      expect(fukahori.doseG, 14);
+      expect(fukahori.valvePhases(), [
+        {'valve': 'closed', 'water_to_g': 50.0, 'at_s': 0},
+        {'valve': 'open', 'water_to_g': 200.0, 'at_s': 30},
+      ]);
     });
 
     test('Switch valve phases: actions keep the water and carry the valve', () {

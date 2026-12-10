@@ -3,6 +3,7 @@ import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:get_it/get_it.dart';
 
 import 'quick_actions_gateway.dart';
+import 'screen_awake_gateway.dart';
 import '../data/repositories/bags_repository.dart';
 import '../data/repositories/beans_repository.dart';
 import '../data/repositories/catalog_repositories.dart';
@@ -57,6 +58,7 @@ void setupLocator({AppDatabase? database, SeedCatalog? catalog}) {
     ..registerLazySingleton(() => BackupService(getIt()))
     ..registerLazySingleton(FileGateway.new)
     ..registerLazySingleton(QuickActionsGateway.new)
+    ..registerLazySingleton(ScreenAwakeGateway.new)
     ..registerLazySingleton(
       () => CupLogService(getIt(), getIt(), getIt(), getIt(), getIt()),
     )

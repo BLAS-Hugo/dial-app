@@ -908,5 +908,74 @@
         "type": "String"
       }
     }
+  },
+  "logStepBrew": "Brew",
+  "brewFinishBy": "Aim to finish by {time}",
+  "@brewFinishBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "brewStepBloom": "Bloom",
+  "brewStepPour": "Pour {n}",
+  "@brewStepPour": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "brewOpenValve": "Open the valve",
+  "brewCloseValve": "Close the valve",
+  "brewStir": "Stir",
+  "brewSwirl": "Swirl",
+  "brewSwirlAndStir": "Swirl and stir",
+  "brewValveOpen": "Valve open",
+  "brewValveClosed": "Valve closed",
+  "brewPourTo": "+{add} g → {to} g",
+  "@brewPourTo": {
+    "placeholders": {
+      "add": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeBy": "By {author}",
+  "recipeAsPublished": "As published: {dose} g of coffee, {water} g of water at {temp}",
+  "recipeGrind": "Grind: {grind}",
+  "recipeNeedsTempControl": "Changes the water temperature mid-brew: needs a temperature-controlled kettle.",
+  "recipeSource": "Source",
+  "recipeTranscribedFrom": "Steps from",
+  "@recipeBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "@recipeAsPublished": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      },
+      "water": {
+        "type": "String"
+      },
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "@recipeGrind": {
+    "placeholders": {
+      "grind": {
+        "type": "String"
+      }
+    }
   }
 }

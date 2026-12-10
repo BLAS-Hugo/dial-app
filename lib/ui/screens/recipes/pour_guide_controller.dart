@@ -8,12 +8,17 @@ import '../../../domain/recipes/pour_guide.dart';
 
 /// State of the pour guide: the ratio and either the total water (filter
 /// recipes scale) or the dose (fixed-dose recipes such as espresso).
+///
+/// A filter recipe starts at [waterG] when given (a named recipe's
+/// published water), else at the method's default water.
 class PourGuideController {
-  PourGuideController(this.recipe, MethodDefinition method)
+  PourGuideController(this.recipe, MethodDefinition method, {double? waterG})
     : fixedDose = recipe.doseG != null {
     ratio = signal(recipe.ratio);
     total = signal(
-      fixedDose ? recipe.doseG! : (_defaultWater(method) ?? 250).toDouble(),
+      fixedDose
+          ? recipe.doseG!
+          : waterG ?? (_defaultWater(method) ?? 250).toDouble(),
     );
     guide = computed(
       () => fixedDose

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2041,6 +2038,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The taste agrees ({signal})'**
   String reasonTasteAgrees(String signal);
+
+  /// No description provided for @logStepBrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Brew'**
+  String get logStepBrew;
+
+  /// No description provided for @brewFinishBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim to finish by {time}'**
+  String brewFinishBy(String time);
+
+  /// No description provided for @brewStepBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom'**
+  String get brewStepBloom;
+
+  /// No description provided for @brewStepPour.
+  ///
+  /// In en, this message translates to:
+  /// **'Pour {n}'**
+  String brewStepPour(String n);
+
+  /// No description provided for @brewOpenValve.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the valve'**
+  String get brewOpenValve;
+
+  /// No description provided for @brewCloseValve.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the valve'**
+  String get brewCloseValve;
+
+  /// No description provided for @brewStir.
+  ///
+  /// In en, this message translates to:
+  /// **'Stir'**
+  String get brewStir;
+
+  /// No description provided for @brewSwirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Swirl'**
+  String get brewSwirl;
+
+  /// No description provided for @brewSwirlAndStir.
+  ///
+  /// In en, this message translates to:
+  /// **'Swirl and stir'**
+  String get brewSwirlAndStir;
+
+  /// No description provided for @brewValveOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Valve open'**
+  String get brewValveOpen;
+
+  /// No description provided for @brewValveClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Valve closed'**
+  String get brewValveClosed;
+
+  /// No description provided for @brewPourTo.
+  ///
+  /// In en, this message translates to:
+  /// **'+{add} g → {to} g'**
+  String brewPourTo(String add, String to);
+
+  /// No description provided for @recipeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {author}'**
+  String recipeBy(String author);
+
+  /// No description provided for @recipeAsPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'As published: {dose} g of coffee, {water} g of water at {temp}'**
+  String recipeAsPublished(String dose, String water, String temp);
+
+  /// No description provided for @recipeGrind.
+  ///
+  /// In en, this message translates to:
+  /// **'Grind: {grind}'**
+  String recipeGrind(String grind);
+
+  /// No description provided for @recipeNeedsTempControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes the water temperature mid-brew: needs a temperature-controlled kettle.'**
+  String get recipeNeedsTempControl;
+
+  /// No description provided for @recipeSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get recipeSource;
+
+  /// No description provided for @recipeTranscribedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps from'**
+  String get recipeTranscribedFrom;
 }
 
 class _AppLocalizationsDelegate

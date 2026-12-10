@@ -22,10 +22,23 @@ void testDialWidgets(
   await tester.pump(const Duration(seconds: 1));
 });
 
-/// Steps over the log flow's result step, keeping the recipe's targets,
-/// when the method has one (filter and espresso do; café cups don't).
-Future<void> passResult(WidgetTester t) async {
+/// Steps over the log flow's guided brew step when the method has one (filter
+/// does; espresso and café cups don't).
+Future<void> passGuide(WidgetTester t) async {
   await t.pumpAndSettle();
+  if (find.byKey(const ValueKey('brew-steps')).evaluate().isEmpty) return;
+  final next = find.byKey(const ValueKey('log-next'));
+  await t.ensureVisible(next);
+  await t.pumpAndSettle();
+  await t.tap(next);
+  await t.pumpAndSettle();
+}
+
+/// Steps over the log flow's guided brew step and result step, keeping
+/// the recipe's targets, when the method has them (filter and espresso
+/// do; café cups don't).
+Future<void> passResult(WidgetTester t) async {
+  await passGuide(t);
   if (find.byKey(const ValueKey('result-hint')).evaluate().isEmpty) return;
   final next = find.byKey(const ValueKey('log-next'));
   await t.ensureVisible(next);
